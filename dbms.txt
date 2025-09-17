@@ -1,0 +1,254 @@
+SQL> desc customer;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(19)
+ CUSTNAME                                           VARCHAR2(12)
+ CUSTSTREET                                         CHAR(19)
+ CUSTCITY                                           CHAR(10)
+
+SQL> desc account;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                             NUMBER(38)
+ BALANCE                                            NUMBER(10,2)
+ BN                                                 CHAR(12)
+
+SQL> ALTER TABLE account MODIFY (acc_no NOT NULL);
+
+Table altered.
+
+SQL> desc branch;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ BRNAME                                    NOT NULL CHAR(12)
+ BRCITY                                             CHAR(10)
+
+SQL> desc loan;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ LOANNO                                    NOT NULL NUMBER(6)
+ AMOUNT                                             NUMBER(6)
+ BNAME                                              CHAR(12)
+
+SQL> desc borrower;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUST_NO                                            NUMBER(19)
+ LOAN_NO                                            NUMBER(6)
+
+SQL> ALTER TABLE borrower MODIFY (loan NOT NULL);
+ALTER TABLE borrower MODIFY (loan NOT NULL)
+                             *
+ERROR at line 1:
+ORA-00904: "LOAN": invalid identifier 
+
+
+SQL> ALTER TABLE borrower MODIFY (loan _no NOT NULL);
+ALTER TABLE borrower MODIFY (loan _no NOT NULL)
+                                  *
+ERROR at line 1:
+ORA-00911: invalid character 
+
+
+SQL> ALTER TABLE borrower MODIFY (loan_no NOT NULL);
+
+Table altered.
+
+SQL> ALTER TABLE borrower MODIFY (cust_no NOT NULL);
+
+Table altered.
+
+SQL> desc borrower
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUST_NO                                   NOT NULL NUMBER(19)
+ LOAN_NO                                   NOT NULL NUMBER(6)
+
+SQL> create table depositor(cust_no number(19) primary key,amount number(6), cust_no number(19) references customer(cust_no),amount number(6) references loan(loan_no));
+create table depositor(cust_no number(19) primary key,amount number(6), cust_no number(19) references customer(cust_no),amount number(6) references loan(loan_no))
+                                                                        *
+ERROR at line 1:
+ORA-00957: duplicate column name 
+
+
+SQL> create table depositor(cust_no number(19),amount number(6), cust_no number(19) references customer(cust_no),amount number(6) references loan(amount));
+create table depositor(cust_no number(19),amount number(6), cust_no number(19) references customer(cust_no),amount number(6) references loan(amount))
+                                                            *
+ERROR at line 1:
+ORA-00957: duplicate column name 
+
+
+SQL> create table depositor(cust_no number(19),amount number(6), cust_no number(19) references customer(cust_no),amount number(6) references loan(amount));
+create table depositor(cust_no number(19),amount number(6), cust_no number(19) references customer(cust_no),amount number(6) references loan(amount))
+                                                            *
+ERROR at line 1:
+ORA-00957: duplicate column name 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUST_NO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUST_NO), Acc_no int references account(Acc_no));
+CREATE TABLE DEPOSITOR (CUST_NO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUST_NO), Acc_no int references account(Acc_no))
+                                                                       *
+ERROR at line 1:
+ORA-00904: "CUST_NO": invalid identifier 
+
+
+SQL> desc customer;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(19)
+ CUSTNAME                                           VARCHAR2(12)
+ CUSTSTREET                                         CHAR(19)
+ CUSTCITY                                           CHAR(10)
+
+SQL> CREATE TABLE DEPOSITOR (CUST_NO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(Acc_no));
+CREATE TABLE DEPOSITOR (CUST_NO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(Acc_no))
+                                                                                                              *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(Acc_no));
+CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(Acc_no))
+                                                                                                             *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> desc accountl
+ERROR:
+ORA-04043: object accountl does not exist 
+
+
+SQL> desc account;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL NUMBER(38)
+ BALANCE                                            NUMBER(10,2)
+ BN                                                 CHAR(12)
+
+SQL> desc loan;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ LOANNO                                    NOT NULL NUMBER(6)
+ AMOUNT                                             NUMBER(6)
+ BNAME                                              CHAR(12)
+
+SQL> desc branch;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ BRNAME                                    NOT NULL CHAR(12)
+ BRCITY                                             CHAR(10)
+
+SQL> desc borrower;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUST_NO                                   NOT NULL NUMBER(19)
+ LOAN_NO                                   NOT NULL NUMBER(6)
+
+SQL> create table depositor (CUSTNO number(19) references customer(CUSTNO), ACC_NO NUMBER(38) references account (ACC_NO));
+create table depositor (CUSTNO number(19) references customer(CUSTNO), ACC_NO NUMBER(38) references account (ACC_NO))
+                                                                                                             *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> create table depositor (CUSTNO number(19) , ACC_NO NUMBER(38));
+
+Table created.
+
+SQL> ALTER TABLE DEPOSITOR MODIFY (CUSTNO NOT NULL);
+
+Table altered.
+
+SQL> ALTER TABLE DEPOSITOR MODIFY (ACC_NO NOT NULL);
+
+Table altered.
+
+SQL> ALTER TABLE DEPOSITOR ADD CONSTRAINT PK_DEPOSITOR PRIMARY KEY (CUSTNO);
+
+Table altered.
+
+SQL> ALTER TABLE DEPOSITOR ADD CONSTRAINT PK_DEPOSITOR PRIMARY KEY (ACC_NO);
+ALTER TABLE DEPOSITOR ADD CONSTRAINT PK_DEPOSITOR PRIMARY KEY (ACC_NO)
+                                                  *
+ERROR at line 1:
+ORA-02260: table can have only one primary key 
+
+
+SQL> ALTER TABLE depositor ADD CONSTRAINT FK_depositor_customer FOREIGN KEY (CUSTNO) REFERENCES customer(CUSTNO);
+
+Table altered.
+
+SQL> ALTER TABLE depositor ADD CONSTRAINT FK_depositor_customer FOREIGN KEY (ACC_NO) REFERENCES account(acc_no);
+ALTER TABLE depositor ADD CONSTRAINT FK_depositor_customer FOREIGN KEY (ACC_NO) REFERENCES account(acc_no)
+                                                                                                   *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> ALTER TABLE depositor ADD CONSTRAINT FK_depositor_customer FOREIGN KEY (ACC_NO) REFERENCES account(aACC_NO);
+ALTER TABLE depositor ADD CONSTRAINT FK_depositor_customer FOREIGN KEY (ACC_NO) REFERENCES account(aACC_NO)
+                                                                                                   *
+ERROR at line 1:
+ORA-00904: "AACC_NO": invalid identifier 
+
+
+SQL> ALTER TABLE depositor ADD CONSTRAINT FK_depositor_customer FOREIGN KEY (ACC_NO) REFERENCES account(ACC_NO);
+ALTER TABLE depositor ADD CONSTRAINT FK_depositor_customer FOREIGN KEY (ACC_NO) REFERENCES account(ACC_NO)
+                                                                                                   *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> DESC DEPOSITOR;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(19)
+ ACC_NO                                    NOT NULL NUMBER(38)
+
+SQL> drop borrower;
+drop borrower
+     *
+ERROR at line 1:
+ORA-00950: invalid DROP option 
+
+
+SQL> drop  table borrower;
+
+Table dropped.
+
+SQL> drop table customer;
+drop table customer
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys 
+
+
+SQL> drop table depositor;
+
+Table dropped.
+
+SQL> drop table customer;
+
+Table dropped.
+
+SQL> drop table account;
+
+Table dropped.
+
+SQL> drop table branch;
+drop table branch
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys 
+
+
+SQL> drop table loan;
+
+Table dropped.
+
+SQL> drop table branch;
+
+Table dropped.
+
+SQL> spool off;

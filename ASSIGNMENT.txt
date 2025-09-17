@@ -1,0 +1,246 @@
+SQL>  CREATE TABLE DEPARTMENT ( DEPTID VARCHAR2 (20) PRIMARY KEY, DEPTNAME VARCHAR2(20), LOCATION CHAR(19));
+
+Table created.
+
+SQL> DESC DEPARTMENT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ DEPTID                                    NOT NULL VARCHAR2(20)
+ DEPTNAME                                           VARCHAR2(20)
+ LOCATION                                           CHAR(19)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 03:50:18                             
+
+SQL> 
+SQL> CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) PRIMARY KEY NOT NULL,FACULTYNAME VARCHAR2(20) NOT NULL,SPECIALISATION VARCHAR2(20)NOT NULL,CORECOURSE VARCHAR2(10) NOT NULL ,OPENELECTIVE_COURSE VARCHAR2(20) NOT NULL,ELECTIVE_COURSE VARCHAR2(20)NOT NULL);
+
+Table created.
+
+SQL> DESC FACULTY;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ FACULTYID                                 NOT NULL VARCHAR2(20)
+ FACULTYNAME                               NOT NULL VARCHAR2(20)
+ SPECIALISATION                            NOT NULL VARCHAR2(20)
+ CORECOURSE                                NOT NULL VARCHAR2(10)
+ OPENELECTIVE_COURSE                       NOT NULL VARCHAR2(20)
+ ELECTIVE_COURSE                           NOT NULL VARCHAR2(20)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 04:24:44                             
+
+SQL> DROP TABLE FACULTY;
+
+Table dropped.
+
+SQL> CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) PRIMARY KEY NOT NULL,FACULTYNAME VARCHAR2(20) NOT NULL,DEPTID VARCHAR2(20) NOT NULL REFERENCES DEPARTMENT(DEPTID),SPECIALISATION VARCHAR2(20);
+CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) PRIMARY KEY NOT NULL,FACULTYNAME VARCHAR2(20) NOT NULL,DEPTID VARCHAR2(20) NOT NULL REFERENCES DEPARTMENT(DEPTID),SPECIALISATION VARCHAR2(20)
+                                                                                                                                                                                         *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) PRIMARY KEY NOT NULL,FACULTYNAME VARCHAR2(20) NOT NULL,DEPTID VARCHAR2(20) NOT NULL REFERENCES DEPARTMENT(DEPTID),SPECIALISATION VARCHAR2(20));
+
+Table created.
+
+SQL> DESC FACULTY;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ FACULTYID                                 NOT NULL VARCHAR2(20)
+ FACULTYNAME                               NOT NULL VARCHAR2(20)
+ DEPTID                                    NOT NULL VARCHAR2(20)
+ SPECIALISATION                                     VARCHAR2(20)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 04:27:18                             
+
+SQL> CREATE TABLE FACULTY (COURSEID VARCHAR2(20) PRIMARY KEY NOT NULL,CREADIT INT NOT NULL,COURSENAMEVARCHAR2(20)NOT NULL,CORECOURSE VARCHAR2(10) NOT NULL ,OPENELECTIVE_COURSE VARCHAR2(20) NOT NULL,ELECTIVE_COURSE VARCHAR2(20)NOT NULL),DEPTID VARCHAR2(20) REFERENCESDEPARTMENT(DEPTID));
+CREATE TABLE FACULTY (COURSEID VARCHAR2(20) PRIMARY KEY NOT NULL,CREADIT INT NOT NULL,COURSENAMEVARCHAR2(20)NOT NULL,CORECOURSE VARCHAR2(10) NOT NULL ,OPENELECTIVE_COURSE VARCHAR2(20) NOT NULL,ELECTIVE_COURSE VARCHAR2(20)NOT NULL),DEPTID VARCHAR2(20) REFERENCESDEPARTMENT(DEPTID))
+                                                                                                        *
+ERROR at line 1:
+ORA-00902: invalid datatype 
+
+
+SQL> CREATE TABLE FACULTY (COURSEID VARCHAR2(20) PRIMARY KEY NOT NULL,CREDIT INT NOT NULL,COURSENAME VARCHAR2(20)NOT NULL,CORECOURSE VARCHAR2(10) NOT NULL ,OPENELECTIVE_COURSE VARCHAR2(20) NOT NULL,ELECTIVE_COURSE VARCHAR2(20)NOT NULL),DEPTID VARCHAR2(20) REFERENCESDEPARTMENT(DEPTID));
+CREATE TABLE FACULTY (COURSEID VARCHAR2(20) PRIMARY KEY NOT NULL,CREDIT INT NOT NULL,COURSENAME VARCHAR2(20)NOT NULL,CORECOURSE VARCHAR2(10) NOT NULL ,OPENELECTIVE_COURSE VARCHAR2(20) NOT NULL,ELECTIVE_COURSE VARCHAR2(20)NOT NULL),DEPTID VARCHAR2(20) REFERENCESDEPARTMENT(DEPTID))
+                                                                                                                                                                                                                                      *
+ERROR at line 1:
+ORA-00922: missing or invalid option 
+
+
+SQL> CREATE TABLE COURSES (COURSEID VARCHAR2(10) PRIMARY KEY NOT NULL,CREDIT INT NOT NULL,COURSENAME VARCHAR2(20)NOT NULL,CORECOURSE VARCHAR2(10) NOT NULL ,OPENELECTIVE_COURSE VARCHAR2(20) NOT NULL,ELECTIVE_COURSE VARCHAR2(20)NOT NULL),DEPTID VARCHAR2(20) REFERENCESDEPARTMENT(DEPTID));
+CREATE TABLE COURSES (COURSEID VARCHAR2(10) PRIMARY KEY NOT NULL,CREDIT INT NOT NULL,COURSENAME VARCHAR2(20)NOT NULL,CORECOURSE VARCHAR2(10) NOT NULL ,OPENELECTIVE_COURSE VARCHAR2(20) NOT NULL,ELECTIVE_COURSE VARCHAR2(20)NOT NULL),DEPTID VARCHAR2(20) REFERENCESDEPARTMENT(DEPTID))
+                                                                                                                                                                                                                                      *
+ERROR at line 1:
+ORA-00922: missing or invalid option 
+
+
+SQL> CREATE TABLE COURSES(COURSEID VARCHAR2(10) PRIMARY KEY NOT NULL,CREDIT CHAR (10) NOT NULL,COURSENAME VARCHAR2(20) NOT NULL,CORECOURSE VARCHAR2(10) NOT NULL ,OPENELECTIVE_COURSE VARCHAR2(20) NOT NULL,ELECTIVE_COURSE VARCHAR2(20) NOT NULL,DEPTID VARCHAR2(20) REFERENCES DEPARTMENT(DEPTID));
+
+Table created.
+
+SQL> DESC COURSES;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ COURSEID                                  NOT NULL VARCHAR2(10)
+ CREDIT                                    NOT NULL CHAR(10)
+ COURSENAME                                NOT NULL VARCHAR2(20)
+ CORECOURSE                                NOT NULL VARCHAR2(10)
+ OPENELECTIVE_COURSE                       NOT NULL VARCHAR2(20)
+ ELECTIVE_COURSE                           NOT NULL VARCHAR2(20)
+ DEPTID                                             VARCHAR2(20)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 04:32:58                             
+
+SQL> 
+SQL> CREATE TABLE STUDENT (ROLL_NO INT PRIMARY KEY NOT NULL,STUDENTNAME VARCHAR2(20) NOT NULL,ADDRESS VARCHAR2(20));
+CREATE TABLE STUDENT (ROLL_NO INT PRIMARY KEY NOT NULL,STUDENTNAME VARCHAR2(20) NOT NULL,ADDRESS VARCHAR2(20))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> CREATE TABLE STUDENT (ROLL_NO INT PRIMARY KEY NOT NULL,STUDENT_NAME VARCHAR2(20) NOT NULL,ADDRESS VARCHAR2(20));
+CREATE TABLE STUDENT (ROLL_NO INT PRIMARY KEY NOT NULL,STUDENT_NAME VARCHAR2(20) NOT NULL,ADDRESS VARCHAR2(20))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> CREATE TABLE STUDENT(ROLL_NO INT PRIMARY KEY NOT NULL,STUDENT_NAME VARCHAR2(20) NOT NULL,ADDRESS VARCHAR2(20));
+CREATE TABLE STUDENT(ROLL_NO INT PRIMARY KEY NOT NULL,STUDENT_NAME VARCHAR2(20) NOT NULL,ADDRESS VARCHAR2(20))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> CREATE TABLE STUDENT1(ROLL_NO INT PRIMARY KEY NOT NULL,STUDENT_NAME VARCHAR2(20) NOT NULL,ADDRESS VARCHAR2(20));
+
+Table created.
+
+SQL> DESC STUDENT1;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLL_NO                                   NOT NULL NUMBER(38)
+ STUDENT_NAME                              NOT NULL VARCHAR2(20)
+ ADDRESS                                            VARCHAR2(20)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 04:36:12                             
+
+SQL> CREATE TABLE REGISTERS(ROLL_NO  INT REFERENCES STUDENT1(ROLL_NO),COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),PRIMARYKEY(COURSEID,ROLL_NO));
+CREATE TABLE REGISTERS(ROLL_NO  INT REFERENCES STUDENT1(ROLL_NO),COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),PRIMARYKEY(COURSEID,ROLL_NO))
+                                                                                                                              *
+ERROR at line 1:
+ORA-00902: invalid datatype 
+
+
+SQL> CREATE TABLE REGISTERS(ROLL_NO  NUMBER(38)REFERENCES STUDENT1(ROLL_NO),COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),PRIMARYKEY(COURSEID,ROLL_NO));
+CREATE TABLE REGISTERS(ROLL_NO  NUMBER(38)REFERENCES STUDENT1(ROLL_NO),COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),PRIMARYKEY(COURSEID,ROLL_NO))
+                                                                                                                                    *
+ERROR at line 1:
+ORA-00902: invalid datatype 
+
+
+SQL> CREATE TABLE REGISTERS(ROLL_NO INT REFERENCES STUDENT1(ROLL_NO),COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),PRIMARYKEY(COURSEID,ROLL_NO));
+CREATE TABLE REGISTERS(ROLL_NO INT REFERENCES STUDENT1(ROLL_NO),COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),PRIMARYKEY(COURSEID,ROLL_NO))
+                                                                                                                             *
+ERROR at line 1:
+ORA-00902: invalid datatype 
+
+
+SQL> DROP TABLE STUDENT;
+
+Table dropped.
+
+SQL> RENAME STUDENT1 TO STUDENT;
+
+Table renamed.
+
+SQL> DESC STUDENT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLL_NO                                   NOT NULL NUMBER(38)
+ STUDENT_NAME                              NOT NULL VARCHAR2(20)
+ ADDRESS                                            VARCHAR2(20)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 04:44:01                             
+
+SQL> CREATE TABLE TEACHES(FACULTYID VARCHAR2(20) REFERENCES FACULTY(FACULTYID),COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),
+  2  PRIMARY KEY (FACULTYID,COURSEID)
+  3  );
+
+Table created.
+
+SQL> DESC TEACHES;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ FACULTYID                                 NOT NULL VARCHAR2(20)
+ COURSEID                                  NOT NULL VARCHAR2(10)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 04:46:44                             
+
+SQL> CREATE TABLE REGISTERS(ROLL_NO INT REFERENCES STUDENT(ROLL_NO),COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),                   PRIMARY KEY (ROLL_NO,COURSEID));
+
+Table created.
+
+SQL> DESC REGISTRES;
+ERROR:
+ORA-04043: object REGISTRES does not exist 
+
+
+SQL> DESC REGISTERS;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLL_NO                                   NOT NULL NUMBER(38)
+ COURSEID                                  NOT NULL VARCHAR2(10)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 04:49:19                             
+
+SQL> CREATE TABLE COURSECOORDINATOR (COURSEID VARCHAR2(10) REFERENCES COURSES(COURSEID),FACULTYID VARCHAR2(20) REFERENCES FACULTY(FACULTYID), PRIMARY KEY (COURSEID,FACULTYID));
+
+Table created.
+
+SQL> DESC COURSECOORDINATOR;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ COURSEID                                  NOT NULL VARCHAR2(10)
+ FACULTYID                                 NOT NULL VARCHAR2(20)
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      23-FEB-2024 04:53:03                             
+
+SQL> SPOOL OFF;

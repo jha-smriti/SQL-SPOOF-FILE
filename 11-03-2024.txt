@@ -1,0 +1,809 @@
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 MUMBAI               SMRITI               BANDRA                     
+   2206297 BBSR                 ADITI                JAYDEV                     
+   2206298 BBSR                 PRATYUSH             JAYDEV                     
+   2206299 DELHI                ASHUTOSH             BOISAR                     
+   2206300 BBSR                 ANKIT                KELWA                      
+   2206301 MUMBAI               ANCHAL               NALASOPARA                 
+
+6 rows selected.
+
+SQL> SET LINESIZE 150;
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                                                                                      
+---------- -------------------- -------------------- --------------------                                                                             
+   2206296 MUMBAI               SMRITI               BANDRA                                                                                           
+   2206297 BBSR                 ADITI                JAYDEV                                                                                           
+   2206298 BBSR                 PRATYUSH             JAYDEV                                                                                           
+   2206299 DELHI                ASHUTOSH             BOISAR                                                                                           
+   2206300 BBSR                 ANKIT                KELWA                                                                                            
+   2206301 MUMBAI               ANCHAL               NALASOPARA                                                                                       
+
+6 rows selected.
+
+SQL> DROP TABLE CUSTOMER;
+DROP TABLE CUSTOMER
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys 
+
+
+SQL> DROP TABLE DEPOSITOR;
+
+Table dropped.
+
+SQL> DROP TABLE BORROWER;
+
+Table dropped.
+
+SQL> DROP TABLE LOAN;
+
+Table dropped.
+
+SQL> DROP TABLE BRANCH;
+DROP TABLE BRANCH
+           *
+ERROR at line 1:
+ORA-02449: unique/primary keys in table referenced by foreign keys 
+
+
+SQL> DROP TABLE ACCOUNT;
+
+Table dropped.
+
+SQL> DROP TABLE BRANCH;
+
+Table dropped.
+
+SQL> DROP TABLE CUSTOMER;
+
+Table dropped.
+
+SQL> SELECT TO_NUMBER('123') AS numeric_value FROM dual;
+
+NUMERIC_VALUE                                                                                                                                         
+-------------                                                                                                                                         
+          123                                                                                                                                         
+
+SQL> SELECT TO_NUMBER('SIXFIVETHREE') AS numeric_value FROM dual;
+SELECT TO_NUMBER('SIXFIVETHREE') AS numeric_value FROM dual
+                 *
+ERROR at line 1:
+ORA-01722: invalid number 
+
+
+SQL> SELECT TO_NUMBER('786') AS numeric_value FROM dual;
+
+NUMERIC_VALUE                                                                                                                                         
+-------------                                                                                                                                         
+          786                                                                                                                                         
+
+SQL> SELECT TO_CHAR(SYSDATE, 'YYYY-MM-DD HH24:MI:SS') AS formatted_date FROM dual;
+
+FORMATTED_DATE                                                                                                                                        
+-------------------                                                                                                                                   
+2024-03-11 01:16:05                                                                                                                                   
+
+SQL> CREATE TABLE CUSTOMER ( CUSTNO NUMBER (12) PRIMARY KEY ,CUSTCITY VARCHAR2 (20) CHECK (CUSTCITY IN('BBSR','DELHI','MUMBAI')),CUSTNAME VARCHAR2(20),CUST_STREET VARCHAR2(20));
+
+Table created.
+
+SQL> DESC CUSTOMER;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ CUSTNO                                                                              NOT NULL NUMBER(12)
+ CUSTCITY                                                                                     VARCHAR2(20)
+ CUSTNAME                                                                                     VARCHAR2(20)
+ CUST_STREET                                                                                  VARCHAR2(20)
+
+SQL> SET LINESIZE 150;
+SQL> DESC CUSTOMER;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ CUSTNO                                                                              NOT NULL NUMBER(12)
+ CUSTCITY                                                                                     VARCHAR2(20)
+ CUSTNAME                                                                                     VARCHAR2(20)
+ CUST_STREET                                                                                  VARCHAR2(20)
+
+SQL>  CREATE TABLE BRANCH (BRNAME VARCHAR2(10) PRIMARY KEY , BRCITY VARCHAR2(10) CHECK (BRCITY IN ('BBSR','MUMBAI','DELHI')));
+
+Table created.
+
+SQL> DESC BRANCH;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ BRNAME                                                                              NOT NULL VARCHAR2(10)
+ BRCITY                                                                                       VARCHAR2(10)
+
+SQL> CREATE TABLE ACCOUNT (ACC_NO VARCHAR2(10) PRIMARY KEY,BALANCE NUMBER CHECK (BALANCE > 1000), BRNAME  VARCHAR2(10) REFERENCES BRANCH (BRNAME));
+
+Table created.
+
+SQL> DESC ACCOUNT;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ ACC_NO                                                                              NOT NULL VARCHAR2(10)
+ BALANCE                                                                                      NUMBER
+ BRNAME                                                                                       VARCHAR2(10)
+
+SQL> CREATE TABLE LOAN(LOANNO VARCHAR2(10) PRIMARY KEY , AMOUNT NUMBER CHECK (AMOUNT > 0),BRNAME VARCHAR2(10) REFERENCES BRANCH(BRNAME));
+
+Table created.
+
+SQL> DESC LOAN;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ LOANNO                                                                              NOT NULL VARCHAR2(10)
+ AMOUNT                                                                                       NUMBER
+ BRNAME                                                                                       VARCHAR2(10)
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER(12) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO));
+
+Table created.
+
+SQL> DESC DEPOSITOR;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ CUSTNO                                                                                       NUMBER(12)
+ ACC_NO                                                                                       VARCHAR2(10)
+
+SQL> CREATE TABLE BORROWER(CUSTNO NUMBER(12) REFERENCES CUSTOMER (CUSTNO),LOANNO VARCHAR2(10) REFERENCES LOAN (LOANNO));
+
+Table created.
+
+SQL> DESC BORROWER;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ CUSTNO                                                                                       NUMBER(12)
+ LOANNO                                                                                       VARCHAR2(10)
+
+SQL> DROP TABLE BORROWER;
+
+Table dropped.
+
+SQL> CREATE TABLE BORROWER(CUSTNO NUMBER(12) REFERENCES CUSTOMER (CUSTNO),LOANNO VARCHAR2(10) REFERENCES LOAN (LOANNO),PRIMARY KEY(CUSTNO,LOANNO));
+
+Table created.
+
+SQL> DESC BORROWER;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ CUSTNO                                                                              NOT NULL NUMBER(12)
+ LOANNO                                                                              NOT NULL VARCHAR2(10)
+
+SQL> > DROP TABLE DEPOSITOR;
+SP2-0734: unknown command beginning "> DROP TAB..." - rest of line ignored.
+SQL> DROP TABLE DEPOSITOR;
+
+Table dropped.
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER(10) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO),PRIMARY KEY(CUSTNO,ACC_NO));
+
+Table created.
+
+SQL> DESC DEPOSITOR;
+ Name                                                                                Null?    Type
+ ----------------------------------------------------------------------------------- -------- --------------------------------------------------------
+ CUSTNO                                                                              NOT NULL NUMBER(10)
+ ACC_NO                                                                              NOT NULL VARCHAR2(10)
+
+SQL> insert into customer values(2206296,'BBSR','ADITI','JAYDEV')
+  2  
+SQL> insert into customer values(2206296,'BBSR','ADITI','JAYDEV') ,insert into customer values(2206297,'BBSR','SMRITI','JAYDEV');
+insert into customer values(2206296,'BBSR','ADITI','JAYDEV') ,insert into customer values(2206297,'BBSR','SMRITI','JAYDEV')
+                                                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> insert into customer values(2206296,'BBSR','ADITI','JAYDEV') , INSERT INTO customer  VALUES insert into customer values(2206297,'BBSR','SMRITI','JAYDEV');
+insert into customer values(2206296,'BBSR','ADITI','JAYDEV') , INSERT INTO customer  VALUES insert into customer values(2206297,'BBSR','SMRITI','JAYDEV')
+                                                             *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL>  (2206296, 'BBSR', 'ADITI', 'JAYDEV'),
+  2   (2206297, 'BBSR', 'SMRITI', 'JAYDEV');
+ (2206296, 'BBSR', 'ADITI', 'JAYDEV'),
+  *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword 
+
+
+SQL> INSERT INTO customer
+  2  VALUES
+  3   (2206296, 'BBSR', 'ADITI', 'JAYDEV'),
+  4      (2206297, 'BBSR', 'SMRITI', 'JAYDEV');
+ (2206296, 'BBSR', 'ADITI', 'JAYDEV'),
+                                     *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> INSERT INTO customer
+  2  VALUES
+  3  (2206296, 'BBSR', 'ADITI', 'JAYDEV'),
+  4  (2206297, 'BBSR', 'SMRITI', 'JAYDEV');
+(2206296, 'BBSR', 'ADITI', 'JAYDEV'),
+                                    *
+ERROR at line 3:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> insert into customer values(2206296,'BBSR','SMRITI','JAYDEV');
+
+1 row created.
+
+SQL> insert into customer values(2206297,'BBSR','ADITI','JAYDEV');
+
+1 row created.
+
+SQL>  insert into customer values(2206298,'MUMBAI','ANKIT','BANDRA');
+
+1 row created.
+
+SQL>  insert into customer values(2206299,'DELHI','ASHU','SAKET');
+
+1 row created.
+
+SQL> insert into customer values(2206300,'MUMBAI','SRAV','COLABA');
+
+1 row created.
+
+SQL> insert into customer values(2206301,'BBSR','PRATYUSH','VATIKA');
+
+1 row created.
+
+SQL>  insert into customer values(2206302,'BBSR','ANCHAL','CENTRAL PARK');
+
+1 row created.
+
+SQL>  insert into customer values(2206303,'MUMBAI','PIYUSH','THANE');
+
+1 row created.
+
+SQL>  insert into customer values(2206304,'DELHI','PRIYANSHU','GURGAON');
+
+1 row created.
+
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                                                                                      
+---------- -------------------- -------------------- --------------------                                                                             
+   2206296 BBSR                 SMRITI               JAYDEV                                                                                           
+   2206297 BBSR                 ADITI                JAYDEV                                                                                           
+   2206298 MUMBAI               ANKIT                BANDRA                                                                                           
+   2206299 DELHI                ASHU                 SAKET                                                                                            
+   2206300 MUMBAI               SRAV                 COLABA                                                                                           
+   2206301 BBSR                 PRATYUSH             VATIKA                                                                                           
+   2206302 BBSR                 ANCHAL               CENTRAL PARK                                                                                     
+   2206303 MUMBAI               PIYUSH               THANE                                                                                            
+   2206304 DELHI                PRIYANSHU            GURGAON                                                                                          
+
+9 rows selected.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> INSERT INTO BRANCH VALUES('KIIT','BBSR')
+  2  
+SQL> 
+SQL> INSERT INTO BRANCH VALUES('KIIT','BBSR');
+
+1 row created.
+
+SQL> INSERT INTO BRANCH VALUES('IITB','BBSR');
+
+1 row created.
+
+SQL>  INSERT INTO BRANCH VALUES('IITM','MUMBAI');
+
+1 row created.
+
+SQL> INSERT INTO BRANCH VALUES('JNU','DELHI');
+
+1 row created.
+
+SQL> SELECT * FROM BRANCH;
+
+BRNAME     BRCITY                                                                                                                                     
+---------- ----------                                                                                                                                 
+KIIT       BBSR                                                                                                                                       
+IITB       BBSR                                                                                                                                       
+IITM       MUMBAI                                                                                                                                     
+JNU        DELHI                                                                                                                                      
+
+SQL>  INSERT INTO ACCOUNT VALUES ('AOO1',23455,'KIIT');
+
+1 row created.
+
+SQL> INSERT INTO ACCOUNT VALUES ('AOO2',234567,'IITB');
+
+1 row created.
+
+SQL>  INSERT INTO ACCOUNT VALUES ('AOO3',1234,'IITM');
+
+1 row created.
+
+SQL> INSERT INTO ACCOUNT VALUES ('AOO4',234567,'JNU');
+
+1 row created.
+
+SQL> INSERT INTO ACCOUNT VALUES ('AOO5',5678,'IITB');
+
+1 row created.
+
+SQL> INSERT INTO ACCOUNT VALUES ('AOO6',56789,'IITB');
+
+1 row created.
+
+SQL> INSERT INTO ACCOUNT VALUES ('AOO7',1234567,'JNU');
+
+1 row created.
+
+SQL> INSERT INTO ACCOUNT VALUES ('AOO8',3452,'IITM');
+
+1 row created.
+
+SQL> : INSERT INTO ACCOUNT VALUES ('AOO9',15678,'IITM');
+SP2-0734: unknown command beginning ": INSERT I..." - rest of line ignored.
+SQL> INSERT INTO ACCOUNT VALUES ('AOO9',15678,'IITM');
+
+1 row created.
+
+SQL>  SELECT*FROM ACCOUNT;;
+ SELECT*FROM ACCOUNT;
+                    *
+ERROR at line 1:
+ORA-00911: invalid character 
+
+
+SQL>  SELECT*FROM ACCOUNT;
+
+ACC_NO        BALANCE BRNAME                                                                                                                          
+---------- ---------- ----------                                                                                                                      
+AOO1            23455 KIIT                                                                                                                            
+AOO2           234567 IITB                                                                                                                            
+AOO3             1234 IITM                                                                                                                            
+AOO4           234567 JNU                                                                                                                             
+AOO5             5678 IITB                                                                                                                            
+AOO6            56789 IITB                                                                                                                            
+AOO7          1234567 JNU                                                                                                                             
+AOO8             3452 IITM                                                                                                                            
+AOO9            15678 IITM                                                                                                                            
+
+9 rows selected.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL>  INSERT INTO LOAN VALUES('LOO1',123,'KIIT');
+
+1 row created.
+
+SQL> INSERT INTO LOAN VALUES('LOO2',456,'JNU');
+
+1 row created.
+
+SQL>  INSERT INTO LOAN VALUES('LOO3',6789,'IITM');
+
+1 row created.
+
+SQL>  INSERT INTO LOAN VALUES('LOO4',1234,'IITB');
+
+1 row created.
+
+SQL> INSERT INTO LOAN VALUES('LOO5',678,'IITB');
+
+1 row created.
+
+SQL> INSERT INTO LOAN VALUES('LOO6',1234,'IITB');
+
+1 row created.
+
+SQL>  INSERT INTO LOAN VALUES('LOO7',890,'IITB');
+
+1 row created.
+
+SQL>  INSERT INTO LOAN VALUES('LOO8',2345,'IITM');
+
+1 row created.
+
+SQL> INSERT INTO LOAN VALUES('LOO9',123,'JNU');
+
+1 row created.
+
+SQL> SELECT* FROM LOAN;
+
+LOANNO         AMOUNT BRNAME                                                                                                                          
+---------- ---------- ----------                                                                                                                      
+LOO1              123 KIIT                                                                                                                            
+LOO2              456 JNU                                                                                                                             
+LOO3             6789 IITM                                                                                                                            
+LOO4             1234 IITB                                                                                                                            
+LOO5              678 IITB                                                                                                                            
+LOO6             1234 IITB                                                                                                                            
+LOO7              890 IITB                                                                                                                            
+LOO8             2345 IITM                                                                                                                            
+LOO9              123 JNU                                                                                                                             
+
+9 rows selected.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> INSERT INTO DEPOSITOR VALUES(2206296,'AOO1');
+
+1 row created.
+
+SQL> INSERT INTO DEPOSITOR VALUES(2206298,'AOO2');
+
+1 row created.
+
+SQL>  CONNECT IT2206296;
+Enter password:
+ERROR:
+ORA-01017: invalid username/password; logon denied
+
+
+SQL> CONNECT IT2206296;
+Enter password:
+Connected.
+SQL> select * from depositor;
+
+    CUSTNO ACC_NO
+---------- ----------
+   2206296 AOO1
+   2206298 AOO2
+
+SQL> commit;
+
+Commit complete.
+
+SQL>  INSERT INTO DEPOSITOR VALUES(2206299,'AOO3')
+  2  ;
+
+1 row created.
+
+SQL> INSERT INTO DEPOSITOR VALUES(2206300,'AOO4');
+
+1 row created.
+
+SQL> INSERT INTO DEPOSITOR VALUES(2206301,'AOO5');
+
+1 row created.
+
+SQL> INSERT INTO DEPOSITOR VALUES(2206302,'AOO6');
+
+1 row created.
+
+SQL>  INSERT INTO DEPOSITOR VALUES(2206303,'AOO7');
+
+1 row created.
+
+SQL>  INSERT INTO DEPOSITOR VALUES(2206304,'AOO8');
+
+1 row created.
+
+SQL>  INSERT INTO DEPOSITOR VALUES(2206305,'AOO9');
+ INSERT INTO DEPOSITOR VALUES(2206305,'AOO9')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009741) violated - parent key
+not found
+
+
+SQL> select * from depositor;
+
+    CUSTNO ACC_NO
+---------- ----------
+   2206296 AOO1
+   2206298 AOO2
+   2206299 AOO3
+   2206300 AOO4
+   2206301 AOO5
+   2206302 AOO6
+   2206303 AOO7
+   2206304 AOO8
+
+8 rows selected.
+
+SQL>  INSERT INTO DEPOSITOR VALUES(2206297,'AOO9');
+
+1 row created.
+
+SQL> select * from depositor;
+
+    CUSTNO ACC_NO
+---------- ----------
+   2206296 AOO1
+   2206298 AOO2
+   2206299 AOO3
+   2206300 AOO4
+   2206301 AOO5
+   2206302 AOO6
+   2206303 AOO7
+   2206304 AOO8
+   2206297 AOO9
+
+9 rows selected.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> INSERT INTO BORROWER VALUES(2206296,'LOO1')
+  2  ;
+
+1 row created.
+
+SQL> INSERT INTO BORROWER VALUES(2206297,'LOO2');
+
+1 row created.
+
+SQL> INSERT INTO BORROWER VALUES(2206298,'LOO3');
+
+1 row created.
+
+SQL> INSERT INTO BORROWER VALUES(2206299,'LOO4');
+
+1 row created.
+
+SQL> INSERT INTO BORROWER VALUES(2206300,'LOO5');
+
+1 row created.
+
+SQL> INSERT INTO BORROWER VALUES(2206301,'LOO6');
+
+1 row created.
+
+SQL> INSERT INTO BORROWER VALUES(2206302,'LOO7');
+
+1 row created.
+
+SQL> INSERT INTO BORROWER VALUES(2206303,'LOO8');
+
+1 row created.
+
+SQL> INSERT INTO BORROWER VALUES(2206304,'LOO9');
+
+1 row created.
+
+SQL> select * from borrower;;
+select * from borrower;
+                      *
+ERROR at line 1:
+ORA-00911: invalid character
+
+
+SQL> select * from borrower;
+
+    CUSTNO LOANNO
+---------- ----------
+   2206296 LOO1
+   2206297 LOO2
+   2206298 LOO3
+   2206299 LOO4
+   2206300 LOO5
+   2206301 LOO6
+   2206302 LOO7
+   2206303 LOO8
+   2206304 LOO9
+
+9 rows selected.
+
+SQL> select * from branch;
+
+BRNAME     BRCITY
+---------- ----------
+KIIT       BBSR
+IITB       BBSR
+IITM       MUMBAI
+JNU        DELHI
+
+SQL> commit;
+
+Commit complete.
+
+SQL>
+ set linesize 300;
+SQL> select * from customer;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET
+---------- -------------------- -------------------- --------------------
+   2206296 BBSR                 SMRITI               JAYDEV
+   2206297 BBSR                 ADITI                JAYDEV
+   2206298 MUMBAI               ANKIT                BANDRA
+   2206299 DELHI                ASHU                 SAKET
+   2206300 MUMBAI               SRAV                 COLABA
+   2206301 BBSR                 PRATYUSH             VATIKA
+   2206302 BBSR                 ANCHAL               CENTRAL PARK
+   2206303 MUMBAI               PIYUSH               THANE
+   2206304 DELHI                PRIYANSHU            GURGAON
+
+9 rows selected.
+
+SQL> set linesize 800;
+SQL> select * from customer;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET
+---------- -------------------- -------------------- --------------------
+   2206296 BBSR                 SMRITI               JAYDEV
+   2206297 BBSR                 ADITI                JAYDEV
+   2206298 MUMBAI               ANKIT                BANDRA
+   2206299 DELHI                ASHU                 SAKET
+   2206300 MUMBAI               SRAV                 COLABA
+   2206301 BBSR                 PRATYUSH             VATIKA
+   2206302 BBSR                 ANCHAL               CENTRAL PARK
+   2206303 MUMBAI               PIYUSH               THANE
+   2206304 DELHI                PRIYANSHU            GURGAON
+
+9 rows selected.
+
+SQL> set linesize 100;
+SQL> select * from customer;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET
+---------- -------------------- -------------------- --------------------
+   2206296 BBSR                 SMRITI               JAYDEV
+   2206297 BBSR                 ADITI                JAYDEV
+   2206298 MUMBAI               ANKIT                BANDRA
+   2206299 DELHI                ASHU                 SAKET
+   2206300 MUMBAI               SRAV                 COLABA
+   2206301 BBSR                 PRATYUSH             VATIKA
+   2206302 BBSR                 ANCHAL               CENTRAL PARK
+   2206303 MUMBAI               PIYUSH               THANE
+   2206304 DELHI                PRIYANSHU            GURGAON
+
+9 rows selected.
+
+SQL> set linesize 10;
+SQL> select * from customer;
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+   2206296
+BBSR
+SMRITI
+JAYDEV
+
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+   2206297
+BBSR
+ADITI
+JAYDEV
+
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+   2206298
+MUMBAI
+ANKIT
+BANDRA
+
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+   2206299
+DELHI
+ASHU
+SAKET
+
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+   2206300
+MUMBAI
+SRAV
+COLABA
+
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+   2206301
+BBSR
+PRATYUSH
+VATIKA
+
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+   2206302
+BBSR
+ANCHAL
+CENTRAL PA
+RK
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+
+   2206303
+MUMBAI
+PIYUSH
+THANE
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+
+   2206304
+DELHI
+PRIYANSHU
+GURGAON
+
+    CUSTNO
+----------
+CUSTCITY
+----------
+CUSTNAME
+----------
+CUST_STREE
+----------
+
+
+9 rows selected.
+
+SQL>

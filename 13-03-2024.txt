@@ -1,0 +1,904 @@
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 BBSR                 SMRITI               JAYDEV                     
+   2206297 BBSR                 ADITI                JAYDEV                     
+   2206298 MUMBAI               ANKIT                BANDRA                     
+   2206299 DELHI                ASHU                 SAKET                      
+   2206300 MUMBAI               SRAV                 COLABA                     
+   2206301 BBSR                 PRATYUSH             VATIKA                     
+   2206302 BBSR                 ANCHAL               CENTRAL PARK               
+   2206303 MUMBAI               PIYUSH               THANE                      
+   2206304 DELHI                PRIYANSHU            GURGAON                    
+
+9 rows selected.
+
+SQL> SELECT * FROM DEPOSITOR;
+
+    CUSTNO ACC_NO                                                               
+---------- ----------                                                           
+   2206296 AOO1                                                                 
+   2206297 AOO9                                                                 
+   2206298 AOO2                                                                 
+   2206299 AOO3                                                                 
+   2206300 AOO4                                                                 
+   2206301 AOO5                                                                 
+   2206302 AOO6                                                                 
+   2206303 AOO7                                                                 
+   2206304 AOO8                                                                 
+
+9 rows selected.
+
+SQL> SELECT * FROM LOAN;
+
+LOANNO         AMOUNT BRNAME                                                    
+---------- ---------- ----------                                                
+LOO1              123 KIIT                                                      
+LOO2              456 JNU                                                       
+LOO3             6789 IITM                                                      
+LOO4             1234 IITB                                                      
+LOO5              678 IITB                                                      
+LOO6             1234 IITB                                                      
+LOO7              890 IITB                                                      
+LOO8             2345 IITM                                                      
+LOO9              123 JNU                                                       
+
+9 rows selected.
+
+SQL> SELECT * FROM BRANCH;
+
+BRNAME     BRCITY                                                               
+---------- ----------                                                           
+KIIT       BBSR                                                                 
+IITB       BBSR                                                                 
+IITM       MUMBAI                                                               
+JNU        DELHI                                                                
+
+SQL> SELECT * FROM BORROWER;
+
+    CUSTNO LOANNO                                                               
+---------- ----------                                                           
+   2206296 LOO1                                                                 
+   2206297 LOO2                                                                 
+   2206298 LOO3                                                                 
+   2206299 LOO4                                                                 
+   2206300 LOO5                                                                 
+   2206301 LOO6                                                                 
+   2206302 LOO7                                                                 
+   2206303 LOO8                                                                 
+   2206304 LOO9                                                                 
+
+9 rows selected.
+
+SQL> SELECT * FROM ACCOUNT;
+
+ACC_NO        BALANCE BRNAME                                                    
+---------- ---------- ----------                                                
+AOO1            23455 KIIT                                                      
+AOO2           234567 IITB                                                      
+AOO3             1234 IITM                                                      
+AOO4           234567 JNU                                                       
+AOO5             5678 IITB                                                      
+AOO6            56789 IITB                                                      
+AOO7          1234567 JNU                                                       
+AOO8             3452 IITM                                                      
+AOO9            15678 IITM                                                      
+
+9 rows selected.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 02:20:39                             
+
+SQL> SELECT * FROM TAB;
+
+TNAME                          TABTYPE  CLUSTERID                               
+------------------------------ ------- ----------                               
+ACCOUNT                        TABLE                                            
+BORROWER                       TABLE                                            
+BRANCH                         TABLE                                            
+COURSECOORDINATOR2206296       TABLE                                            
+COURSES2206296                 TABLE                                            
+CUSTOMER                       TABLE                                            
+DEPARTMENT2206296              TABLE                                            
+DEPOSITOR                      TABLE                                            
+EMP                            TABLE                                            
+EMPIT                          TABLE                                            
+EMPLOYEE                       TABLE                                            
+
+TNAME                          TABTYPE  CLUSTERID                               
+------------------------------ ------- ----------                               
+FACULTY2206296                 TABLE                                            
+LEFT                           TABLE                                            
+LOAN                           TABLE                                            
+REGISTERS2206296               TABLE                                            
+RIGHT                          TABLE                                            
+STUD                           TABLE                                            
+STUD1                          TABLE                                            
+STUDENT2206296                 TABLE                                            
+TEACHES2206296                 TABLE                                            
+XYZ                            TABLE                                            
+
+21 rows selected.
+
+SQL> SELECT * FROM EMPLOYEE;
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1001 SMRITI          IT         1001                                            
+1002 KARTIK          IT         1002                                            
+1003 SRAVASTI        IT         1003                                            
+1004 PRATYUSH        IT         1004                                            
+1005 ADITI           IT         1005                                            
+1006 ANKIT           IT         1006                                            
+1007 ASHU            CSE        1007                                            
+1008 ANCHAL          CSE        1008                                            
+
+8 rows selected.
+
+SQL> SELECT * FROM EMP;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  AMAR_KUMAR           24-JUL-06      12000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+9 rows selected.
+
+SQL> SELECT * FROM EMPIT;
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1001 SMRITI          IT         1001                                            
+1002 KARTIK          IT         1002                                            
+1003 SRAVASTI        IT         1003                                            
+1004 PRATYUSH        IT         1004                                            
+1005 ADITI           IT         1005                                            
+1006 ANKIT           IT         1006                                            
+
+6 rows selected.
+
+SQL> DROP TABLE EMPIT;
+
+Table dropped.
+
+SQL> CREATE TABLE EMPIT AS (SELECT EMPID, EMPNAME, HOD  FROM EMPWHERE DEPTNAME = 'IT');
+CREATE TABLE EMPIT AS (SELECT EMPID, EMPNAME, HOD  FROM EMPWHERE DEPTNAME = 'IT')
+                                                                          *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> CREATE TABLE EMPIT AS (SELECT EMPID, EMPNAME, HOD  FROM EMPWHERE DEPTNAME = 'IT');
+CREATE TABLE EMPIT AS (SELECT EMPID, EMPNAME, HOD  FROM EMPWHERE DEPTNAME = 'IT')
+                                                                          *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> DESC EMP;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPID                                     NOT NULL CHAR(5)
+ NAME                                               VARCHAR2(20)
+ DOJ                                                DATE
+ BASIC                                              NUMBER
+ DA                                                 NUMBER
+ HRA                                                NUMBER
+
+SQL> CREATE TABLE EMPIT AS (SELECT EMPID, EMPNAME, HOD  FROM EMPLOYEE WHERE DEPTNAME = 'IT');
+
+Table created.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 02:35:20                             
+
+SQL> DESC EMPIT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPID                                              CHAR(4)
+ EMPNAME                                            VARCHAR2(15)
+ HOD                                                CHAR(4)
+
+SQL> SELECT * FROM EMPLOYEE;
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1001 SMRITI          IT         1001                                            
+1002 KARTIK          IT         1002                                            
+1003 SRAVASTI        IT         1003                                            
+1004 PRATYUSH        IT         1004                                            
+1005 ADITI           IT         1005                                            
+1006 ANKIT           IT         1006                                            
+1007 ASHU            CSE        1007                                            
+1008 ANCHAL          CSE        1008                                            
+
+8 rows selected.
+
+SQL> SELECT * FROM EMPIT;
+
+EMPI EMPNAME         HOD                                                        
+---- --------------- ----                                                       
+1001 SMRITI          1001                                                       
+1002 KARTIK          1002                                                       
+1003 SRAVASTI        1003                                                       
+1004 PRATYUSH        1004                                                       
+1005 ADITI           1005                                                       
+1006 ANKIT           1006                                                       
+
+6 rows selected.
+
+SQL> INSERT INTO EMPIT SELECT EMPID , EMPNAME,HOD FROM EMP WHERE DEPTNAME = 'CSCE';
+INSERT INTO EMPIT SELECT EMPID , EMPNAME,HOD FROM EMP WHERE DEPTNAME = 'CSCE'
+                                                            *
+ERROR at line 1:
+ORA-00904: "DEPTNAME": invalid identifier 
+
+
+SQL> INSERT INTO EMPIT SELECT EMPID , EMPNAME,HOD FROM EMPLOYEE WHERE DEPTNAME = 'CSCE';
+
+0 rows created.
+
+SQL> INSERT INTO EMPIT SELECT EMPID , EMPNAME,HOD FROM EMPLOYEE WHERE DEPTNAME = 'CSE';
+
+2 rows created.
+
+SQL> SELECT * FROM EMPIT;
+
+EMPI EMPNAME         HOD                                                        
+---- --------------- ----                                                       
+1001 SMRITI          1001                                                       
+1002 KARTIK          1002                                                       
+1003 SRAVASTI        1003                                                       
+1004 PRATYUSH        1004                                                       
+1005 ADITI           1005                                                       
+1006 ANKIT           1006                                                       
+1007 ASHU            1007                                                       
+1008 ANCHAL          1008                                                       
+
+8 rows selected.
+
+SQL> UPDATE EMPIT SET HOD = (SELECT HOD FROM EMPID WHERE EMPID ='1002') WHERE HOD = 1002;
+UPDATE EMPIT SET HOD = (SELECT HOD FROM EMPID WHERE EMPID ='1002') WHERE HOD = 1002
+                                        *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> UPDATE EMPIT SET HOD = (SELECT HOD FROM EMPIT WHERE EMPID ='1003') WHERE HOD = '1002';
+
+1 row updated.
+
+SQL> SELECT * FROM EMPIT;
+
+EMPI EMPNAME         HOD                                                        
+---- --------------- ----                                                       
+1001 SMRITI          1001                                                       
+1002 KARTIK          1003                                                       
+1003 SRAVASTI        1003                                                       
+1004 PRATYUSH        1004                                                       
+1005 ADITI           1005                                                       
+1006 ANKIT           1006                                                       
+1007 ASHU            1007                                                       
+1008 ANCHAL          1008                                                       
+
+8 rows selected.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 02:46:50                             
+
+SQL> ROLLBACK;
+
+Rollback complete.
+
+SQL> INSERT INTO EMPIT SELECT EMPID , EMPNAME,HOD FROM EMPLOYEE WHERE DEPTNAME = 'CSE';
+
+2 rows created.
+
+SQL> SELECT * FROM EMPIT;
+
+EMPI EMPNAME         HOD                                                        
+---- --------------- ----                                                       
+1001 SMRITI          1001                                                       
+1002 KARTIK          1002                                                       
+1003 SRAVASTI        1003                                                       
+1004 PRATYUSH        1004                                                       
+1005 ADITI           1005                                                       
+1006 ANKIT           1006                                                       
+1007 ASHU            1007                                                       
+1008 ANCHAL          1008                                                       
+
+8 rows selected.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> DELETE FROM EMPIT WHERE HOD =  ( SELECT HOD FROM EMPIT WHERE LOWER(EMPNAME) = 'smriti');
+
+1 row deleted.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 02:51:32                             
+
+SQL> select * from emp;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  AMAR_KUMAR           24-JUL-06      12000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+9 rows selected.
+
+SQL> CREATE TABLE EMP296 (EMPID VARCHAR2 (8) PRIMARY KEY , NAME CHAR (12), DOJ DATE, BASIC NUMBER , DA NUMBER , HRA NUMBER,CITY VARCHAR2 (5), MANAGERID VARCHAR2(8) REFERENCES EMP296(EMPID));
+
+Table created.
+
+SQL> DESC EMP296;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPID                                     NOT NULL VARCHAR2(8)
+ NAME                                               CHAR(12)
+ DOJ                                                DATE
+ BASIC                                              NUMBER
+ DA                                                 NUMBER
+ HRA                                                NUMBER
+ CITY                                               VARCHAR2(5)
+ MANAGERID                                          VARCHAR2(8)
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:04:58                             
+
+SQL> INSERT INTO EMP296 VALUES ('2206296','SMRITI','12-03-2022', 2500,12000,2300,'BBSR','2206300');
+INSERT INTO EMP296 VALUES ('2206296','SMRITI','12-03-2022', 2500,12000,2300,'BBSR','2206300')
+                                              *
+ERROR at line 1:
+ORA-01843: not a valid month 
+
+
+SQL> INSERT INTO EMP296 VALUES ('2206296','SMRITI','12-3-2022', 2500,12000,2300,'BBSR','2206300');
+INSERT INTO EMP296 VALUES ('2206296','SMRITI','12-3-2022', 2500,12000,2300,'BBSR','2206300')
+                                              *
+ERROR at line 1:
+ORA-01843: not a valid month 
+
+
+SQL> INSERT INTO EMP296 VALUES ('2206296','SMRITI','12-MAR-2022', 2500,12000,2300,'BBSR','2206300');
+INSERT INTO EMP296 VALUES ('2206296','SMRITI','12-MAR-2022', 2500,12000,2300,'BBSR','2206300')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009758) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO EMP296 VALUES ('2206296','SMRITI','12-MAR-2022', 2500,12000,2300,'BBSR','2206296');
+
+1 row created.
+
+SQL> INSERT INTO EMP296 VALUES ('22062997','ANKIT','12-MAR-2022', 255600,120980,23000,'UDAIPUR','2206297');
+INSERT INTO EMP296 VALUES ('22062997','ANKIT','12-MAR-2022', 255600,120980,23000,'UDAIPUR','2206297')
+                                                                                 *
+ERROR at line 1:
+ORA-12899: value too large for column "IT2206296"."EMP296"."CITY" (actual: 7, 
+maximum: 5) 
+
+
+SQL> INSERT INTO EMP296 VALUES ('22062997','ANKIT','12-MAR-2022', 255600,120980,23000,'PURI','2206297');
+INSERT INTO EMP296 VALUES ('22062997','ANKIT','12-MAR-2022', 255600,120980,23000,'PURI','2206297')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009758) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO EMP296 VALUES ('2206297','ANKIT','12-MAR-2022', 255600,120980,23000,'PURI','2206297');
+
+1 row created.
+
+SQL> INSERT INTO EMP296 VALUES ('2206298','ROHIT','12-MAY-2021', 25560,12980,237800,'GOA','2206298');
+
+1 row created.
+
+SQL> INSERT INTO EMP296 VALUES ('2206299','ASHU','12-DEC-2020', 255860,126980,237800,'GOA','2206298');
+
+1 row created.
+
+SQL> INSERT INTO EMP296 VALUES ('2206300','SRAV','12-NOV-2020', 2558460,1256980,2378070,'PANJI','2206297');
+
+1 row created.
+
+SQL> INSERT INTO EMP296 VALUES ('2206301','ANCHAL','12-OCT-2020', 2558460,1256980,2378070,'JAMUNA','2206299');
+INSERT INTO EMP296 VALUES ('2206301','ANCHAL','12-OCT-2020', 2558460,1256980,2378070,'JAMUNA','2206299')
+                                                                                     *
+ERROR at line 1:
+ORA-12899: value too large for column "IT2206296"."EMP296"."CITY" (actual: 6, 
+maximum: 5) 
+
+
+SQL> INSERT INTO EMP296 VALUES ('2206301','ANCHAL','12-OCT-2020', 2558460,1256980,2378070,'DELHI','2206299');
+
+1 row created.
+
+SQL> INSERT INTO EMP296 VALUES ('2206302','PRATYUSH','12-OCT-2020', 255460,12580,23070,'GOA','2206299');
+
+1 row created.
+
+SQL> SELECT * FROM EMP296;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR  2206296  
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206297  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206298  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+7 rows selected.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:19:57                             
+
+SQL> UPDATE EMP296 SET MANAGERID = NULL WHERE EMPID =ÿ'2206296';
+UPDATE EMP296 SET MANAGERID = NULL WHERE EMPID =ÿ'2206296'
+                                                  *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> UPDATE EMP296 SET MANAGERID = NULL WHERE EMPID =ÿ'2206296';
+UPDATE EMP296 SET MANAGERID = NULL WHERE EMPID =ÿ'2206296'
+                                                  *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> UPDATE EMP296 SET MANAGERID = NULL WHERE EMPID =ÿ'2206296';
+UPDATE EMP296 SET MANAGERID = NULL WHERE EMPID =ÿ'2206296'
+                                                  *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> UPDATE EMP296 SET MANAGERID = NULL WHERE EMPID = '2206231';
+
+0 rows updated.
+
+SQL> UPDATE EMP296 SET MANAGERID = NULL WHERE EMPID = '2206296';
+
+1 row updated.
+
+SQL> SELECT * FROM EMP296;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206297  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206298  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+7 rows selected.
+
+SQL> UPDATE EMP296 SET MANAGERID = '2206296' WHERE EMPID = '2206297';
+
+1 row updated.
+
+SQL> UPDATE EMP296 SET MANAGERID = '2206296' WHERE EMPID = '2206298';
+
+1 row updated.
+
+SQL> SELECT * FROM EMP296;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+7 rows selected.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:32:50                             
+
+SQL> SELECT * FROM EMP296 WHERE BASIC <ANY (SELECT BASIC FROM EMP296);
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:41:57                             
+
+SQL> SELECT * FROM EMP296 WHERE BASIC < (SELECT MAX(BASIC) FROM EMP296);
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:42:59                             
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ANY (SELECT BASIC FROM EMP296);
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+
+6 rows selected.
+
+SQL> SELECT * FROM EMP296 WHERE BASIC >  (SELECT MIN(BASIC) FROM EMP296);
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+6 rows selected.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:44:07                             
+
+SQL> SELECT MIN(BASIC) FROM EMP296SIC ;
+SELECT MIN(BASIC) FROM EMP296SIC 
+                       *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT MIN(BASIC) FROM EMP296 ;
+
+MIN(BASIC)                                                                      
+----------                                                                      
+      2500                                                                      
+
+SQL> SELECT * FROM EMP296;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+7 rows selected.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:45:19                             
+
+SQL> SELECT * FROM EMP296 WHERE CITY = ANY ( SELECT CITY FROM EMP296 WHERE LOWER(NAME)= 'smriti');
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+
+SQL> SELECT * FROM EMP296 WHERE CITY IN ( SELECT CITY FROM EMP296 WHERE LOWER(NAME)= 'smriti');
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:46:55                             
+
+SQL> select * from emp 296;
+select * from emp 296
+                  *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT * FROM EMP296;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+7 rows selected.
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp 296 where city = 'DELHI');
+SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp 296 where city = 'DELHI')
+                                                               *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp296 where city = 'DELHI');
+
+no rows selected
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp296 where city = 'goa');
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+
+7 rows selected.
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp296 where city = 'panji');
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+
+7 rows selected.
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp296 where city = 'bbsr');
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+
+7 rows selected.
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp296 where city = 'BBSR');
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+
+6 rows selected.
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp296 where city = 'PANJI');
+
+no rows selected
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL ( SELECT basic from emp296 where city = 'GOA');
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:52:52                             
+
+SQL> SELECT AVG(BASIC) FROM EMP296 GROUPBY CITY;
+SELECT AVG(BASIC) FROM EMP296 GROUPBY CITY
+                                      *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT AVG(BASIC) FROM EMP296 GROUP BY CITY;
+
+AVG(BASIC)                                                                      
+----------                                                                      
+      2500                                                                      
+   2558460                                                                      
+    255600                                                                      
+   2558460                                                                      
+    178960                                                                      
+
+SQL> SELECT AVG(BASIC), CITY FROM EMP296 GROUP BY CITY;
+
+AVG(BASIC) CITY                                                                 
+---------- -----                                                                
+      2500 BBSR                                                                 
+   2558460 DELHI                                                                
+    255600 PURI                                                                 
+   2558460 PANJI                                                                
+    178960 GOA                                                                  
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:56:23                             
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL (SELECT AVG(BASIC) FROM EMP296 GROUP BY CITY);
+
+no rows selected
+
+SQL> SELECT * FROM EMP296 WHERE BASIC < ALL (SELECT AVG(BASIC) FROM EMP296 GROUP BY CITY);
+
+no rows selected
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 03:58:01                             
+
+SQL> SELECT * FROM EMP296 WHERE BASIC < ALL (SELECT AVG(BASIC) FROM EMP296 GROUP BY CITY HAVING CITY = 'DELHI');
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 04:00:00                             
+
+SQL> SELECT * FROM EMP296 WHERE BASIC > ALL (SELECT AVG(BASIC) FROM EMP296 GROUP BY CITY);
+
+no rows selected
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 04:00:30                             
+
+SQL> SELECT ROWNUM, EMPID, NAME, BASIC,CITY FROM EMP296;
+
+    ROWNUM EMPID    NAME              BASIC CITY                                
+---------- -------- ------------ ---------- -----                               
+         1 2206296  SMRITI             2500 BBSR                                
+         2 2206297  ANKIT            255600 PURI                                
+         3 2206298  ROHIT             25560 GOA                                 
+         4 2206299  ASHU             255860 GOA                                 
+         5 2206300  SRAV            2558460 PANJI                               
+         6 2206301  ANCHAL          2558460 DELHI                               
+         7 2206302  PRATYUSH         255460 GOA                                 
+
+7 rows selected.
+
+SQL> SELECT ROWNUM, EMPID, NAME, BASIC,CITY FROM EMP296 ORDER BY CITY;
+
+    ROWNUM EMPID    NAME              BASIC CITY                                
+---------- -------- ------------ ---------- -----                               
+         1 2206296  SMRITI             2500 BBSR                                
+         6 2206301  ANCHAL          2558460 DELHI                               
+         7 2206302  PRATYUSH         255460 GOA                                 
+         3 2206298  ROHIT             25560 GOA                                 
+         4 2206299  ASHU             255860 GOA                                 
+         5 2206300  SRAV            2558460 PANJI                               
+         2 2206297  ANKIT            255600 PURI                                
+
+7 rows selected.
+
+SQL> SELECT ROWNUM, EMPID, NAME, BASIC,CITY FROM (SELECT * FROM EMP296 ORDER BY CITY);
+
+    ROWNUM EMPID    NAME              BASIC CITY                                
+---------- -------- ------------ ---------- -----                               
+         1 2206296  SMRITI             2500 BBSR                                
+         2 2206301  ANCHAL          2558460 DELHI                               
+         3 2206302  PRATYUSH         255460 GOA                                 
+         4 2206298  ROHIT             25560 GOA                                 
+         5 2206299  ASHU             255860 GOA                                 
+         6 2206300  SRAV            2558460 PANJI                               
+         7 2206297  ANKIT            255600 PURI                                
+
+7 rows selected.
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 04:02:25                             
+
+SQL> SELECT ROWNUM, EMPID, NAME, BASIC,CITY FROM (SELECT * FROM EMP296 ORDER BY CITY) WHERE ROWNUM <=3;
+
+    ROWNUM EMPID    NAME              BASIC CITY                                
+---------- -------- ------------ ---------- -----                               
+         1 2206296  SMRITI             2500 BBSR                                
+         2 2206301  ANCHAL          2558460 DELHI                               
+         3 2206298  ROHIT             25560 GOA                                 
+
+SQL>  SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      13-MAR-2024 04:02:52                             
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF

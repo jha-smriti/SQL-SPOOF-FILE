@@ -1,0 +1,39 @@
+SQL> CREATE TABLE depositor (
+  2      customer_number INT NOT NULL,
+  3      account_number INT NOT NULL,
+  4      PRIMARY KEY (customer_number, account_number),
+  5      FOREIGN KEY (customer_number) REFERENCES customer(customer_number),
+  6      FOREIGN KEY (account_number) REFERENCES account(account_number)
+  7  spool C:\Data\smi1.txt;
+spool C:\Data\smi1.txt
+*
+ERROR at line 7:
+ORA-00907: missing right parenthesis 
+
+
+SQL> CREATE TABLE depositor (acc_no INT NOT NULL,CUSTNO NUMBER (19) NOT NULL,PRIMARY KEY(acc_no,CUSTNO),FOREIGN KEY (acc_no) REFERENCES account(acc_no),FOREIGN KEY (CUSTNO) REFERENCES customer(CUSTNO));
+CREATE TABLE depositor (acc_no INT NOT NULL,CUSTNO NUMBER (19) NOT NULL,PRIMARY KEY(acc_no,CUSTNO),FOREIGN KEY (acc_no) REFERENCES account(acc_no),FOREIGN KEY (CUSTNO) REFERENCES customer(CUSTNO))
+                                                                                                                                           *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> desc account;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                             NUMBER(38)
+ BALANCE                                            NUMBER(10,2)
+ BN                                                 CHAR(12)
+
+SQL> SHOW CREATE TABLE customer;
+SP2-0158: unknown SHOW option "CREATE"
+SP2-0158: unknown SHOW option "TABLE"
+SP2-0158: unknown SHOW option "customer"
+SQL> SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME = 'customer';
+SELECT * FROM INFORMATION_SCHEMA.TABLE_CONSTRAINTS WHERE TABLE_NAME = 'customer'
+                                 *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> spool off;

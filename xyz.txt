@@ -1,0 +1,547 @@
+SQL> create table emp( empid char(5) primary key , name varchar(20), doj date, basic number, DA number,hra number;
+create table emp( empid char(5) primary key , name varchar(20), doj date, basic number, DA number,hra number
+                                                                                                           *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> create table emp( empid char(5) primary key , name varchar(20), doj date, basic number, DA number, hra number);
+
+Table created.
+
+SQL> desc emp;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPID                                     NOT NULL CHAR(5)
+ NAME                                               VARCHAR2(20)
+ DOJ                                                DATE
+ BASIC                                              NUMBER
+ DA                                                 NUMBER
+ HRA                                                NUMBER
+
+SQL> 
+SQL> insert into emp values ('10001','amiya','21-jan-2020',90000,45000,22000);
+
+1 row created.
+
+SQL> insert into emp values ('10003','binaya','2-apr-2021',85000,42000,20000);
+
+1 row created.
+
+SQL> insert into emp values ('10004','ambika','12-dec-2023',75000,33000,NULL);
+
+1 row created.
+
+SQL> insert into emp values ('10002','chinmayee','12-nov-2022',60000,NULL,15000);
+
+1 row created.
+
+SQL> SELECT * FROM EMP;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+
+SQL> SELECT * FROM EMP WHERE BASIC IS NULL;
+
+no rows selected
+
+SQL> SELECT * FROM EMP WHERE DA = NULL;
+
+no rows selected
+
+SQL> SELECT * FROM EMP WHERE DA IS NULL;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10002 chinmayee            12-NOV-22      60000                 15000           
+
+SQL> SELECT * FROM EMP ;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+
+SQL> SELECT * FROM EMP WHERE DOJ > '01-JAN-2021';
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+
+SQL> SELECT EMPID,doj FROM EMP;
+
+EMPID DOJ                                                                       
+----- ---------                                                                 
+10001 21-JAN-20                                                                 
+10003 02-APR-21                                                                 
+10004 12-DEC-23                                                                 
+10002 12-NOV-22                                                                 
+
+SQL> SELECT EMPID,to_char(doj,'dd-mon-yyyyy hh:mi:ss') from emp;
+
+EMPID TO_CHAR(DOJ,'DD-MON-YYYYYHH:MI                                            
+----- ------------------------------                                            
+10001 21-jan-20200 12:00:00                                                     
+10003 02-apr-20211 12:00:00                                                     
+10004 12-dec-20233 12:00:00                                                     
+10002 12-nov-20222 12:00:00                                                     
+
+SQL> insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC;
+Enter value for empid: 1006
+Enter value for name: DEBANSH
+Enter value for doj: 21-JAN-2020
+Enter value for basic: 100000
+old   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC
+new   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('1006','DEBANSH',to_date('21-JAN-2020','DD-MON-YYYY HH:MI:SS'),100000
+insert into emp  (empid,name,DOJ,BASIC) VALUES ('1006','DEBANSH',to_date('21-JAN-2020','DD-MON-YYYY HH:MI:SS'),100000
+                                                                                                                    *
+ERROR at line 1:
+ORA-00917: missing comma 
+
+
+SQL> insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC);
+Enter value for empid: 10007
+Enter value for name: smriti
+Enter value for doj: 21-jan-2023
+Enter value for basic: 2300000
+old   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC)
+new   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('10007','smriti',to_date('21-jan-2023','DD-MON-YYYY HH:MI:SS'),2300000)
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1006
+Enter value for name: aditi
+Enter value for doj: 21-jun-2024
+Enter value for basic: 4500000
+old   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC)
+new   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('1006','aditi',to_date('21-jun-2024','DD-MON-YYYY HH:MI:SS'),4500000)
+
+1 row created.
+
+SQL> /
+Enter value for empid: 100006
+Enter value for name: kanaaa
+Enter value for doj: 23-mar-2004
+Enter value for basic: 2300005
+old   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC)
+new   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('100006','kanaaa',to_date('23-mar-2004','DD-MON-YYYY HH:MI:SS'),2300005)
+insert into emp  (empid,name,DOJ,BASIC) VALUES ('100006','kanaaa',to_date('23-mar-2004','DD-MON-YYYY HH:MI:SS'),2300005)
+                                                *
+ERROR at line 1:
+ORA-12899: value too large for column "IT2206296"."EMP"."EMPID" (actual: 6, 
+maximum: 5) 
+
+
+SQL> /
+Enter value for empid: 10006
+Enter value for name: kanayaari
+Enter value for doj: 23-mar-2004
+Enter value for basic: 23005
+old   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC)
+new   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('10006','kanayaari',to_date('23-mar-2004','DD-MON-YYYY HH:MI:SS'),23005)
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1007
+Enter value for name: ankit
+Enter value for doj: 24-jul-2006
+Enter value for basic: 12000
+old   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC)
+new   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('1007','ankit',to_date('24-jul-2006','DD-MON-YYYY HH:MI:SS'),12000)
+
+1 row created.
+
+SQL> desc emp;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPID                                     NOT NULL CHAR(5)
+ NAME                                               VARCHAR2(20)
+ DOJ                                                DATE
+ BASIC                                              NUMBER
+ DA                                                 NUMBER
+ HRA                                                NUMBER
+
+SQL> SELECT * FROM EMP;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  ankit                24-JUL-06      12000                                 
+
+8 rows selected.
+
+SQL> select empid,name,doj from emp;
+
+EMPID NAME                 DOJ                                                  
+----- -------------------- ---------                                            
+10001 amiya                21-JAN-20                                            
+10003 binaya               02-APR-21                                            
+10004 ambika               12-DEC-23                                            
+10002 chinmayee            12-NOV-22                                            
+10007 smriti               21-JAN-23                                            
+1006  aditi                21-JUN-24                                            
+10006 kanayaari            23-MAR-04                                            
+1007  ankit                24-JUL-06                                            
+
+8 rows selected.
+
+SQL> select empid,name,to_char(doj,'dd-mon-yyyy hh:mi:ss') from emp;
+
+EMPID NAME                 TO_CHAR(DOJ,'DD-MON-YYYYHH:MI                        
+----- -------------------- -----------------------------                        
+10001 amiya                21-jan-2020 12:00:00                                 
+10003 binaya               02-apr-2021 12:00:00                                 
+10004 ambika               12-dec-2023 12:00:00                                 
+10002 chinmayee            12-nov-2022 12:00:00                                 
+10007 smriti               21-jan-2023 12:00:00                                 
+1006  aditi                21-jun-2024 12:00:00                                 
+10006 kanayaari            23-mar-2004 12:00:00                                 
+1007  ankit                24-jul-2006 12:00:00                                 
+
+8 rows selected.
+
+SQL> insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC);
+Enter value for empid: 10008
+Enter value for name: anki
+Enter value for doj: 11-nov-2020
+Enter value for basic: 
+old   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC)
+new   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('10008','anki',to_date('11-nov-2020','DD-MON-YYYY HH:MI:SS'),)
+insert into emp  (empid,name,DOJ,BASIC) VALUES ('10008','anki',to_date('11-nov-2020','DD-MON-YYYY HH:MI:SS'),)
+                                                                                                             *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> /
+Enter value for empid: 1008
+Enter value for name: smi
+Enter value for doj: 11-jan-2026 11:23:39
+Enter value for basic: 110000
+old   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('&EMPID','&NAME',to_date('&doj','DD-MON-YYYY HH:MI:SS'),&BASIC)
+new   1: insert into emp  (empid,name,DOJ,BASIC) VALUES ('1008','smi',to_date('11-jan-2026 11:23:39','DD-MON-YYYY HH:MI:SS'),110000)
+
+1 row created.
+
+SQL> select empid,name,to_char(doj,'dd-mon-yyyy hh:mi:ss') from emp;
+
+EMPID NAME                 TO_CHAR(DOJ,'DD-MON-YYYYHH:MI                        
+----- -------------------- -----------------------------                        
+10001 amiya                21-jan-2020 12:00:00                                 
+10003 binaya               02-apr-2021 12:00:00                                 
+10004 ambika               12-dec-2023 12:00:00                                 
+10002 chinmayee            12-nov-2022 12:00:00                                 
+10007 smriti               21-jan-2023 12:00:00                                 
+1006  aditi                21-jun-2024 12:00:00                                 
+10006 kanayaari            23-mar-2004 12:00:00                                 
+1007  ankit                24-jul-2006 12:00:00                                 
+1008  smi                  11-jan-2026 11:23:39                                 
+
+9 rows selected.
+
+SQL> rename emp to empit;
+
+Table renamed.
+
+SQL> select * from emp;
+select * from emp
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select * from empit
+  2  
+SQL> select * from empit;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  ankit                24-JUL-06      12000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+9 rows selected.
+
+SQL> rename empit to emp;
+
+Table renamed.
+
+SQL> select * from emp order by basic;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+1007  ankit                24-JUL-06      12000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+10002 chinmayee            12-NOV-22      60000                 15000           
+10004 ambika               12-DEC-23      75000      33000                      
+10003 binaya               02-APR-21      85000      42000      20000           
+10001 amiya                21-JAN-20      90000      45000      22000           
+1008  smi                  11-JAN-26     110000                                 
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+
+9 rows selected.
+
+SQL> select * from emp order by 4;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+1007  ankit                24-JUL-06      12000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+10002 chinmayee            12-NOV-22      60000                 15000           
+10004 ambika               12-DEC-23      75000      33000                      
+10003 binaya               02-APR-21      85000      42000      20000           
+10001 amiya                21-JAN-20      90000      45000      22000           
+1008  smi                  11-JAN-26     110000                                 
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+
+9 rows selected.
+
+SQL> select * from emp order by 3;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10006 kanayaari            23-MAR-04      23005                                 
+1007  ankit                24-JUL-06      12000                                 
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+10004 ambika               12-DEC-23      75000      33000                      
+1006  aditi                21-JUN-24    4500000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+9 rows selected.
+
+SQL> select * from emp;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  ankit                24-JUL-06      12000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+9 rows selected.
+
+SQL> select empid,name,basic+da+hra from emp;
+
+EMPID NAME                 BASIC+DA+HRA                                         
+----- -------------------- ------------                                         
+10001 amiya                      157000                                         
+10003 binaya                     147000                                         
+10004 ambika                                                                    
+10002 chinmayee                                                                 
+10007 smriti                                                                    
+1006  aditi                                                                     
+10006 kanayaari                                                                 
+1007  ankit                                                                     
+1008  smi                                                                       
+
+9 rows selected.
+
+SQL> select empid,name,basic+ nvl (da,0)+ nvl(hra,0) from emp;
+
+EMPID NAME                 BASIC+NVL(DA,0)+NVL(HRA,0)                           
+----- -------------------- --------------------------                           
+10001 amiya                                    157000                           
+10003 binaya                                   147000                           
+10004 ambika                                   108000                           
+10002 chinmayee                                 75000                           
+10007 smriti                                  2300000                           
+1006  aditi                                   4500000                           
+10006 kanayaari                                 23005                           
+1007  ankit                                     12000                           
+1008  smi                                      110000                           
+
+9 rows selected.
+
+SQL> select empid,name,basic+ nvl (da,1000)+ nvl(hra,0) from emp;
+
+EMPID NAME                 BASIC+NVL(DA,1000)+NVL(HRA,0)                        
+----- -------------------- -----------------------------                        
+10001 amiya                                       157000                        
+10003 binaya                                      147000                        
+10004 ambika                                      108000                        
+10002 chinmayee                                    76000                        
+10007 smriti                                     2301000                        
+1006  aditi                                      4501000                        
+10006 kanayaari                                    24005                        
+1007  ankit                                        13000                        
+1008  smi                                         111000                        
+
+9 rows selected.
+
+SQL> select * from emp;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  ankit                24-JUL-06      12000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+9 rows selected.
+
+SQL> select * from emp where name ='amiya';
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+
+SQL> select * from emp where name ='AMIYA';
+
+no rows selected
+
+SQL> select * from emp where lower(name) = 'amiya';
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+
+SQL> select * from emp where upper(name) = 'amiya';
+
+no rows selected
+
+SQL> select * from emp where upper(name) = 'AMIYA';
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+
+SQL> select * from emp where upper(name) = 'amiya';
+
+no rows selected
+
+SQL> select * from emp where lower(name) = 'amiya';
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+
+SQL> select * from emp where UPPER(name) = 'AMIYA';
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+
+SQL> select * from emp where name = 'AMIYA';
+
+no rows selected
+
+SQL> select empid,lower(name) from emp;
+
+EMPID LOWER(NAME)                                                               
+----- --------------------                                                      
+10001 amiya                                                                     
+10003 binaya                                                                    
+10004 ambika                                                                    
+10002 chinmayee                                                                 
+10007 smriti                                                                    
+1006  aditi                                                                     
+10006 kanayaari                                                                 
+1007  ankit                                                                     
+1008  smi                                                                       
+
+9 rows selected.
+
+SQL> select * from emp where da is null;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  ankit                24-JUL-06      12000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+6 rows selected.
+
+SQL> select * from emp where da =null;
+
+no rows selected
+
+SQL> select * from emp where hra =null;
+
+no rows selected
+
+SQL> select * from emp where hra  is null;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10004 ambika               12-DEC-23      75000      33000                      
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  ankit                24-JUL-06      12000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+6 rows selected.
+
+SQL> select * from emp ;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+10002 chinmayee            12-NOV-22      60000                 15000           
+10007 smriti               21-JAN-23    2300000                                 
+1006  aditi                21-JUN-24    4500000                                 
+10006 kanayaari            23-MAR-04      23005                                 
+1007  ankit                24-JUL-06      12000                                 
+1008  smi                  11-JAN-26     110000                                 
+
+9 rows selected.
+
+SQL> select * from emp where basic between 75000 and 90000;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+
+SQL> select * from emp where basic >= 75000 and basic <=90000;
+
+EMPID NAME                 DOJ            BASIC         DA        HRA           
+----- -------------------- --------- ---------- ---------- ----------           
+10001 amiya                21-JAN-20      90000      45000      22000           
+10003 binaya               02-APR-21      85000      42000      20000           
+10004 ambika               12-DEC-23      75000      33000                      
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;

@@ -1,0 +1,840 @@
+SQL> CREATE TABLE STUD ( ROLL_NO VARCHAR2(10), NAME VARCHAR2(30),BRANCH CHAR(6), DOJ DATE , COURSE_FEE NUMBER(6,9) ,MENTOR_NAME CHAR (18));
+
+Table created.
+
+SQL> INSERT INTO VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ',&COURSE_FEE,'&MENTOR_NAME');
+Enter value for roll_no: 120009
+Enter value for name: smriti
+Enter value for branch: IT
+Enter value for doj: 21-may-2004
+Enter value for course_fee: 123456.890
+Enter value for mentor_name: SAMRESH MISHRA
+old   1: INSERT INTO VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ',&COURSE_FEE,'&MENTOR_NAME')
+new   1: INSERT INTO VALUES ('120009','smriti','IT','21-may-2004',123456.890,'SAMRESH MISHRA')
+INSERT INTO VALUES ('120009','smriti','IT','21-may-2004',123456.890,'SAMRESH MISHRA')
+            *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ',&COURSE_FEE,'&MENTOR_NAME');
+Enter value for roll_no: 12098
+Enter value for name: SMRITI
+Enter value for branch: IT
+Enter value for doj: 12-MAY-2022
+Enter value for course_fee: 225000.90
+Enter value for mentor_name: SAMRESH MISHRA
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ',&COURSE_FEE,'&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12098','SMRITI','IT','12-MAY-2022',225000.90,'SAMRESH MISHRA')
+INSERT INTO  STUD VALUES ('12098','SMRITI','IT','12-MAY-2022',225000.90,'SAMRESH MISHRA')
+                                                              *
+ERROR at line 1:
+ORA-01438: value larger than specified precision allowed for this column 
+
+
+SQL> INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ',&COURSE_FEE,'&MENTOR_NAME');
+Enter value for roll_no: 12345
+Enter value for name: SMRITI
+Enter value for branch: IT
+Enter value for doj: 12-MAY-2022
+Enter value for course_fee: 25000
+Enter value for mentor_name: SAMUEL OBEROI
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ',&COURSE_FEE,'&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12345','SMRITI','IT','12-MAY-2022',25000,'SAMUEL OBEROI')
+INSERT INTO  STUD VALUES ('12345','SMRITI','IT','12-MAY-2022',25000,'SAMUEL OBEROI')
+                                                              *
+ERROR at line 1:
+ORA-01438: value larger than specified precision allowed for this column 
+
+
+SQL> INSERT INTO STUD VALUES ('10007','SMRITI','IT','21-MAY-2022',1234,'SAMUEL');
+INSERT INTO STUD VALUES ('10007','SMRITI','IT','21-MAY-2022',1234,'SAMUEL')
+                                                             *
+ERROR at line 1:
+ORA-01438: value larger than specified precision allowed for this column 
+
+
+SQL> ALTER TABLE STUD DROP COLUMN
+  2  
+SQL> ALTER TABLE STUD CROP COLUMN course_fee;
+ALTER TABLE STUD CROP COLUMN course_fee
+                 *
+ERROR at line 1:
+ORA-01735: invalid ALTER TABLE option 
+
+
+SQL> ALTER TABLE STUD dROP COLUMN course_fee;
+
+Table altered.
+
+SQL> INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME');
+Enter value for roll_no: lues
+Enter value for name: 
+Enter value for branch: 
+Enter value for doj: 
+Enter value for mentor_name: 
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('lues','','','','')
+
+1 row created.
+
+SQL> /
+Enter value for roll_no: 12345
+Enter value for name: smriti
+Enter value for branch: it
+Enter value for doj: 12-may-2023
+Enter value for mentor_name: samuel
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12345','smriti','it','12-may-2023','samuel')
+
+1 row created.
+
+SQL> /
+Enter value for roll_no: 12346
+Enter value for name: srav
+Enter value for branch: it
+Enter value for doj: 12-may-2024
+Enter value for mentor_name: samuel
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12346','srav','it','12-may-2024','samuel')
+
+1 row created.
+
+SQL> /
+Enter value for roll_no: 12347
+Enter value for name: aditi
+Enter value for branch: cse
+Enter value for doj: 12-may-2022
+Enter value for mentor_name: samesh
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12347','aditi','cse','12-may-2022','samesh')
+
+1 row created.
+
+SQL> /
+Enter value for roll_no: 12348
+Enter value for name: ankit
+Enter value for branch: cse
+Enter value for doj: 12-may-2021
+Enter value for mentor_name: samesh
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12348','ankit','cse','12-may-2021','samesh')
+
+1 row created.
+
+SQL> /
+Enter value for roll_no: 12349
+Enter value for name: kartik
+Enter value for branch: cse
+Enter value for doj: 12-oct-2020
+Enter value for mentor_name: richard
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12349','kartik','cse','12-oct-2020','richard')
+
+1 row created.
+
+SQL> /
+Enter value for roll_no: 12350
+Enter value for name: saransh
+Enter value for branch: mech
+Enter value for doj: 12-dec-2022
+Enter value for mentor_name: kartik
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12350','saransh','mech','12-dec-2022','kartik')
+
+1 row created.
+
+SQL> /
+Enter value for roll_no: 12351
+Enter value for name: ashu
+Enter value for branch: mech
+Enter value for doj: 12-dec-2022
+Enter value for mentor_name: rubina
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME')
+new   1: INSERT INTO  STUD VALUES ('12351','ashu','mech','12-dec-2022','rubina')
+
+1 row created.
+
+SQL> select * from stud;
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+lues                                                                            
+12345      smriti                         it     12-MAY-23 samuel               
+12346      srav                           it     12-MAY-24 samuel               
+12347      aditi                          cse    12-MAY-22 samesh               
+12348      ankit                          cse    12-MAY-21 samesh               
+12349      kartik                         cse    12-OCT-20 richard              
+12350      saransh                        mech   12-DEC-22 kartik               
+12351      ashu                           mech   12-DEC-22 rubina               
+
+8 rows selected.
+
+SQL> ALTER TABLE STUD ADD COURSE_FEE VARCHAR(15) DEFAULT '225000';
+
+Table altered.
+
+SQL>  select * from stud;
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+lues                                                                            
+225000                                                                          
+                                                                                
+12345      smriti                         it     12-MAY-23 samuel               
+225000                                                                          
+                                                                                
+12346      srav                           it     12-MAY-24 samuel               
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12347      aditi                          cse    12-MAY-22 samesh               
+225000                                                                          
+                                                                                
+12348      ankit                          cse    12-MAY-21 samesh               
+225000                                                                          
+                                                                                
+12349      kartik                         cse    12-OCT-20 richard              
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12350      saransh                        mech   12-DEC-22 kartik               
+225000                                                                          
+                                                                                
+12351      ashu                           mech   12-DEC-22 rubina               
+225000                                                                          
+                                                                                
+
+8 rows selected.
+
+SQL>  select * from stud;
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+lues                                                                            
+225000                                                                          
+                                                                                
+12345      smriti                         it     12-MAY-23 samuel               
+225000                                                                          
+                                                                                
+12346      srav                           it     12-MAY-24 samuel               
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12347      aditi                          cse    12-MAY-22 samesh               
+225000                                                                          
+                                                                                
+12348      ankit                          cse    12-MAY-21 samesh               
+225000                                                                          
+                                                                                
+12349      kartik                         cse    12-OCT-20 richard              
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12350      saransh                        mech   12-DEC-22 kartik               
+225000                                                                          
+                                                                                
+12351      ashu                           mech   12-DEC-22 rubina               
+225000                                                                          
+                                                                                
+
+8 rows selected.
+
+SQL> /
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+lues                                                                            
+225000                                                                          
+                                                                                
+12345      smriti                         it     12-MAY-23 samuel               
+225000                                                                          
+                                                                                
+12346      srav                           it     12-MAY-24 samuel               
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12347      aditi                          cse    12-MAY-22 samesh               
+225000                                                                          
+                                                                                
+12348      ankit                          cse    12-MAY-21 samesh               
+225000                                                                          
+                                                                                
+12349      kartik                         cse    12-OCT-20 richard              
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12350      saransh                        mech   12-DEC-22 kartik               
+225000                                                                          
+                                                                                
+12351      ashu                           mech   12-DEC-22 rubina               
+225000                                                                          
+                                                                                
+
+8 rows selected.
+
+SQL> /
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+lues                                                                            
+225000                                                                          
+                                                                                
+12345      smriti                         it     12-MAY-23 samuel               
+225000                                                                          
+                                                                                
+12346      srav                           it     12-MAY-24 samuel               
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12347      aditi                          cse    12-MAY-22 samesh               
+225000                                                                          
+                                                                                
+12348      ankit                          cse    12-MAY-21 samesh               
+225000                                                                          
+                                                                                
+12349      kartik                         cse    12-OCT-20 richard              
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12350      saransh                        mech   12-DEC-22 kartik               
+225000                                                                          
+                                                                                
+12351      ashu                           mech   12-DEC-22 rubina               
+225000                                                                          
+                                                                                
+
+8 rows selected.
+
+SQL> INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME','&course_fee');
+Enter value for roll_no: 12350
+Enter value for name: saransh
+Enter value for branch: mech
+Enter value for doj: 12-dec-2022
+Enter value for mentor_name: kartik
+Enter value for course_fee: 225000
+old   1: INSERT INTO  STUD VALUES ('&ROLL_NO','&NAME','&BRANCH','&DOJ','&MENTOR_NAME','&course_fee')
+new   1: INSERT INTO  STUD VALUES ('12350','saransh','mech','12-dec-2022','kartik','225000')
+
+1 row created.
+
+SQL> create table stud1 as (selct  distinct * from stud);
+create table stud1 as (selct  distinct * from stud)
+                       *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword 
+
+
+SQL> create table stud1 as (select  distinct * from stud);
+
+Table created.
+
+SQL> select * from stud1;
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12345      smriti                         it     12-MAY-23 samuel               
+225000                                                                          
+                                                                                
+12347      aditi                          cse    12-MAY-22 samesh               
+225000                                                                          
+                                                                                
+12348      ankit                          cse    12-MAY-21 samesh               
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12349      kartik                         cse    12-OCT-20 richard              
+225000                                                                          
+                                                                                
+12346      srav                           it     12-MAY-24 samuel               
+225000                                                                          
+                                                                                
+12350      saransh                        mech   12-DEC-22 kartik               
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+lues                                                                            
+225000                                                                          
+                                                                                
+12351      ashu                           mech   12-DEC-22 rubina               
+225000                                                                          
+                                                                                
+
+8 rows selected.
+
+SQL> select * from stud;
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+lues                                                                            
+225000                                                                          
+                                                                                
+12345      smriti                         it     12-MAY-23 samuel               
+225000                                                                          
+                                                                                
+12346      srav                           it     12-MAY-24 samuel               
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12347      aditi                          cse    12-MAY-22 samesh               
+225000                                                                          
+                                                                                
+12348      ankit                          cse    12-MAY-21 samesh               
+225000                                                                          
+                                                                                
+12349      kartik                         cse    12-OCT-20 richard              
+225000                                                                          
+                                                                                
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME          
+---------- ------------------------------ ------ --------- ------------------   
+COURSE_FEE                                                                      
+---------------                                                                 
+12350      saransh                        mech   12-DEC-22 kartik               
+225000                                                                          
+                                                                                
+12351      ashu                           mech   12-DEC-22 rubina               
+225000                                                                          
+                                                                                
+12350      saransh                        mech   12-DEC-22 kartik               
+225000                                                                          
+                                                                                
+
+9 rows selected.
+
+SQL> select line size 200;
+select line size 200
+            *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> select linesize 200;
+select linesize 200
+                *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> SET LINESIZE 200;
+SQL> select * from stud;
+
+ROLL_NO    NAME                           BRANCH DOJ       MENTOR_NAME        COURSE_FEE                                                                                                                
+---------- ------------------------------ ------ --------- ------------------ ---------------                                                                                                           
+lues                                                                          225000                                                                                                                    
+12345      smriti                         it     12-MAY-23 samuel             225000                                                                                                                    
+12346      srav                           it     12-MAY-24 samuel             225000                                                                                                                    
+12347      aditi                          cse    12-MAY-22 samesh             225000                                                                                                                    
+12348      ankit                          cse    12-MAY-21 samesh             225000                                                                                                                    
+12349      kartik                         cse    12-OCT-20 richard            225000                                                                                                                    
+12350      saransh                        mech   12-DEC-22 kartik             225000                                                                                                                    
+12351      ashu                           mech   12-DEC-22 rubina             225000                                                                                                                    
+12350      saransh                        mech   12-DEC-22 kartik             225000                                                                                                                    
+
+9 rows selected.
+
+SQL> CREATE TABLE BRANCH ( BRANCH_NUMBER VARCHAR2(18) PRIMARY KEY,BCITY VARCHAR2(16));
+
+Table created.
+
+SQL> CREATE TABLE ACCOUNT (AC_NO VARCHAR2(15) PRIMARY KEY,BALANCE NUMBER(12) CHECK (BALANCE>1000),BRANCHNAME VARCHAR2(18) REFERENCES BRANCH (BRANCH_NUMBER(18));
+CREATE TABLE ACCOUNT (AC_NO VARCHAR2(15) PRIMARY KEY,BALANCE NUMBER(12) CHECK (BALANCE>1000),BRANCHNAME VARCHAR2(18) REFERENCES BRANCH (BRANCH_NUMBER(18))
+                                                                                                                                        *
+ERROR at line 1:
+ORA-00904: : invalid identifier 
+
+
+SQL> ALTER TABLE BRANCH MODIFY BRANCH_NAME VARCHAR2(18);
+ALTER TABLE BRANCH MODIFY BRANCH_NAME VARCHAR2(18)
+                          *
+ERROR at line 1:
+ORA-00904: "BRANCH_NAME": invalid identifier 
+
+
+SQL> ALTER TABLE BRANCH DROP COLUMN BRANCH_NUMBER;
+
+Table altered.
+
+SQL> ALTER TABLE BRANCH ADD BRANCH_NAME VARCHAR(15);
+
+Table altered.
+
+SQL> SELECT*FROM BRANCH;
+
+no rows selected
+
+SQL> CREATE TABLE BRANCH1 ( BRANCH_NAME VARCHAR2(18) PRIMARY KEY,BCITY VARCHAR2(16));
+
+Table created.
+
+SQL>  CREATE TABLE ACCOUNT (AC_NO VARCHAR2(15) PRIMARY KEY,BALANCE NUMBER(12) CHECK (BALANCE>1000),BRANCHNAME VARCHAR2(18) REFERENCES
+  2  BRANCH (BRANCH_NUMBER(18));
+BRANCH (BRANCH_NUMBER(18))
+        *
+ERROR at line 2:
+ORA-00904: : invalid identifier 
+
+
+SQL> DROP BRANCH;
+DROP BRANCH
+     *
+ERROR at line 1:
+ORA-00950: invalid DROP option 
+
+
+SQL> DROP  TABLE BRANCH;
+
+Table dropped.
+
+SQL> DROP TABLE BRANCH1;
+
+Table dropped.
+
+SQL> DROP TABLE ACCOUNT;
+DROP TABLE ACCOUNT
+           *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> CREATE TABLE CUSTOMER (CUSTNO NUMBER(19) PRIMARY KEY ,CUSTNAME VARCHAR2(12),CUSTSTREET CHAR(19),CUSTCITY CHAR(10));
+
+Table created.
+
+SQL> CREATE TABLE BRANCH(BRNAME CHAR(12) PRIMARY KEY,BRCITY CHAR (10));
+
+Table created.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                                                                                                                                            
+------------------------------ -----------------------------                                                                                                                                            
+IT2206296                      07-feb-2024 03:02:51                                                                                                                                                     
+
+SQL> CREATE TABLE ACCOUNT(ACCNO NUMBER(10) PRIMARY KEY, BALANCE NUMBER (18),BRNAME CHAR(12) REFERENCES BRANCH (BRNAME(12));
+CREATE TABLE ACCOUNT(ACCNO NUMBER(10) PRIMARY KEY, BALANCE NUMBER (18),BRNAME CHAR(12) REFERENCES BRANCH (BRNAME(12))
+                                                                                                          *
+ERROR at line 1:
+ORA-00904: : invalid identifier 
+
+
+SQL> CREATE TABLE ACCOUNT(ACCNO NUMBER(10) PRIMARY KEY, BALANCE NUMBER (18),BRNAME CHAR(12) REFERENCES BRANCH (BRNAME(12));
+CREATE TABLE ACCOUNT(ACCNO NUMBER(10) PRIMARY KEY, BALANCE NUMBER (18),BRNAME CHAR(12) REFERENCES BRANCH (BRNAME(12))
+                                                                                                          *
+ERROR at line 1:
+ORA-00904: : invalid identifier 
+
+
+SQL> 
+SQL> CREATE TABLE account (acc_no INT,balance DECIMAL(10,2) CHECK (balance > 1000),bn VARCHAR(50),FOREIGN KEY (bn) REFERENCES branch(brname));
+CREATE TABLE account (acc_no INT,balance DECIMAL(10,2) CHECK (balance > 1000),bn VARCHAR(50),FOREIGN KEY (bn) REFERENCES branch(brname))
+                                                                                                          *
+ERROR at line 1:
+ORA-02267: column type incompatible with referenced column type 
+
+
+SQL> CREATE TABLE account (acc_no INT,balance DECIMAL(10,2) CHECK (balance > 1000),bn CHAR(12),FOREIGN KEY (bn) REFERENCES branch(brname));
+
+Table created.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                                                                                                                                            
+------------------------------ -----------------------------                                                                                                                                            
+IT2206296                      07-feb-2024 03:02:13                                                                                                                                                     
+
+SQL> desc branch;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ BRNAME                                                                                                            NOT NULL CHAR(12)
+ BRCITY                                                                                                                     CHAR(10)
+
+SQL> 
+SQL> 
+SQL> set linesize 200;
+SQL> desc branch;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ BRNAME                                                                                                            NOT NULL CHAR(12)
+ BRCITY                                                                                                                     CHAR(10)
+
+SQL> create table loan (loanno number (6) primary key ,
+  2  
+SQL> 
+SQL> create table loan (loanno number (6) primary key ,amount number (6),bname char(12),foreign key (brname) references branch(brname));
+create table loan (loanno number (6) primary key ,amount number (6),bname char(12),foreign key (brname) references branch(brname))
+                                                                                                *
+ERROR at line 1:
+ORA-00904: "BRNAME": invalid identifier 
+
+
+SQL> create table loan (loanno number (6) primary key ,amount number (6),bname CHAR(12),FOREIGN KEY (bname) REFERENCES branch(brname));
+
+Table created.
+
+SQL> desc loan;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ LOANNO                                                                                                            NOT NULL NUMBER(6)
+ AMOUNT                                                                                                                     NUMBER(6)
+ BNAME                                                                                                                      CHAR(12)
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                                                                                                                                            
+------------------------------ -----------------------------                                                                                                                                            
+IT2206296                      07-feb-2024 03:02:31                                                                                                                                                     
+
+SQL> create table depositor (acc_nu INT primary key , foreign key (acc_nu) references account (acc_no),cusno number (19) primary key,foreign key (cusno) references customer(custno));
+create table depositor (acc_nu INT primary key , foreign key (acc_nu) references account (acc_no),cusno number (19) primary key,foreign key (cusno) references customer(custno))
+                                                                                                                    *
+ERROR at line 1:
+ORA-02260: table can have only one primary key 
+
+
+SQL> create table depositor (acc_nu INT , foreign key (acc_nu) references account (acc_no),cusno number (19) primary key,foreign key (cusno) references customer(custno));
+create table depositor (acc_nu INT , foreign key (acc_nu) references account (acc_no),cusno number (19) primary key,foreign key (cusno) references customer(custno))
+                                                                              *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> create table borrower (cust_no number(20) references customer(cust_no), loan_no varchar2(10) references loan(loan_no));
+create table borrower (cust_no number(20) references customer(cust_no), loan_no varchar2(10) references loan(loan_no))
+                                                              *
+ERROR at line 1:
+ORA-00904: "CUST_NO": invalid identifier 
+
+
+SQL> create table borrower (custno number(19) references customer(custno), loanno number(6) referencesÿloan(loanno));
+create table borrower (custno number(19) references customer(custno), loanno number(6) referencesÿloan(loanno))
+                                                                                       *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> create table borrower (custno number(19) references customer(custno), loanno number(6) referencesÿloan(loanno));
+create table borrower (custno number(19) references customer(custno), loanno number(6) referencesÿloan(loanno))
+                                                                                       *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> create table borrower (custno number(19) references customer(custno), loanno number(6) referencesÿloan(loanno));
+create table borrower (custno number(19) references customer(custno), loanno number(6) referencesÿloan(loanno))
+                                                                                       *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> create table borrower (foreign key(loanno) references loan (loanno),foreign key (custno) references (custno));
+create table borrower (foreign key(loanno) references loan (loanno),foreign key (custno) references (custno))
+                                                                                                    *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> create table borrower (cust_no number(19) references customer(custno), loan_no NUMBER(6) references loan(loanno));
+
+Table created.
+
+SQL> desc borrower;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ CUST_NO                                                                                                                    NUMBER(19)
+ LOAN_NO                                                                                                                    NUMBER(6)
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                                                                                                                                            
+------------------------------ -----------------------------                                                                                                                                            
+IT2206296                      07-feb-2024 03:02:46                                                                                                                                                     
+
+SQL> create table depositor ( cust_no number(19) references customer (custno),acc_no INT references account(acc_no));
+create table depositor ( cust_no number(19) references customer (custno),acc_no INT references account(acc_no))
+                                                                                                       *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> create table depositor ( cust_no number(19) references customer (custno),acc_no INT references account (acc_no));
+create table depositor ( cust_no number(19) references customer (custno),acc_no INT references account (acc_no))
+                                                                                                        *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> create table depositor ( cust_no number(19) references customer (custno),acc_no INT references account (acc_nu));
+create table depositor ( cust_no number(19) references customer (custno),acc_no INT references account (acc_nu))
+                                                                                                        *
+ERROR at line 1:
+ORA-00904: "ACC_NU": invalid identifier 
+
+
+SQL> create table depositor ( cust_no number(19) references customer (custno),acc_nu INT references account (acc_no));
+create table depositor ( cust_no number(19) references customer (custno),acc_nu INT references account (acc_no))
+                                                                                                        *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> create table depositor ( cust_no number(19) references customer (custno),acc_nu INT references account (acc_no));
+create table depositor ( cust_no number(19) references customer (custno),acc_nu INT references account (acc_no))
+                                                                                                        *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> CREATE TABLE DEPOSITOR( CUSTNO NUMBER REFERENCES CUSTOMER (CUSTNO) , ACCNO NUMBER REFERENCES ACCOUNT (ACCNO),PRIMARY KEY(CUSTNO,ACCNO));
+CREATE TABLE DEPOSITOR( CUSTNO NUMBER REFERENCES CUSTOMER (CUSTNO) , ACCNO NUMBER REFERENCES ACCOUNT (ACCNO),PRIMARY KEY(CUSTNO,ACCNO))
+                                                                                                      *
+ERROR at line 1:
+ORA-00904: "ACCNO": invalid identifier 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Accno int references account(accno));
+CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Accno int references account(accno))
+                                                                                                            *
+ERROR at line 1:
+ORA-00904: "ACCNO": invalid identifier 
+
+
+SQL> desc account;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ACC_NO                                                                                                                     NUMBER(38)
+ BALANCE                                                                                                                    NUMBER(10,2)
+ BN                                                                                                                         CHAR(12)
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Accno int references account(acc_no));
+CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Accno int references account(acc_no))
+                                                                                                            *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(acc_no));
+CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(acc_no))
+                                                                                                             *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(Acc_no));
+CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(Acc_no))
+                                                                                                             *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(Acc_no));
+CREATE TABLE DEPOSITOR (CUSTNO NUMBER PRIMARY KEY REFERENCES CUSTOMER(CUSTNO), Acc_no int references account(Acc_no))
+                                                                                                             *
+ERROR at line 1:
+ORA-02270: no matching unique or primary key for this column-list 
+
+
+SQL> DESC CUSTOMER;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ CUSTNO                                                                                                            NOT NULL NUMBER(19)
+ CUSTNAME                                                                                                                   VARCHAR2(12)
+ CUSTSTREET                                                                                                                 CHAR(19)
+ CUSTCITY                                                                                                                   CHAR(10)
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                                                                                                                                            
+------------------------------ -----------------------------                                                                                                                                            
+IT2206296                      07-feb-2024 04:02:20                                                                                                                                                     
+
+SQL> desc ACCOUNT;
+ Name                                                                                                              Null?    Type
+ ----------------------------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------------------
+ ACC_NO                                                                                                                     NUMBER(38)
+ BALANCE                                                                                                                    NUMBER(10,2)
+ BN                                                                                                                         CHAR(12)
+
+SQL> SET LINESIZE 170;
+SQL> desc ACCOUNT;
+ Name                                                                                            Null?    Type
+ ----------------------------------------------------------------------------------------------- -------- ----------------------------------------------------------------
+ ACC_NO                                                                                                   NUMBER(38)
+ BALANCE                                                                                                  NUMBER(10,2)
+ BN                                                                                                       CHAR(12)
+
+SQL> SET LINESIZE 100;
+SQL> desc ACCOUNT;
+ Name                                                  Null?    Type
+ ----------------------------------------------------- -------- ------------------------------------
+ ACC_NO                                                         NUMBER(38)
+ BALANCE                                                        NUMBER(10,2)
+ BN                                                             CHAR(12)
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                                        
+------------------------------ -----------------------------                                        
+IT2206296                      07-feb-2024 04:02:35                                                 
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF

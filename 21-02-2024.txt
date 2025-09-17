@@ -1,0 +1,1790 @@
+SQL> CREATE TABLE CUSTOMER ( CUSTNO NUMBER (12) PRIMARY KEY ,CUSTCITY VARCHAR2 (20) CHECK (CUSTCITY IN('BBSR','DELHI','MUMBAI')),CUSTNAME VARCHAR2(20),CUST_STREET VARCHAR2(20));
+
+Table created.
+
+SQL> DESC CUSTOMER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(12)
+ CUSTCITY                                           VARCHAR2(20)
+ CUSTNAME                                           VARCHAR2(20)
+ CUST_STREET                                        VARCHAR2(20)
+
+SQL> CREATE TABLE ACCOUNT (ACC_NO VARCHAR2(10) PRIMARY KEY,BALANCE NUMBER CHECK (BALANCE > 1000), BRNAME  VARCHAR2(10) REFERENCES BRANCH (BRANCHNAME));
+CREATE TABLE ACCOUNT (ACC_NO VARCHAR2(10) PRIMARY KEY,BALANCE NUMBER CHECK (BALANCE > 1000), BRNAME  VARCHAR2(10) REFERENCES BRANCH (BRANCHNAME))
+                                                                                                                             *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> CREATE TABLE BRANCH (BRNAME VARCHAR2(10) PRIMARY KEY , BRCITY VARCHAR2(10) CHECK (BRCITY IN ('BBSR','MUMBAI','DELHI')));
+
+Table created.
+
+SQL> CREATE TABLE ACCOUNT (ACC_NO VARCHAR2(10) PRIMARY KEY,BALANCE NUMBER CHECK (BALANCE > 1000), BRNAME  VARCHAR2(10) REFERENCES BRANCH (BRANCHNAME));
+CREATE TABLE ACCOUNT (ACC_NO VARCHAR2(10) PRIMARY KEY,BALANCE NUMBER CHECK (BALANCE > 1000), BRNAME  VARCHAR2(10) REFERENCES BRANCH (BRANCHNAME))
+                                                                                                                                     *
+ERROR at line 1:
+ORA-00904: "BRANCHNAME": invalid identifier 
+
+
+SQL> CREATE TABLE ACCOUNT (ACC_NO VARCHAR2(10) PRIMARY KEY,BALANCE NUMBER CHECK (BALANCE > 1000), BRNAME  VARCHAR2(10) REFERENCES BRANCH (BRNAME));
+
+Table created.
+
+SQL> CREATE TABLE LOAN(LOANNO VARCHAR2(10) PRIMARY KEY , AMOUNT NUMBER CHECK (AMOUNT > 0),BRNAME VARCHAR2(10) REFERENCES BRANCH(BRNAME));
+
+Table created.
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO VARCHAR2(10) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(20) REFERENCES ACCOUNT(ACC_NO));
+CREATE TABLE DEPOSITOR (CUSTNO VARCHAR2(10) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(20) REFERENCES ACCOUNT(ACC_NO))
+                        *
+ERROR at line 1:
+ORA-02267: column type incompatible with referenced column type 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO VARCHAR2(12) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO));
+CREATE TABLE DEPOSITOR (CUSTNO VARCHAR2(12) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO))
+                        *
+ERROR at line 1:
+ORA-02267: column type incompatible with referenced column type 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER(12) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO));
+
+Table created.
+
+SQL> CREATE TABLE BORROWER(CUSTNO NUMBER(12) REFERENCES CUSTOMER (CUSTNO),LOANNO VARCHAR2(10) REFERENCES LOAN (LOANNO));
+
+Table created.
+
+SQL> DROP TABLE BORROWER;
+
+Table dropped.
+
+SQL> CREATE TABLE BORROWER(CUSTNO NUMBER(12) REFERENCES CUSTOMER (CUSTNO),LOANNO VARCHAR2(10) REFERENCES LOAN (LOANNO),PRIMARY KEY(CUSTNO,LOANNO));
+
+Table created.
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO VARCHAR2(12) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO),PRIMARY KEY(CUSTNO,ACC_NO));
+CREATE TABLE DEPOSITOR (CUSTNO VARCHAR2(12) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO),PRIMARY KEY(CUSTNO,ACC_NO))
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> DROP TABLE DEPOSITOR;
+
+Table dropped.
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO VARCHAR2(12) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO),PRIMARY KEY(CUSTNO,ACC_NO));
+CREATE TABLE DEPOSITOR (CUSTNO VARCHAR2(12) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO),PRIMARY KEY(CUSTNO,ACC_NO))
+                        *
+ERROR at line 1:
+ORA-02267: column type incompatible with referenced column type 
+
+
+SQL> CREATE TABLE DEPOSITOR (CUSTNO NUMBER(10) REFERENCES CUSTOMER(CUSTNO),ACC_NO VARCHAR2(10) REFERENCES ACCOUNT(ACC_NO),PRIMARY KEY(CUSTNO,ACC_NO));
+
+Table created.
+
+SQL> desc customer;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(12)
+ CUSTCITY                                           VARCHAR2(20)
+ CUSTNAME                                           VARCHAR2(20)
+ CUST_STREET                                        VARCHAR2(20)
+
+SQL> insert into customer values(&custno,'&custcity','&custname','&cust_street');
+Enter value for custno: 2206231
+Enter value for custcity: aditi vatsa
+Enter value for custname: aditi vatsa
+Enter value for cust_street: jaydev vihar
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206231,'aditi vatsa','aditi vatsa','jaydev vihar')
+insert into customer values(2206231,'aditi vatsa','aditi vatsa','jaydev vihar')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009464) violated 
+
+
+SQL> /
+Enter value for custno: 2206296
+Enter value for custcity: mumbai
+Enter value for custname: smriti jha
+Enter value for cust_street: bandra
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206296,'mumbai','smriti jha','bandra')
+insert into customer values(2206296,'mumbai','smriti jha','bandra')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009464) violated 
+
+
+SQL> insert into customer values(&custno,'&custcity','&custname','&cust_street');
+Enter value for custno: 2206296
+Enter value for custcity: bbsr
+Enter value for custname: smriti
+Enter value for cust_street: jaydev
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206296,'bbsr','smriti','jaydev')
+insert into customer values(2206296,'bbsr','smriti','jaydev')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009464) violated 
+
+
+SQL> /
+Enter value for custno: 2206296
+Enter value for custcity: BBSR
+Enter value for custname: ADITI
+Enter value for cust_street: JAYDEV
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206296,'BBSR','ADITI','JAYDEV')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206297
+Enter value for custcity: bbsr
+Enter value for custname: smriti
+Enter value for cust_street: JAYDEV
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206297,'bbsr','smriti','JAYDEV')
+insert into customer values(2206297,'bbsr','smriti','JAYDEV')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009464) violated 
+
+
+SQL> /
+Enter value for custno: 2206297
+Enter value for custcity: BBSR
+Enter value for custname: SMRITI
+Enter value for cust_street: JAYDEV
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206297,'BBSR','SMRITI','JAYDEV')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206298
+Enter value for custcity: MUMBAI
+Enter value for custname: ANKIT
+Enter value for cust_street: BANDRA
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206298,'MUMBAI','ANKIT','BANDRA')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206299
+Enter value for custcity: DELHI
+Enter value for custname: ASHU
+Enter value for cust_street: SAKET
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206299,'DELHI','ASHU','SAKET')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206300
+Enter value for custcity: MUMBAI
+Enter value for custname: SRAV
+Enter value for cust_street: COLABA
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206300,'MUMBAI','SRAV','COLABA')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206301
+Enter value for custcity: BBSR
+Enter value for custname: PRATYUSH
+Enter value for cust_street: VATIKA
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206301,'BBSR','PRATYUSH','VATIKA')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206302
+Enter value for custcity: BBSR
+Enter value for custname: ANCHAL
+Enter value for cust_street: CENTRAL PARK
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206302,'BBSR','ANCHAL','CENTRAL PARK')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206303
+Enter value for custcity: MUMBAI
+Enter value for custname: PIYUSH
+Enter value for cust_street: THANE
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206303,'MUMBAI','PIYUSH','THANE')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206304
+Enter value for custcity: DELHI
+Enter value for custname: PRIYANSHU
+Enter value for cust_street: GURGAON
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206304,'DELHI','PRIYANSHU','GURGAON')
+
+1 row created.
+
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 BBSR                 ADITI                JAYDEV                     
+   2206297 BBSR                 SMRITI               JAYDEV                     
+   2206298 MUMBAI               ANKIT                BANDRA                     
+   2206299 DELHI                ASHU                 SAKET                      
+   2206300 MUMBAI               SRAV                 COLABA                     
+   2206301 BBSR                 PRATYUSH             VATIKA                     
+   2206302 BBSR                 ANCHAL               CENTRAL PARK               
+   2206303 MUMBAI               PIYUSH               THANE                      
+   2206304 DELHI                PRIYANSHU            GURGAON                    
+
+9 rows selected.
+
+SQL> DESC ACCOUNT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+ BALANCE                                            NUMBER
+ BRNAME                                             VARCHAR2(10)
+
+SQL> INSERT INTO ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 2345
+Enter value for brname: KIIT
+old   1: INSERT INTO ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ('AOO1',2345,'KIIT')
+INSERT INTO ('AOO1',2345,'KIIT')
+             *
+ERROR at line 1:
+ORA-00928: missing SELECT keyword 
+
+
+SQL> INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 23456
+Enter value for brname: KIIT
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO1',23456,'KIIT')
+INSERT INTO ACCOUNT VALUES ('AOO1',23456,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO BRANCH VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: 
+Enter value for balance: 
+Enter value for brname: 
+old   1: INSERT INTO BRANCH VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO BRANCH VALUES ('',,'')
+INSERT INTO BRANCH VALUES ('',,'')
+                              *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> DESC BRANCH;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ BRNAME                                    NOT NULL VARCHAR2(10)
+ BRCITY                                             VARCHAR2(10)
+
+SQL> INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY');
+Enter value for brname: KIIT
+Enter value for brcity: BBSR
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('KIIT','BBSR')
+
+1 row created.
+
+SQL> /
+Enter value for brname: IITB
+Enter value for brcity: BBSR
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('IITB','BBSR')
+
+1 row created.
+
+SQL> /
+Enter value for brname: IITM
+Enter value for brcity: MUMBAI
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('IITM','MUMBAI')
+
+1 row created.
+
+SQL> /
+Enter value for brname: JNU
+Enter value for brcity: DELHI
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('JNU','DELHI')
+
+1 row created.
+
+SQL> /
+Enter value for brname: JNU
+Enter value for brcity: DELHI
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('JNU','DELHI')
+INSERT INTO BRANCH VALUES('JNU','DELHI')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (IT2206296.SYS_C009467) violated 
+
+
+SQL> DESC BRANCH;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ BRNAME                                    NOT NULL VARCHAR2(10)
+ BRCITY                                             VARCHAR2(10)
+
+SQL> SELECT *FROM BRANCH;
+
+BRNAME     BRCITY                                                               
+---------- ----------                                                           
+KIIT       BBSR                                                                 
+IITB       BBSR                                                                 
+IITM       MUMBAI                                                               
+JNU        DELHI                                                                
+
+SQL> DESC ACCOUNT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+ BALANCE                                            NUMBER
+ BRNAME                                             VARCHAR2(10)
+
+SQL> INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 23455
+Enter value for brname: KIIT
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO1',23455,'KIIT')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO2
+Enter value for balance: 234567
+Enter value for brname: IITB
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO2',234567,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO3
+Enter value for balance: 1234
+Enter value for brname: IITM
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO3',1234,'IITM')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO4
+Enter value for balance: 234567
+Enter value for brname: JNU
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO4',234567,'JNU')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO5
+Enter value for balance: 5678
+Enter value for brname: IITB
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO5',5678,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO6
+Enter value for balance: 56789
+Enter value for brname: IITB
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO6',56789,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO7
+Enter value for balance: 1234567
+Enter value for brname: JNU
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO7',1234567,'JNU')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO8
+Enter value for balance: 3452
+Enter value for brname: IITM
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO8',3452,'IITM')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO9
+Enter value for balance: 15678
+Enter value for brname: IITM
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO9',15678,'IITM')
+
+1 row created.
+
+SQL> SELECT*FROM ACCOUNT;
+
+ACC_NO        BALANCE BRNAME                                                    
+---------- ---------- ----------                                                
+AOO1            23455 KIIT                                                      
+AOO2           234567 IITB                                                      
+AOO3             1234 IITM                                                      
+AOO4           234567 JNU                                                       
+AOO5             5678 IITB                                                      
+AOO6            56789 IITB                                                      
+AOO7          1234567 JNU                                                       
+AOO8             3452 IITM                                                      
+AOO9            15678 IITM                                                      
+
+9 rows selected.
+
+SQL> DESC LOAN;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ LOANNO                                    NOT NULL VARCHAR2(10)
+ AMOUNT                                             NUMBER
+ BRNAME                                             VARCHAR2(10)
+
+SQL> INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME');
+Enter value for loanno: LOO1
+Enter value for amount: 123
+Enter value for brname: KIIT
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO1',123,'KIIT')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO2
+Enter value for amount: 456
+Enter value for brname: JNU
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO2',456,'JNU')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO3
+Enter value for amount: 6789
+Enter value for brname: IITM
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO3',6789,'IITM')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO4
+Enter value for amount: 1234
+Enter value for brname: IITB
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO4',1234,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO5
+Enter value for amount: 678
+Enter value for brname: IITB
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO5',678,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO6
+Enter value for amount: 1234
+Enter value for brname: IITB
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO6',1234,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO7
+Enter value for amount: 890
+Enter value for brname: IITB
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO7',890,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO8
+Enter value for amount: 2345
+Enter value for brname: IITM
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO8',2345,'IITM')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO9
+Enter value for amount: 123
+Enter value for brname: JNU
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO9',123,'JNU')
+
+1 row created.
+
+SQL> SELECT* FROM LOAN;
+
+LOANNO         AMOUNT BRNAME                                                    
+---------- ---------- ----------                                                
+LOO1              123 KIIT                                                      
+LOO2              456 JNU                                                       
+LOO3             6789 IITM                                                      
+LOO4             1234 IITB                                                      
+LOO5              678 IITB                                                      
+LOO6             1234 IITB                                                      
+LOO7              890 IITB                                                      
+LOO8             2345 IITM                                                      
+LOO9              123 JNU                                                       
+
+9 rows selected.
+
+SQL> DESC DEPOSITOR;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(10)
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+
+SQL> INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO');
+Enter value for custno: 2206296
+Enter value for acc_no: AOO1
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206296,'AOO1')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206298
+Enter value for acc_no: AOO2
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206298,'AOO2')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206299
+Enter value for acc_no: AOO3
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206299,'AOO3')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206300
+Enter value for acc_no: AOO4
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206300,'AOO4')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206301
+Enter value for acc_no: AOO5
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206301,'AOO5')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206302
+Enter value for acc_no: AOO6
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206302,'AOO6')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206303
+Enter value for acc_no: AOO7
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206303,'AOO7')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206304
+Enter value for acc_no: AOO8
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206304,'AOO8')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 22062305
+Enter value for acc_no: AOO9
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(22062305,'AOO9')
+INSERT INTO DEPOSITOR VALUES(22062305,'AOO9')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009482) violated - parent key 
+not found 
+
+
+SQL> /
+Enter value for custno: 2206305
+Enter value for acc_no: AOO9
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206305,'AOO9')
+INSERT INTO DEPOSITOR VALUES(2206305,'AOO9')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009482) violated - parent key 
+not found 
+
+
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 BBSR                 ADITI                JAYDEV                     
+   2206297 BBSR                 SMRITI               JAYDEV                     
+   2206298 MUMBAI               ANKIT                BANDRA                     
+   2206299 DELHI                ASHU                 SAKET                      
+   2206300 MUMBAI               SRAV                 COLABA                     
+   2206301 BBSR                 PRATYUSH             VATIKA                     
+   2206302 BBSR                 ANCHAL               CENTRAL PARK               
+   2206303 MUMBAI               PIYUSH               THANE                      
+   2206304 DELHI                PRIYANSHU            GURGAON                    
+
+9 rows selected.
+
+SQL> SELECT *FROM DEPOSITOR;
+
+    CUSTNO ACC_NO                                                               
+---------- ----------                                                           
+   2206296 AOO1                                                                 
+   2206298 AOO2                                                                 
+   2206299 AOO3                                                                 
+   2206300 AOO4                                                                 
+   2206301 AOO5                                                                 
+   2206302 AOO6                                                                 
+   2206303 AOO7                                                                 
+   2206304 AOO8                                                                 
+
+8 rows selected.
+
+SQL> /
+
+    CUSTNO ACC_NO                                                               
+---------- ----------                                                           
+   2206296 AOO1                                                                 
+   2206298 AOO2                                                                 
+   2206299 AOO3                                                                 
+   2206300 AOO4                                                                 
+   2206301 AOO5                                                                 
+   2206302 AOO6                                                                 
+   2206303 AOO7                                                                 
+   2206304 AOO8                                                                 
+
+8 rows selected.
+
+SQL> INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO');
+Enter value for custno: 2206297
+Enter value for acc_no: AOO9
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206297,'AOO9')
+
+1 row created.
+
+SQL> SELECT*FROM DEPOSITOR;
+
+    CUSTNO ACC_NO                                                               
+---------- ----------                                                           
+   2206296 AOO1                                                                 
+   2206298 AOO2                                                                 
+   2206299 AOO3                                                                 
+   2206300 AOO4                                                                 
+   2206301 AOO5                                                                 
+   2206302 AOO6                                                                 
+   2206303 AOO7                                                                 
+   2206304 AOO8                                                                 
+   2206297 AOO9                                                                 
+
+9 rows selected.
+
+SQL> DESC BORROWER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(12)
+ LOANNO                                    NOT NULL VARCHAR2(10)
+
+SQL> INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO');
+Enter value for custno: 2206296
+Enter value for loanno: LOO1
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206296,'LOO1')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206297
+Enter value for loanno: LOO2
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206297,'LOO2')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206298
+Enter value for loanno: LOO3
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206298,'LOO3')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206299
+Enter value for loanno: LOO4
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206299,'LOO4')
+
+1 row created.
+
+SQL> 2206300
+SP2-0226: Invalid line number 
+SQL> /
+Enter value for custno: 2206300
+Enter value for loanno: LOO5
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206300,'LOO5')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206301
+Enter value for loanno: LOO6
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206301,'LOO6')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206302
+Enter value for loanno: LOO7
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206302,'LOO7')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206303
+Enter value for loanno: LOO8
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206303,'LOO8')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206304
+Enter value for loanno: LOO9
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206304,'LOO9')
+
+1 row created.
+
+SQL> SELECT * FROM BORROWER;
+
+    CUSTNO LOANNO                                                               
+---------- ----------                                                           
+   2206296 LOO1                                                                 
+   2206297 LOO2                                                                 
+   2206298 LOO3                                                                 
+   2206299 LOO4                                                                 
+   2206300 LOO5                                                                 
+   2206301 LOO6                                                                 
+   2206302 LOO7                                                                 
+   2206303 LOO8                                                                 
+   2206304 LOO9                                                                 
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:19                             
+
+SQL> SELECT * FROM DEPOSITOR;
+
+    CUSTNO ACC_NO                                                               
+---------- ----------                                                           
+   2206296 AOO1                                                                 
+   2206298 AOO2                                                                 
+   2206299 AOO3                                                                 
+   2206300 AOO4                                                                 
+   2206301 AOO5                                                                 
+   2206302 AOO6                                                                 
+   2206303 AOO7                                                                 
+   2206304 AOO8                                                                 
+   2206297 AOO9                                                                 
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:20                             
+
+SQL> SELECT * FROM ACCOUNT;
+
+ACC_NO        BALANCE BRNAME                                                    
+---------- ---------- ----------                                                
+AOO1            23455 KIIT                                                      
+AOO2           234567 IITB                                                      
+AOO3             1234 IITM                                                      
+AOO4           234567 JNU                                                       
+AOO5             5678 IITB                                                      
+AOO6            56789 IITB                                                      
+AOO7          1234567 JNU                                                       
+AOO8             3452 IITM                                                      
+AOO9            15678 IITM                                                      
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:43                             
+
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 BBSR                 ADITI                JAYDEV                     
+   2206297 BBSR                 SMRITI               JAYDEV                     
+   2206298 MUMBAI               ANKIT                BANDRA                     
+   2206299 DELHI                ASHU                 SAKET                      
+   2206300 MUMBAI               SRAV                 COLABA                     
+   2206301 BBSR                 PRATYUSH             VATIKA                     
+   2206302 BBSR                 ANCHAL               CENTRAL PARK               
+   2206303 MUMBAI               PIYUSH               THANE                      
+   2206304 DELHI                PRIYANSHU            GURGAON                    
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:01                             
+
+SQL> SELECT * FROM LOAN;
+
+LOANNO         AMOUNT BRNAME                                                    
+---------- ---------- ----------                                                
+LOO1              123 KIIT                                                      
+LOO2              456 JNU                                                       
+LOO3             6789 IITM                                                      
+LOO4             1234 IITB                                                      
+LOO5              678 IITB                                                      
+LOO6             1234 IITB                                                      
+LOO7              890 IITB                                                      
+LOO8             2345 IITM                                                      
+LOO9              123 JNU                                                       
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:31                             
+
+SQL> SELECT * FROM BRANCH;
+
+BRNAME     BRCITY                                                               
+---------- ----------                                                           
+KIIT       BBSR                                                                 
+IITB       BBSR                                                                 
+IITM       MUMBAI                                                               
+JNU        DELHI                                                                
+
+SQL> INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+  2  
+SQL> INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY');
+Enter value for brname: KIIT
+Enter value for brcity: BBSR
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('KIIT','BBSR')
+INSERT INTO BRANCH VALUES('KIIT','BBSR')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (IT2206296.SYS_C009467) violated 
+
+
+SQL> /
+Enter value for brname: HYDER
+Enter value for brcity: HYDERABAD
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('HYDER','HYDERABAD')
+INSERT INTO BRANCH VALUES('HYDER','HYDERABAD')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009466) violated 
+
+
+SQL> /
+Enter value for brname: KIIT
+Enter value for brcity: HYDERABAD
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('KIIT','HYDERABAD')
+INSERT INTO BRANCH VALUES('KIIT','HYDERABAD')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009466) violated 
+
+
+SQL> SELECT * FROM BRANCH;
+
+BRNAME     BRCITY                                                               
+---------- ----------                                                           
+KIIT       BBSR                                                                 
+IITB       BBSR                                                                 
+IITM       MUMBAI                                                               
+JNU        DELHI                                                                
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:15                             
+
+SQL> SELECT * FROM CUSTOMER WHERE CUSTCITY ='BBSR';
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 BBSR                 ADITI                JAYDEV                     
+   2206297 BBSR                 SMRITI               JAYDEV                     
+   2206301 BBSR                 PRATYUSH             VATIKA                     
+   2206302 BBSR                 ANCHAL               CENTRAL PARK               
+
+SQL> SELECT CUSTNO FROM CUSTOMER WHERE CUSTCITY ='BBSR';
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+   2206297                                                                      
+   2206301                                                                      
+   2206302                                                                      
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:35                             
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR;
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206303                                                                      
+   2206304                                                                      
+   2206299                                                                      
+   2206302                                                                      
+   2206297                                                                      
+   2206296                                                                      
+   2206298                                                                      
+   2206300                                                                      
+   2206301                                                                      
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:04                             
+
+SQL> SELECT DISTINCT CUSTNO FROM BORROWER;
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206303                                                                      
+   2206304                                                                      
+   2206299                                                                      
+   2206297                                                                      
+   2206302                                                                      
+   2206296                                                                      
+   2206298                                                                      
+   2206300                                                                      
+   2206301                                                                      
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:20                             
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR UNION SELECT DISTINCT CUSTNO FROM BORROWER;
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+   2206297                                                                      
+   2206298                                                                      
+   2206299                                                                      
+   2206300                                                                      
+   2206301                                                                      
+   2206302                                                                      
+   2206303                                                                      
+   2206304                                                                      
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:12                             
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR INTERSECT SELECT DISTINCT CUSTNO FROM BORROWER;
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+   2206297                                                                      
+   2206298                                                                      
+   2206299                                                                      
+   2206300                                                                      
+   2206301                                                                      
+   2206302                                                                      
+   2206303                                                                      
+   2206304                                                                      
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 07:02:48                             
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR MINUS SELECT DISTINCT CUSTNO FROM BORROWER;
+
+no rows selected
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:03                             
+
+SQL> SELECT * FROM ACCOUNT,BRANCH;
+
+ACC_NO        BALANCE BRNAME     BRNAME     BRCITY                              
+---------- ---------- ---------- ---------- ----------                          
+AOO1            23455 KIIT       KIIT       BBSR                                
+AOO2           234567 IITB       KIIT       BBSR                                
+AOO3             1234 IITM       KIIT       BBSR                                
+AOO4           234567 JNU        KIIT       BBSR                                
+AOO5             5678 IITB       KIIT       BBSR                                
+AOO6            56789 IITB       KIIT       BBSR                                
+AOO7          1234567 JNU        KIIT       BBSR                                
+AOO8             3452 IITM       KIIT       BBSR                                
+AOO9            15678 IITM       KIIT       BBSR                                
+AOO1            23455 KIIT       IITB       BBSR                                
+AOO2           234567 IITB       IITB       BBSR                                
+
+ACC_NO        BALANCE BRNAME     BRNAME     BRCITY                              
+---------- ---------- ---------- ---------- ----------                          
+AOO3             1234 IITM       IITB       BBSR                                
+AOO4           234567 JNU        IITB       BBSR                                
+AOO5             5678 IITB       IITB       BBSR                                
+AOO6            56789 IITB       IITB       BBSR                                
+AOO7          1234567 JNU        IITB       BBSR                                
+AOO8             3452 IITM       IITB       BBSR                                
+AOO9            15678 IITM       IITB       BBSR                                
+AOO1            23455 KIIT       IITM       MUMBAI                              
+AOO2           234567 IITB       IITM       MUMBAI                              
+AOO3             1234 IITM       IITM       MUMBAI                              
+AOO4           234567 JNU        IITM       MUMBAI                              
+
+ACC_NO        BALANCE BRNAME     BRNAME     BRCITY                              
+---------- ---------- ---------- ---------- ----------                          
+AOO5             5678 IITB       IITM       MUMBAI                              
+AOO6            56789 IITB       IITM       MUMBAI                              
+AOO7          1234567 JNU        IITM       MUMBAI                              
+AOO8             3452 IITM       IITM       MUMBAI                              
+AOO9            15678 IITM       IITM       MUMBAI                              
+AOO1            23455 KIIT       JNU        DELHI                               
+AOO2           234567 IITB       JNU        DELHI                               
+AOO3             1234 IITM       JNU        DELHI                               
+AOO4           234567 JNU        JNU        DELHI                               
+AOO5             5678 IITB       JNU        DELHI                               
+AOO6            56789 IITB       JNU        DELHI                               
+
+ACC_NO        BALANCE BRNAME     BRNAME     BRCITY                              
+---------- ---------- ---------- ---------- ----------                          
+AOO7          1234567 JNU        JNU        DELHI                               
+AOO8             3452 IITM       JNU        DELHI                               
+AOO9            15678 IITM       JNU        DELHI                               
+
+36 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:16                             
+
+SQL> SELECT * FROM ACCOUNT,BRANCH WHERE ACCOUNT.BRNAME = BRANCH.BRNAME;
+
+ACC_NO        BALANCE BRNAME     BRNAME     BRCITY                              
+---------- ---------- ---------- ---------- ----------                          
+AOO1            23455 KIIT       KIIT       BBSR                                
+AOO2           234567 IITB       IITB       BBSR                                
+AOO3             1234 IITM       IITM       MUMBAI                              
+AOO4           234567 JNU        JNU        DELHI                               
+AOO5             5678 IITB       IITB       BBSR                                
+AOO6            56789 IITB       IITB       BBSR                                
+AOO7          1234567 JNU        JNU        DELHI                               
+AOO8             3452 IITM       IITM       MUMBAI                              
+AOO9            15678 IITM       IITM       MUMBAI                              
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:28                             
+
+SQL> SELECT * FROM BORROWER;
+
+    CUSTNO LOANNO                                                               
+---------- ----------                                                           
+   2206296 LOO1                                                                 
+   2206297 LOO2                                                                 
+   2206298 LOO3                                                                 
+   2206299 LOO4                                                                 
+   2206300 LOO5                                                                 
+   2206301 LOO6                                                                 
+   2206302 LOO7                                                                 
+   2206303 LOO8                                                                 
+   2206304 LOO9                                                                 
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:41                             
+
+SQL> SELECT * FROM BORROWER B, LOAN L WHERE B.LOANNO = L.LOANNO;
+
+    CUSTNO LOANNO     LOANNO         AMOUNT BRNAME                              
+---------- ---------- ---------- ---------- ----------                          
+   2206296 LOO1       LOO1              123 KIIT                                
+   2206297 LOO2       LOO2              456 JNU                                 
+   2206298 LOO3       LOO3             6789 IITM                                
+   2206299 LOO4       LOO4             1234 IITB                                
+   2206300 LOO5       LOO5              678 IITB                                
+   2206301 LOO6       LOO6             1234 IITB                                
+   2206302 LOO7       LOO7              890 IITB                                
+   2206303 LOO8       LOO8             2345 IITM                                
+   2206304 LOO9       LOO9              123 JNU                                 
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:52                             
+
+SQL> SELECT * FROM BORROWER B, LOAN L WHERE B.LOANNO = L.LOANNO AND BRNAME = 'KIIT';
+
+    CUSTNO LOANNO     LOANNO         AMOUNT BRNAME                              
+---------- ---------- ---------- ---------- ----------                          
+   2206296 LOO1       LOO1              123 KIIT                                
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:13                             
+
+SQL> SELECT CUSTNO FROM BORROWER B, LOAN L WHERE B.LOANNO = L.LOANNO AND BRNAME = 'KIIT';
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:27                             
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR;
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206303                                                                      
+   2206304                                                                      
+   2206299                                                                      
+   2206302                                                                      
+   2206297                                                                      
+   2206296                                                                      
+   2206298                                                                      
+   2206300                                                                      
+   2206301                                                                      
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:39                             
+
+SQL> SELECT CUSTNO FROM BORROWER B, LOAN L WHERE B.LOANNO = L.LOANNO AND BRNAME = 'KIIT' MINUS SELECT DISTINCT CUSTNO FROM DEPOSITOR;
+
+no rows selected
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:12                             
+
+SQL> SELECT CUSTNO FROM BORROWER B, LOAN L WHERE B.LOANNO = L.LOANNO AND BRNAME = 'IITM' MINUS SELECT DISTINCT CUSTNO FROM DEPOSITOR;
+
+no rows selected
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:21                             
+
+SQL> SELECT * FROM ACCOUNT A, ACCOUNT B WHERE A.BALANCE < B.BALANCE;
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO3             1234 IITM       AOO8             3452 IITM                     
+AOO3             1234 IITM       AOO5             5678 IITB                     
+AOO3             1234 IITM       AOO9            15678 IITM                     
+AOO3             1234 IITM       AOO1            23455 KIIT                     
+AOO3             1234 IITM       AOO6            56789 IITB                     
+AOO3             1234 IITM       AOO4           234567 JNU                      
+AOO3             1234 IITM       AOO2           234567 IITB                     
+AOO3             1234 IITM       AOO7          1234567 JNU                      
+AOO8             3452 IITM       AOO5             5678 IITB                     
+AOO8             3452 IITM       AOO9            15678 IITM                     
+AOO8             3452 IITM       AOO1            23455 KIIT                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO8             3452 IITM       AOO6            56789 IITB                     
+AOO8             3452 IITM       AOO4           234567 JNU                      
+AOO8             3452 IITM       AOO2           234567 IITB                     
+AOO8             3452 IITM       AOO7          1234567 JNU                      
+AOO5             5678 IITB       AOO9            15678 IITM                     
+AOO5             5678 IITB       AOO1            23455 KIIT                     
+AOO5             5678 IITB       AOO6            56789 IITB                     
+AOO5             5678 IITB       AOO4           234567 JNU                      
+AOO5             5678 IITB       AOO2           234567 IITB                     
+AOO5             5678 IITB       AOO7          1234567 JNU                      
+AOO9            15678 IITM       AOO1            23455 KIIT                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO9            15678 IITM       AOO6            56789 IITB                     
+AOO9            15678 IITM       AOO4           234567 JNU                      
+AOO9            15678 IITM       AOO2           234567 IITB                     
+AOO9            15678 IITM       AOO7          1234567 JNU                      
+AOO1            23455 KIIT       AOO6            56789 IITB                     
+AOO1            23455 KIIT       AOO4           234567 JNU                      
+AOO1            23455 KIIT       AOO2           234567 IITB                     
+AOO1            23455 KIIT       AOO7          1234567 JNU                      
+AOO6            56789 IITB       AOO4           234567 JNU                      
+AOO6            56789 IITB       AOO2           234567 IITB                     
+AOO6            56789 IITB       AOO7          1234567 JNU                      
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO4           234567 JNU        AOO7          1234567 JNU                      
+AOO2           234567 IITB       AOO7          1234567 JNU                      
+
+35 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:31                             
+
+SQL> SELECT DISTINCT A.BALANCE FROM ACCOUNT A, ACCOUNT B WHERE A.BALANCE < B.BALANCE;
+
+   BALANCE                                                                      
+----------                                                                      
+      1234                                                                      
+      3452                                                                      
+      5678                                                                      
+     15678                                                                      
+     23455                                                                      
+     56789                                                                      
+    234567                                                                      
+
+7 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:42                             
+
+SQL> SELECT * FROM DEPOSITER D, ACCOUNT A WHERE D.ACCNO = A.ACCNO AND BRNAME = 'KIIT';
+SELECT * FROM DEPOSITER D, ACCOUNT A WHERE D.ACCNO = A.ACCNO AND BRNAME = 'KIIT'
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT * FROM DEPOSITOR D, ACCOUNT A WHERE D.ACCNO = A.ACC_NO AND BRNAME = 'KIIT';
+SELECT * FROM DEPOSITOR D, ACCOUNT A WHERE D.ACCNO = A.ACC_NO AND BRNAME = 'KIIT'
+                                           *
+ERROR at line 1:
+ORA-00904: "D"."ACCNO": invalid identifier 
+
+
+SQL> SELECT * FROM DEPOSITOR D, ACCOUNT A WHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT';
+
+    CUSTNO ACC_NO     ACC_NO        BALANCE BRNAME                              
+---------- ---------- ---------- ---------- ----------                          
+   2206296 AOO1       AOO1            23455 KIIT                                
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:03                             
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR D, ACCOUNT A WHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT';
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:27                             
+
+SQL> SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN ALWHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT';
+SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN ALWHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT'
+                                                     *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN ALWHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT';
+SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN ALWHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT'
+                                                     *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELE
+SP2-0042: unknown command "SELE" - rest of line ignored.
+SQL> 
+SQL> SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN  L WHERE D.ACCNO = A.ACCNO AND BRNAME = 'KIIT';
+SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN  L WHERE D.ACCNO = A.ACCNO AND BRNAME = 'KIIT'
+                                                                *
+ERROR at line 1:
+ORA-00904: "A"."ACCNO": invalid identifier 
+
+
+SQL> SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN  L WHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT';
+SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN  L WHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT'
+                                                                 *
+ERROR at line 1:
+ORA-00904: "A"."ACC_NO": invalid identifier 
+
+
+SQL> SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN  L WHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT';
+SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN  L WHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT'
+                                                                 *
+ERROR at line 1:
+ORA-00904: "A"."ACC_NO": invalid identifier 
+
+
+SQL> SELECT * FROM ACCOUNT A, ACCOUNT B;
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO1            23455 KIIT       AOO1            23455 KIIT                     
+AOO1            23455 KIIT       AOO2           234567 IITB                     
+AOO1            23455 KIIT       AOO3             1234 IITM                     
+AOO1            23455 KIIT       AOO4           234567 JNU                      
+AOO1            23455 KIIT       AOO5             5678 IITB                     
+AOO1            23455 KIIT       AOO6            56789 IITB                     
+AOO1            23455 KIIT       AOO7          1234567 JNU                      
+AOO1            23455 KIIT       AOO8             3452 IITM                     
+AOO1            23455 KIIT       AOO9            15678 IITM                     
+AOO2           234567 IITB       AOO1            23455 KIIT                     
+AOO2           234567 IITB       AOO2           234567 IITB                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO2           234567 IITB       AOO3             1234 IITM                     
+AOO2           234567 IITB       AOO4           234567 JNU                      
+AOO2           234567 IITB       AOO5             5678 IITB                     
+AOO2           234567 IITB       AOO6            56789 IITB                     
+AOO2           234567 IITB       AOO7          1234567 JNU                      
+AOO2           234567 IITB       AOO8             3452 IITM                     
+AOO2           234567 IITB       AOO9            15678 IITM                     
+AOO3             1234 IITM       AOO1            23455 KIIT                     
+AOO3             1234 IITM       AOO2           234567 IITB                     
+AOO3             1234 IITM       AOO3             1234 IITM                     
+AOO3             1234 IITM       AOO4           234567 JNU                      
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO3             1234 IITM       AOO5             5678 IITB                     
+AOO3             1234 IITM       AOO6            56789 IITB                     
+AOO3             1234 IITM       AOO7          1234567 JNU                      
+AOO3             1234 IITM       AOO8             3452 IITM                     
+AOO3             1234 IITM       AOO9            15678 IITM                     
+AOO4           234567 JNU        AOO1            23455 KIIT                     
+AOO4           234567 JNU        AOO2           234567 IITB                     
+AOO4           234567 JNU        AOO3             1234 IITM                     
+AOO4           234567 JNU        AOO4           234567 JNU                      
+AOO4           234567 JNU        AOO5             5678 IITB                     
+AOO4           234567 JNU        AOO6            56789 IITB                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO4           234567 JNU        AOO7          1234567 JNU                      
+AOO4           234567 JNU        AOO8             3452 IITM                     
+AOO4           234567 JNU        AOO9            15678 IITM                     
+AOO5             5678 IITB       AOO1            23455 KIIT                     
+AOO5             5678 IITB       AOO2           234567 IITB                     
+AOO5             5678 IITB       AOO3             1234 IITM                     
+AOO5             5678 IITB       AOO4           234567 JNU                      
+AOO5             5678 IITB       AOO5             5678 IITB                     
+AOO5             5678 IITB       AOO6            56789 IITB                     
+AOO5             5678 IITB       AOO7          1234567 JNU                      
+AOO5             5678 IITB       AOO8             3452 IITM                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO5             5678 IITB       AOO9            15678 IITM                     
+AOO6            56789 IITB       AOO1            23455 KIIT                     
+AOO6            56789 IITB       AOO2           234567 IITB                     
+AOO6            56789 IITB       AOO3             1234 IITM                     
+AOO6            56789 IITB       AOO4           234567 JNU                      
+AOO6            56789 IITB       AOO5             5678 IITB                     
+AOO6            56789 IITB       AOO6            56789 IITB                     
+AOO6            56789 IITB       AOO7          1234567 JNU                      
+AOO6            56789 IITB       AOO8             3452 IITM                     
+AOO6            56789 IITB       AOO9            15678 IITM                     
+AOO7          1234567 JNU        AOO1            23455 KIIT                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO7          1234567 JNU        AOO2           234567 IITB                     
+AOO7          1234567 JNU        AOO3             1234 IITM                     
+AOO7          1234567 JNU        AOO4           234567 JNU                      
+AOO7          1234567 JNU        AOO5             5678 IITB                     
+AOO7          1234567 JNU        AOO6            56789 IITB                     
+AOO7          1234567 JNU        AOO7          1234567 JNU                      
+AOO7          1234567 JNU        AOO8             3452 IITM                     
+AOO7          1234567 JNU        AOO9            15678 IITM                     
+AOO8             3452 IITM       AOO1            23455 KIIT                     
+AOO8             3452 IITM       AOO2           234567 IITB                     
+AOO8             3452 IITM       AOO3             1234 IITM                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO8             3452 IITM       AOO4           234567 JNU                      
+AOO8             3452 IITM       AOO5             5678 IITB                     
+AOO8             3452 IITM       AOO6            56789 IITB                     
+AOO8             3452 IITM       AOO7          1234567 JNU                      
+AOO8             3452 IITM       AOO8             3452 IITM                     
+AOO8             3452 IITM       AOO9            15678 IITM                     
+AOO9            15678 IITM       AOO1            23455 KIIT                     
+AOO9            15678 IITM       AOO2           234567 IITB                     
+AOO9            15678 IITM       AOO3             1234 IITM                     
+AOO9            15678 IITM       AOO4           234567 JNU                      
+AOO9            15678 IITM       AOO5             5678 IITB                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO9            15678 IITM       AOO6            56789 IITB                     
+AOO9            15678 IITM       AOO7          1234567 JNU                      
+AOO9            15678 IITM       AOO8             3452 IITM                     
+AOO9            15678 IITM       AOO9            15678 IITM                     
+
+81 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:51                             
+
+SQL> SELECT * FROM ACCOUNT A, ACCOUNT B WHERE A.BALANCE > B.BALANCE;
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO7          1234567 JNU        AOO2           234567 IITB                     
+AOO7          1234567 JNU        AOO4           234567 JNU                      
+AOO7          1234567 JNU        AOO6            56789 IITB                     
+AOO7          1234567 JNU        AOO1            23455 KIIT                     
+AOO7          1234567 JNU        AOO9            15678 IITM                     
+AOO7          1234567 JNU        AOO5             5678 IITB                     
+AOO7          1234567 JNU        AOO8             3452 IITM                     
+AOO7          1234567 JNU        AOO3             1234 IITM                     
+AOO2           234567 IITB       AOO6            56789 IITB                     
+AOO2           234567 IITB       AOO1            23455 KIIT                     
+AOO2           234567 IITB       AOO9            15678 IITM                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO2           234567 IITB       AOO5             5678 IITB                     
+AOO2           234567 IITB       AOO8             3452 IITM                     
+AOO2           234567 IITB       AOO3             1234 IITM                     
+AOO4           234567 JNU        AOO6            56789 IITB                     
+AOO4           234567 JNU        AOO1            23455 KIIT                     
+AOO4           234567 JNU        AOO9            15678 IITM                     
+AOO4           234567 JNU        AOO5             5678 IITB                     
+AOO4           234567 JNU        AOO8             3452 IITM                     
+AOO4           234567 JNU        AOO3             1234 IITM                     
+AOO6            56789 IITB       AOO1            23455 KIIT                     
+AOO6            56789 IITB       AOO9            15678 IITM                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO6            56789 IITB       AOO5             5678 IITB                     
+AOO6            56789 IITB       AOO8             3452 IITM                     
+AOO6            56789 IITB       AOO3             1234 IITM                     
+AOO1            23455 KIIT       AOO9            15678 IITM                     
+AOO1            23455 KIIT       AOO5             5678 IITB                     
+AOO1            23455 KIIT       AOO8             3452 IITM                     
+AOO1            23455 KIIT       AOO3             1234 IITM                     
+AOO9            15678 IITM       AOO5             5678 IITB                     
+AOO9            15678 IITM       AOO8             3452 IITM                     
+AOO9            15678 IITM       AOO3             1234 IITM                     
+AOO5             5678 IITB       AOO8             3452 IITM                     
+
+ACC_NO        BALANCE BRNAME     ACC_NO        BALANCE BRNAME                   
+---------- ---------- ---------- ---------- ---------- ----------               
+AOO5             5678 IITB       AOO3             1234 IITM                     
+AOO8             3452 IITM       AOO3             1234 IITM                     
+
+35 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:04                             
+
+SQL> SELECT BALANCE FROM ACCOUNT MINUS SELECT DISTINCT A.BALANCE FROM ACCOUNT A, ACCOUNT B WHERE A.BALANCE < B.BALANCE;
+
+   BALANCE                                                                      
+----------                                                                      
+   1234567                                                                      
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:41                             
+
+SQL> ELECT * FROM DEPOSITER D, ACCOUNT A WHERE D.ACCNO = A.ACCNO;
+SP2-0734: unknown command beginning "ELECT * FR..." - rest of line ignored.
+SQL> SELECT * FROM DEPOSITER D, ACCOUNT A WHERE D.ACCNO = A.ACCNO;
+SELECT * FROM DEPOSITER D, ACCOUNT A WHERE D.ACCNO = A.ACCNO
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> SELECT * FROM DEPOSITOR D, ACCOUNT A WHERE D.ACC_NO = A.ACC_NO;
+
+    CUSTNO ACC_NO     ACC_NO        BALANCE BRNAME                              
+---------- ---------- ---------- ---------- ----------                          
+   2206296 AOO1       AOO1            23455 KIIT                                
+   2206298 AOO2       AOO2           234567 IITB                                
+   2206299 AOO3       AOO3             1234 IITM                                
+   2206300 AOO4       AOO4           234567 JNU                                 
+   2206301 AOO5       AOO5             5678 IITB                                
+   2206302 AOO6       AOO6            56789 IITB                                
+   2206303 AOO7       AOO7          1234567 JNU                                 
+   2206304 AOO8       AOO8             3452 IITM                                
+   2206297 AOO9       AOO9            15678 IITM                                
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:57                             
+
+SQL> SELECT DISTINCT CUSTNO FROM BORROWER B, LOAN L WHERE B.LOANNO=L.LOANNO AND BRNAME='KIIT';
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:42                             
+
+SQL> SELECT * FROM DEPOSITOR ,ACCOUNT A WHERE D.ACC_NO=A.ACC_NO;
+SELECT * FROM DEPOSITOR ,ACCOUNT A WHERE D.ACC_NO=A.ACC_NO
+                                         *
+ERROR at line 1:
+ORA-00904: "D"."ACC_NO": invalid identifier 
+
+
+SQL> SELECT CUSTNO FROM BORROWER MINUS SELECT CUSTNO FROM DEPOSITOR;
+
+no rows selected
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:15                             
+
+SQL> SELECT CUSTNO FROM BORROWER B,LOAN L WHERE B.LOANNO = L.LOANNO;
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+   2206297                                                                      
+   2206298                                                                      
+   2206299                                                                      
+   2206300                                                                      
+   2206301                                                                      
+   2206302                                                                      
+   2206303                                                                      
+   2206304                                                                      
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:59                             
+
+SQL> SELECT CUSTNO FROM BORROWER B, LOAN L WHERE B.LOANNO = L.LOANNO AND BRNAME = 'JNU';
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206297                                                                      
+   2206304                                                                      
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:59                             
+
+SQL> SELECT CUSTNO FROM BORROWER B, LOAN L WHERE B.LOANNO = L.LOANNO AND BRNAME = 'JNU' MINUS SELECT DISTINCT CUSTNO FROM DEPOSITOR;
+
+no rows selected
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:33                             
+
+SQL> SELECT BALANCE FROM ACCOUNT;
+
+   BALANCE                                                                      
+----------                                                                      
+     23455                                                                      
+    234567                                                                      
+      1234                                                                      
+    234567                                                                      
+      5678                                                                      
+     56789                                                                      
+   1234567                                                                      
+      3452                                                                      
+     15678                                                                      
+
+9 rows selected.
+
+SQL> SELECT * FROM DEPOSITOR NATURAL JOIN ACCOUNT;
+
+ACC_NO         CUSTNO    BALANCE BRNAME                                         
+---------- ---------- ---------- ----------                                     
+AOO1          2206296      23455 KIIT                                           
+AOO2          2206298     234567 IITB                                           
+AOO3          2206299       1234 IITM                                           
+AOO4          2206300     234567 JNU                                            
+AOO5          2206301       5678 IITB                                           
+AOO6          2206302      56789 IITB                                           
+AOO7          2206303    1234567 JNU                                            
+AOO8          2206304       3452 IITM                                           
+AOO9          2206297      15678 IITM                                           
+
+9 rows selected.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 08:02:16                             
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR D, ACCOUNT A WHERE D.ACC_NO = A.ACC_NO AND BRNAME = 'KIIT';
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 09:02:59                             
+
+SQL> spool off;

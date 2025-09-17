@@ -1,0 +1,729 @@
+SQL> create table customer (cust_no number(20) primary key ,cust_name varchar2(20), cust_street varchar2(20), cust_city varchar2(20));
+
+Table created.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 02:02:43                             
+
+SQL> create table branch(brach_name varchar2(20) primary key, branc_location varchar2(20));
+
+Table created.
+
+SQL> desc branch;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ BRACH_NAME                                NOT NULL VARCHAR2(20)
+ BRANC_LOCATION                                     VARCHAR2(20)
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 02:02:02                             
+
+SQL> create table account(acc_no varchar2(10) primary key,balance number(15) check (balance>1000), branch_name varchar2(20) references branch(brach_name));
+
+Table created.
+
+SQL> desc account;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+ BALANCE                                            NUMBER(15)
+ BRANCH_NAME                                        VARCHAR2(20)
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 02:02:27                             
+
+SQL> create table loan(loan_no varchar2(10) primary key,amount number(10), branch_name varchar2(20) references branch(brach_name));
+
+Table created.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      21-feb-2024 02:02:36                             
+
+SQL> create table borrower (cust_no number(20) references customer(cust_no), loan_no varchar2(10) references loan(loan_no));
+
+Table created.
+
+SQL> create table depositor (cust_no number(20) references customer(cust_no), acc_no varchar2(10) references account(acc_no));
+
+Table created.
+
+SQL> insert into customer values (&cust_no, '&cust_name', '&cust_street', '&cust_city');
+Enter value for cust_no: 2206296
+Enter value for cust_name: smriit
+Enter value for cust_street: jaydev vihar
+Enter value for cust_city: BBSR
+old   1: insert into customer values (&cust_no, '&cust_name', '&cust_street', '&cust_city')
+new   1: insert into customer values (2206296, 'smriit', 'jaydev vihar', 'BBSR')
+
+1 row created.
+
+SQL> /
+Enter value for cust_no: 2206299
+Enter value for cust_name: ADIIT
+Enter value for cust_street: VATIKA VIAHR
+Enter value for cust_city: BBSR
+old   1: insert into customer values (&cust_no, '&cust_name', '&cust_street', '&cust_city')
+new   1: insert into customer values (2206299, 'ADIIT', 'VATIKA VIAHR', 'BBSR')
+
+1 row created.
+
+SQL> \
+SP2-0042: unknown command "\" - rest of line ignored.
+SQL> /
+Enter value for cust_no: 2206300
+Enter value for cust_name: SRAVASTI
+Enter value for cust_street: BANDRA
+Enter value for cust_city: MUMBAI
+old   1: insert into customer values (&cust_no, '&cust_name', '&cust_street', '&cust_city')
+new   1: insert into customer values (2206300, 'SRAVASTI', 'BANDRA', 'MUMBAI')
+
+1 row created.
+
+SQL> \
+SP2-0042: unknown command "\" - rest of line ignored.
+SQL> /
+Enter value for cust_no: 2206301
+Enter value for cust_name: ANKIT
+Enter value for cust_street: THANE
+Enter value for cust_city: MUMBAI
+old   1: insert into customer values (&cust_no, '&cust_name', '&cust_street', '&cust_city')
+new   1: insert into customer values (2206301, 'ANKIT', 'THANE', 'MUMBAI')
+
+1 row created.
+
+SQL> SELECT * FROM TABLE CUSTOMER;
+SELECT * FROM TABLE CUSTOMER
+                    *
+ERROR at line 1:
+ORA-00906: missing left parenthesis 
+
+
+SQL> SELECT * FROM TABLE CUSTOMER;
+SELECT * FROM TABLE CUSTOMER
+                    *
+ERROR at line 1:
+ORA-00906: missing left parenthesis 
+
+
+SQL> SELECT * FROM CUSTOMER;
+
+   CUST_NO CUST_NAME            CUST_STREET          CUST_CITY                  
+---------- -------------------- -------------------- --------------------       
+   2206296 smriit               jaydev vihar         BBSR                       
+   2206299 ADIIT                VATIKA VIAHR         BBSR                       
+   2206300 SRAVASTI             BANDRA               MUMBAI                     
+   2206301 ANKIT                THANE                MUMBAI                     
+
+SQL> /
+
+   CUST_NO CUST_NAME            CUST_STREET          CUST_CITY                  
+---------- -------------------- -------------------- --------------------       
+   2206296 smriit               jaydev vihar         BBSR                       
+   2206299 ADIIT                VATIKA VIAHR         BBSR                       
+   2206300 SRAVASTI             BANDRA               MUMBAI                     
+   2206301 ANKIT                THANE                MUMBAI                     
+
+SQL> /
+
+   CUST_NO CUST_NAME            CUST_STREET          CUST_CITY                  
+---------- -------------------- -------------------- --------------------       
+   2206296 smriit               jaydev vihar         BBSR                       
+   2206299 ADIIT                VATIKA VIAHR         BBSR                       
+   2206300 SRAVASTI             BANDRA               MUMBAI                     
+   2206301 ANKIT                THANE                MUMBAI                     
+
+SQL> insert into customer values (&cust_no, '&cust_name', '&cust_street', '&cust_city');
+Enter value for cust_no: 220789
+Enter value for cust_name: ASHU
+Enter value for cust_street: SAKET
+Enter value for cust_city: DELHI
+old   1: insert into customer values (&cust_no, '&cust_name', '&cust_street', '&cust_city')
+new   1: insert into customer values (220789, 'ASHU', 'SAKET', 'DELHI')
+
+1 row created.
+
+SQL> insert into branch values('&brach_name', '&branc_location');
+Enter value for brach_name: KIIT
+Enter value for branc_location: BBSR
+old   1: insert into branch values('&brach_name', '&branc_location')
+new   1: insert into branch values('KIIT', 'BBSR')
+
+1 row created.
+
+SQL> /
+Enter value for brach_name: IITB
+Enter value for branc_location: BBSR
+old   1: insert into branch values('&brach_name', '&branc_location')
+new   1: insert into branch values('IITB', 'BBSR')
+
+1 row created.
+
+SQL> /
+Enter value for brach_name: IITM
+Enter value for branc_location: MUMBAI
+old   1: insert into branch values('&brach_name', '&branc_location')
+new   1: insert into branch values('IITM', 'MUMBAI')
+
+1 row created.
+
+SQL> /
+Enter value for brach_name: JNU
+Enter value for branc_location: DELHI
+old   1: insert into branch values('&brach_name', '&branc_location')
+new   1: insert into branch values('JNU', 'DELHI')
+
+1 row created.
+
+SQL> /
+Enter value for brach_name: JNU
+Enter value for branc_location: DELHI
+old   1: insert into branch values('&brach_name', '&branc_location')
+new   1: insert into branch values('JNU', 'DELHI')
+insert into branch values('JNU', 'DELHI')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (IT2206296.SYS_C009451) violated 
+
+
+SQL> insert into account values('&acc_no',&balance, '&branch_name');
+Enter value for acc_no: A001
+Enter value for balance: 1000
+Enter value for branch_name: KIIT
+old   1: insert into account values('&acc_no',&balance, '&branch_name')
+new   1: insert into account values('A001',1000, 'KIIT')
+insert into account values('A001',1000, 'KIIT')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009452) violated 
+
+
+SQL> insert into account values('&acc_no',&balance, '&branch_name');
+Enter value for acc_no: A001
+Enter value for balance: 10004
+Enter value for branch_name: IITB
+old   1: insert into account values('&acc_no',&balance, '&branch_name')
+new   1: insert into account values('A001',10004, 'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: A0003
+Enter value for balance: 1000999
+Enter value for branch_name: IITM
+old   1: insert into account values('&acc_no',&balance, '&branch_name')
+new   1: insert into account values('A0003',1000999, 'IITM')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: A0004
+Enter value for balance: 123456
+Enter value for branch_name: JNU
+old   1: insert into account values('&acc_no',&balance, '&branch_name')
+new   1: insert into account values('A0004',123456, 'JNU')
+
+1 row created.
+
+SQL> DESC ACCOUNT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+ BALANCE                                            NUMBER(15)
+ BRANCH_NAME                                        VARCHAR2(20)
+
+SQL> /
+Enter value for acc_no: A0003
+Enter value for balance: 2345
+Enter value for branch_name: IITM
+old   1: insert into account values('&acc_no',&balance, '&branch_name')
+new   1: insert into account values('A0003',2345, 'IITM')
+insert into account values('A0003',2345, 'IITM')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (IT2206296.SYS_C009453) violated 
+
+
+SQL> /
+Enter value for acc_no: A009
+Enter value for balance: 12345
+Enter value for branch_name: JNU
+old   1: insert into account values('&acc_no',&balance, '&branch_name')
+new   1: insert into account values('A009',12345, 'JNU')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: A007
+Enter value for balance: 123456
+Enter value for branch_name: KIIT
+old   1: insert into account values('&acc_no',&balance, '&branch_name')
+new   1: insert into account values('A007',123456, 'KIIT')
+
+1 row created.
+
+SQL> SELECT * FROM ACCOUNT;
+
+ACC_NO        BALANCE BRANCH_NAME                                               
+---------- ---------- --------------------                                      
+A001            10004 IITB                                                      
+A0003         1000999 IITM                                                      
+A0004          123456 JNU                                                       
+A009            12345 JNU                                                       
+A007           123456 KIIT                                                      
+
+SQL> insert into LOAN values('&LOAN_NO',&AMOUNT);
+Enter value for loan_no: L001
+Enter value for amount: 1000
+old   1: insert into LOAN values('&LOAN_NO',&AMOUNT)
+new   1: insert into LOAN values('L001',1000)
+insert into LOAN values('L001',1000)
+            *
+ERROR at line 1:
+ORA-00947: not enough values 
+
+
+SQL> /
+Enter value for loan_no: AOO1
+Enter value for amount: 12345
+old   1: insert into LOAN values('&LOAN_NO',&AMOUNT)
+new   1: insert into LOAN values('AOO1',12345)
+insert into LOAN values('AOO1',12345)
+            *
+ERROR at line 1:
+ORA-00947: not enough values 
+
+
+SQL> insert into loan values('&loan_no', &amount, '&branch_name');
+Enter value for loan_no: A001
+Enter value for amount: 1000
+Enter value for branch_name: KIIT
+old   1: insert into loan values('&loan_no', &amount, '&branch_name')
+new   1: insert into loan values('A001', 1000, 'KIIT')
+
+1 row created.
+
+SQL> /
+Enter value for loan_no: A0002
+Enter value for amount: 12345
+Enter value for branch_name: IITB
+old   1: insert into loan values('&loan_no', &amount, '&branch_name')
+new   1: insert into loan values('A0002', 12345, 'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for loan_no: AOOO8
+Enter value for amount: 12345
+Enter value for branch_name: IITB
+old   1: insert into loan values('&loan_no', &amount, '&branch_name')
+new   1: insert into loan values('AOOO8', 12345, 'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for loan_no: LOO5
+Enter value for amount: 1234567
+Enter value for branch_name: IITM
+old   1: insert into loan values('&loan_no', &amount, '&branch_name')
+new   1: insert into loan values('LOO5', 1234567, 'IITM')
+
+1 row created.
+
+SQL> SELECT * FROM LOAN;
+
+LOAN_NO        AMOUNT BRANCH_NAME                                               
+---------- ---------- --------------------                                      
+A001             1000 KIIT                                                      
+A0002           12345 IITB                                                      
+AOOO8           12345 IITB                                                      
+LOO5          1234567 IITM                                                      
+
+SQL> insert into borrower values (&cust_no,&loan_no);
+Enter value for cust_no: SMRITI
+Enter value for loan_no: LOO5
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (SMRITI,LOO5)
+insert into borrower values (SMRITI,LOO5)
+                                    *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> insert into borrower values (&cust_no,&loan_no);
+Enter value for cust_no: 2207869
+Enter value for loan_no: LOO4
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (2207869,LOO4)
+insert into borrower values (2207869,LOO4)
+                                     *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> insert into borrower values (&cust_no,&loan_no);
+Enter value for cust_no: 2207869
+Enter value for loan_no: LOO5
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (2207869,LOO5)
+insert into borrower values (2207869,LOO5)
+                                     *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> DROP TABLE BORROWER;
+
+Table dropped.
+
+SQL> create table borrower (cust_no number(20) references customer(cust_no), loan_no varchar2(10) references loan(loan_no));
+
+Table created.
+
+SQL> insert into borrower values (&cust_no,&loan_no);
+Enter value for cust_no: 220987
+Enter value for loan_no: LOO5
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (220987,LOO5)
+insert into borrower values (220987,LOO5)
+                                    *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> /
+Enter value for cust_no: 220789
+Enter value for loan_no: 90876
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (220789,90876)
+insert into borrower values (220789,90876)
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009462) violated - parent key 
+not found 
+
+
+SQL> /
+Enter value for cust_no: 
+Enter value for loan_no: 
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (,)
+insert into borrower values (,)
+                             *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> 
+SQL> 
+SQL> /
+Enter value for cust_no: 2206296
+Enter value for loan_no: L005
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (2206296,L005)
+insert into borrower values (2206296,L005)
+                                     *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> 
+SQL> /
+Enter value for cust_no: 2206296
+Enter value for loan_no: LOO5
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (2206296,LOO5)
+insert into borrower values (2206296,LOO5)
+                                     *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> /
+Enter value for cust_no: 
+Enter value for loan_no: 
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (,)
+insert into borrower values (,)
+                             *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> insert into borrower values (&cust_no,&loan_no);
+Enter value for cust_no: 2206296
+Enter value for loan_no: L005
+old   1: insert into borrower values (&cust_no,&loan_no)
+new   1: insert into borrower values (2206296,L005)
+insert into borrower values (2206296,L005)
+                                     *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> 
+SQL> insert into borrower values (&cust_no,'&loan_no');
+Enter value for cust_no: 220768
+Enter value for loan_no: loo5
+old   1: insert into borrower values (&cust_no,'&loan_no')
+new   1: insert into borrower values (220768,'loo5')
+insert into borrower values (220768,'loo5')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009462) violated - parent key 
+not found 
+
+
+SQL> insert into borrower values (&cust_no,'&loan_no');
+Enter value for cust_no: 2206296
+Enter value for loan_no: LOO4
+old   1: insert into borrower values (&cust_no,'&loan_no')
+new   1: insert into borrower values (2206296,'LOO4')
+insert into borrower values (2206296,'LOO4')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009462) violated - parent key 
+not found 
+
+
+SQL> insert into borrower values (&cust_no,'&loan_no');
+Enter value for cust_no: 220687
+Enter value for loan_no: 
+old   1: insert into borrower values (&cust_no,'&loan_no')
+new   1: insert into borrower values (220687,'')
+insert into borrower values (220687,'')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009461) violated - parent key 
+not found 
+
+
+SQL> /
+Enter value for cust_no: 2206296
+Enter value for loan_no: A001
+old   1: insert into borrower values (&cust_no,'&loan_no')
+new   1: insert into borrower values (2206296,'A001')
+
+1 row created.
+
+SQL> /
+Enter value for cust_no: 2206299
+Enter value for loan_no: A007
+old   1: insert into borrower values (&cust_no,'&loan_no')
+new   1: insert into borrower values (2206299,'A007')
+insert into borrower values (2206299,'A007')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009462) violated - parent key 
+not found 
+
+
+SQL> /
+Enter value for cust_no: 2206299
+Enter value for loan_no: A0002
+old   1: insert into borrower values (&cust_no,'&loan_no')
+new   1: insert into borrower values (2206299,'A0002')
+
+1 row created.
+
+SQL> insert into depositor values (&cust_no , '&acc_no');
+Enter value for cust_no: 2206296
+Enter value for acc_no: A001
+old   1: insert into depositor values (&cust_no , '&acc_no')
+new   1: insert into depositor values (2206296 , 'A001')
+
+1 row created.
+
+SQL> /
+Enter value for cust_no: 2206299
+Enter value for acc_no: A003
+old   1: insert into depositor values (&cust_no , '&acc_no')
+new   1: insert into depositor values (2206299 , 'A003')
+insert into depositor values (2206299 , 'A003')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009460) violated - parent key 
+not found 
+
+
+SQL> /
+Enter value for cust_no: 2206299
+Enter value for acc_no: A0003
+old   1: insert into depositor values (&cust_no , '&acc_no')
+new   1: insert into depositor values (2206299 , 'A0003')
+
+1 row created.
+
+SQL> /
+Enter value for cust_no: 2206301
+Enter value for acc_no: A009
+old   1: insert into depositor values (&cust_no , '&acc_no')
+new   1: insert into depositor values (2206301 , 'A009')
+
+1 row created.
+
+SQL> SELECT * FROM DEPOSITOR;
+
+   CUST_NO ACC_NO                                                               
+---------- ----------                                                           
+   2206296 A001                                                                 
+   2206299 A0003                                                                
+   2206301 A009                                                                 
+
+SQL> SELECT *FROM ACCOUNT;
+
+ACC_NO        BALANCE BRANCH_NAME                                               
+---------- ---------- --------------------                                      
+A001            10004 IITB                                                      
+A0003         1000999 IITM                                                      
+A0004          123456 JNU                                                       
+A009            12345 JNU                                                       
+A007           123456 KIIT                                                      
+
+SQL> SELECT * FROM BORROWER;
+
+   CUST_NO LOAN_NO                                                              
+---------- ----------                                                           
+   2206296 A001                                                                 
+   2206299 A0002                                                                
+
+SQL> SELECT * FROM CUSTOMER;
+
+   CUST_NO CUST_NAME            CUST_STREET          CUST_CITY                  
+---------- -------------------- -------------------- --------------------       
+   2206296 smriit               jaydev vihar         BBSR                       
+   2206299 ADIIT                VATIKA VIAHR         BBSR                       
+   2206300 SRAVASTI             BANDRA               MUMBAI                     
+   2206301 ANKIT                THANE                MUMBAI                     
+    220789 ASHU                 SAKET                DELHI                      
+
+SQL> SELECT * FROM LOAN;
+
+LOAN_NO        AMOUNT BRANCH_NAME                                               
+---------- ---------- --------------------                                      
+A001             1000 KIIT                                                      
+A0002           12345 IITB                                                      
+AOOO8           12345 IITB                                                      
+LOO5          1234567 IITM                                                      
+
+SQL> SELECT * FROM BRANCH;
+
+BRACH_NAME           BRANC_LOCATION                                             
+-------------------- --------------------                                       
+KIIT                 BBSR                                                       
+IITB                 BBSR                                                       
+IITM                 MUMBAI                                                     
+JNU                  DELHI                                                      
+
+SQL> select distinct custno from depositer
+  2  union
+  3  select distinct custno from borrower;
+select distinct custno from depositer
+                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> 
+SQL> select distinct custno from depositer select distinct custno from borrower;
+select distinct custno from depositer select distinct custno from borrower
+                                      *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select distinct cust_no from depositor union select distinct cust_no from borrower;
+
+   CUST_NO                                                                      
+----------                                                                      
+   2206296                                                                      
+   2206299                                                                      
+   2206301                                                                      
+
+SQL> select distinct custno from depositor intersect select distinct custno from borrower;
+select distinct custno from depositor intersect select distinct custno from borrower
+                *
+ERROR at line 1:
+ORA-00904: "CUSTNO": invalid identifier 
+
+
+SQL> select distinct cust_no from depositor intersect select distinct cust_no from borrower;
+
+   CUST_NO                                                                      
+----------                                                                      
+   2206296                                                                      
+   2206299                                                                      
+
+SQL> select distinct custno from depositer
+  2  MINUS
+  3  select distinct custno from borrower;
+select distinct custno from depositer
+                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select distinct cust_no from depositor MINUS select distinct cust_no from depositor;
+
+no rows selected
+
+SQL> select * from borrower;
+
+   CUST_NO LOAN_NO                                                              
+---------- ----------                                                           
+   2206296 A001                                                                 
+   2206299 A0002                                                                
+
+SQL> SELECT * FROM BORROWER;
+
+   CUST_NO LOAN_NO                                                              
+---------- ----------                                                           
+   2206296 A001                                                                 
+   2206299 A0002                                                                
+
+SQL> select * from borrower;
+
+   CUST_NO LOAN_NO                                                              
+---------- ----------                                                           
+   2206296 A001                                                                 
+   2206299 A0002                                                                
+
+SQL> select * from accounts;
+select * from accounts
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select * from account ;
+
+ACC_NO        BALANCE BRANCH_NAME                                               
+---------- ---------- --------------------                                      
+A001            10004 IITB                                                      
+A0003         1000999 IITM                                                      
+A0004          123456 JNU                                                       
+A009            12345 JNU                                                       
+A007           123456 KIIT                                                      
+
+SQL> select* from customer;
+
+   CUST_NO CUST_NAME            CUST_STREET          CUST_CITY                  
+---------- -------------------- -------------------- --------------------       
+   2206296 smriit               jaydev vihar         BBSR                       
+   2206299 ADIIT                VATIKA VIAHR         BBSR                       
+   2206300 SRAVASTI             BANDRA               MUMBAI                     
+   2206301 ANKIT                THANE                MUMBAI                     
+    220789 ASHU                 SAKET                DELHI                      
+
+SQL> spool off;

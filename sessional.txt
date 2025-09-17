@@ -1,0 +1,333 @@
+SQL> create table marks
+  2  
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> CREATE TABLE MARKS(ROLLNO NUMBER PRIMARY KEY,PHY VARCHAR2(10),CHEM VARCHAR2(10),MATH VARCHAR2(10),MENTORID VARCHAR2(20));
+
+Table created.
+
+SQL> CREATE TABLE MARKS(FACULTYID VARCHAR2(20) PRIMARY KEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20),FACULTYID REFERENCES(MENTORID));
+CREATE TABLE MARKS(FACULTYID VARCHAR2(20) PRIMARY KEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20),FACULTYID REFERENCES(MENTORID))
+                                                                                                 *
+ERROR at line 1:
+ORA-00957: duplicate column name 
+
+
+SQL> CREATE TABLE MARKS(FACULTYID VARCHAR2(20) REFERENCES (MENTORID),NAME VARCHAR2(20),DESIGNATION VARCHAR2(20),PRIMARYKEY (FACULTYID));
+CREATE TABLE MARKS(FACULTYID VARCHAR2(20) REFERENCES (MENTORID),NAME VARCHAR2(20),DESIGNATION VARCHAR2(20),PRIMARYKEY (FACULTYID))
+                                                     *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> CREATE TABLE FACULTY(FACULTYID VARCHAR2(20) REFERENCES (MENTORID),NAME VARCHAR2(20),DESIGNATION VARCHAR2(20),PRIMARYKEY (FACULTYID));
+CREATE TABLE FACULTY(FACULTYID VARCHAR2(20) REFERENCES (MENTORID),NAME VARCHAR2(20),DESIGNATION VARCHAR2(20),PRIMARYKEY (FACULTYID))
+                                                       *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) REFERENCES (MENTORID),NAME VARCHAR2(20),DESIGNATION VARCHAR2(20),PRIMARYKEY (FACULTYID));
+CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) REFERENCES (MENTORID),NAME VARCHAR2(20),DESIGNATION VARCHAR2(20),PRIMARYKEY (FACULTYID))
+                                                        *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) PRIMARYKEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20), FACULTYID REFERENCES (MENTORID));
+CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) PRIMARYKEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20), FACULTYID REFERENCES (MENTORID))
+                                             *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> CREATE TABLE FACULTY (FACULTYID VARCHAR2(20)PRIMARYKEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20), FACULTYID REFERENCES (MENTORID));
+CREATE TABLE FACULTY (FACULTYID VARCHAR2(20)PRIMARYKEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20), FACULTYID REFERENCES (MENTORID))
+                                            *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) PRIMARY KEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20), FACULTYID REFERENCES (MENTORID));
+CREATE TABLE FACULTY (FACULTYID VARCHAR2(20) PRIMARY KEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20), FACULTYID REFERENCES (MENTORID))
+                                                                                                     *
+ERROR at line 1:
+ORA-00957: duplicate column name 
+
+
+SQL> CREATE TABLE FACULTY (FACULTYID VARCHAR2(20)PRIMARYKEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20), FACULTYID REFERENCES (MENTORID));
+CREATE TABLE FACULTY (FACULTYID VARCHAR2(20)PRIMARYKEY,NAME VARCHAR2(20),DESIGNATION VARCHAR2(20), FACULTYID REFERENCES (MENTORID))
+                                            *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> DROP TABLE MARKS;
+
+Table dropped.
+
+SQL> CREATE TABLE marks (
+  2      RollNo int Primary Key,
+  3      Phy int,
+  4      Chem int,
+  5      Math int,
+  6      MentorId int,
+  7      FOREIGN KEY (MentorId) REFERENCES faculty (FacultyId)
+  8  );
+    FOREIGN KEY (MentorId) REFERENCES faculty (FacultyId)
+                                      *
+ERROR at line 7:
+ORA-00942: table or view does not exist 
+
+
+SQL> CREATE TABLE MARKS(ROLLNO NUMBER PRIMARY KEY,PHY VARCHAR2(10),CHEM VARCHAR2(10),MATH VARCHAR2(10),MENTORID VARCHAR2(20));CREATE TABLE marks (
+  2      RollNo int Primary Key,
+  3      Phy int,
+  4      Chem int,
+  5      Math int,
+  6      MentorId int,
+  7      FOREIGN KEY (MentorId) REFERENCES faculty (FacultyId)
+  8  );
+CREATE TABLE MARKS(ROLLNO NUMBER PRIMARY KEY,PHY VARCHAR2(10),CHEM VARCHAR2(10),MATH VARCHAR2(10),MENTORID VARCHAR2(20));CREATE TABLE marks (
+                                                                                                                        *
+ERROR at line 1:
+ORA-00911: invalid character 
+
+
+SQL> 
+SQL> 
+SQL> CREATE TABLE faculty (FacultyId VARCHAR2(20) Primary Key, Name varchar(20) ,Designation varchar(50));
+
+Table created.
+
+SQL> CREATE TABLE marks ( RollNo NUMBER Primary Key,Phy NUMBER,CHEMNUMBER,MATHNUMBER,MENTORIDVARCHAR2(20),  FOREIGN KEY (MentorId) REFERENCES faculty (FacultyId)
+  2  );
+CREATE TABLE marks ( RollNo NUMBER Primary Key,Phy NUMBER,CHEMNUMBER,MATHNUMBER,MENTORIDVARCHAR2(20),  FOREIGN KEY (MentorId) REFERENCES faculty (FacultyId)
+                                                                                                *
+ERROR at line 1:
+ORA-00902: invalid datatype 
+
+
+SQL> CREATE TABLE marks ( RollNo NUMBER Primary Key,Phy NUMBER,CHEM NUMBER,MATH NUMBER,MENTORID VARCHAR2(20),FOREIGN KEY(MentorId) REFERENCES faculty (FacultyId));
+
+Table created.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      05-apr-2024 05:04:44                             
+
+SQL> INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (100, 55, 77, 88, '10301');
+INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (100, 55, 77, 88, '10301')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009950) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO faculty (FacultyId, Name, Designation) VALUES ('10301', 'PROF.RAJESH', 'Professor');
+
+1 row created.
+
+SQL> INSERT INTO faculty (FacultyId, Name, Designation) VALUES ('10302', 'PROF.RAKESH', ' ASSOProfessor');
+
+1 row created.
+
+SQL> INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (1, 85, 78, 92, '10301');
+
+1 row created.
+
+SQL> INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (11, 87, 75, 96, '10302');
+
+1 row created.
+
+SQL> INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (20, 87, 90, 96, '10301');
+
+1 row created.
+
+SQL> INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (20, 7, 90, 96, '10302');
+INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (20, 7, 90, 96, '10302')
+*
+ERROR at line 1:
+ORA-00001: unique constraint (IT2206296.SYS_C009949) violated 
+
+
+SQL> INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (100, 7, 90, 96, '10302');
+
+1 row created.
+
+SQL> INSERT INTO marks (RollNo, Phy, Chem, Math, MentorId) VALUES (101, 17, 90, 96, '10301');
+
+1 row created.
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      05-apr-2024 05:04:22                             
+
+SQL> SELECT *FROM marks WHERE MentorId = (SELECT FacultyId FROM faculty WHERE Name = 'PROF.RAKESH');
+
+    ROLLNO        PHY       CHEM       MATH MENTORID                            
+---------- ---------- ---------- ---------- --------------------                
+        11         87         75         96 10302                               
+       100          7         90         96 10302                               
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      05-apr-2024 05:04:25                             
+
+SQL> ALTER TABLE faculty ADD COLUMN Name VARCHAR(15) NOT NULL;
+ALTER TABLE faculty ADD COLUMN Name VARCHAR(15) NOT NULL
+                        *
+ERROR at line 1:
+ORA-00904: : invalid identifier 
+
+
+SQL> ALTER TABLE faculty ADD  Name VARCHAR(15) NOT NULL;
+ALTER TABLE faculty ADD  Name VARCHAR(15) NOT NULL
+                         *
+ERROR at line 1:
+ORA-01430: column being added already exists in table 
+
+
+SQL> ALTER TABLE MARKS ADD  Name VARCHAR(15) NOT NULL;
+ALTER TABLE MARKS ADD  Name VARCHAR(15) NOT NULL
+            *
+ERROR at line 1:
+ORA-01758: table must be empty to add mandatory (NOT NULL) column 
+
+
+SQL> ALTER TABLE MARKS ADD  Name VARCHAR(15) NOT NULL;
+ALTER TABLE MARKS ADD  Name VARCHAR(15) NOT NULL
+            *
+ERROR at line 1:
+ORA-01758: table must be empty to add mandatory (NOT NULL) column 
+
+
+SQL> ALTER TABLE marks ADD Name VARCHAR(15);
+
+Table altered.
+
+SQL> UPDATE marks SET Name = 'Default';
+
+5 rows updated.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> ALTER TABLE marks MODIFY Name VARCHAR(15) NOT NULL;
+
+Table altered.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      05-apr-2024 05:04:43                             
+
+SQL> SELECT MAX(Phy) AS SecondHighestPHY FROM marks WHERE Phy < (SELECT MAX(Phy) FROM marks);
+
+SECONDHIGHESTPHY                                                                
+----------------                                                                
+              85                                                                
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      05-apr-2024 05:04:13                             
+
+SQL> SELECT AVG(m.Phy) AS AvgPHY, AVG(m.Chem) AS AvgChem, AVG(m.Math) AS AvgMath, f.Name ASMentorName FROM marks m INNER JOIN faculty f ON m.MentorId = f.FacultyId GROUP BY f.Name;
+
+    AVGPHY    AVGCHEM    AVGMATH ASMENTORNAME                                   
+---------- ---------- ---------- --------------------                           
+        63         86 94.6666667 PROF.RAJESH                                    
+        47       82.5         96 PROF.RAKESH                                    
+
+SQL> ALTER TABLE faculty DROP COLUMN Name;
+
+Table altered.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      05-apr-2024 05:04:33                             
+
+SQL> DECLARE
+  2      max_phy_marks marks.phy%TYPE;
+  3      min_chem_marks marks.chem%TYPE;
+  4      avg_math_marks NUMBER;
+  5  
+  6  BEGIN
+  7      -- Maximum marks in Physics
+  8      SELECT MAX(phy) INTO max_phy_marks FROM marks;
+  9      DBMS_OUTPUT.PUT_LINE('Maximum marks in Physics: ' || max_phy_marks);
+ 10  
+ 11      -- Minimum marks in Chemistry
+ 12      SELECT MIN(chem) INTO min_chem_marks FROM marks;
+ 13      DBMS_OUTPUT.PUT_LINE('Minimum marks in Chemistry: ' || min_chem_marks);
+ 14  
+ 15      -- Average marks in Math
+ 16      SELECT AVG(math) INTO avg_math_marks FROM marks;
+ 17      DBMS_OUTPUT.PUT_LINE('Average marks in Math: ' || avg_math_marks);
+ 18  
+ 19  END;
+ 20  /
+
+PL/SQL procedure successfully completed.
+
+SQL> SET SERVEROUTPUT ON
+SQL> DECLARE
+  2      max_phy_marks marks.phy%TYPE;
+  3      min_chem_marks marks.chem%TYPE;
+  4      avg_math_marks NUMBER;
+  5  
+  6  BEGIN
+  7      -- Maximum marks in Physics
+  8      SELECT MAX(phy) INTO max_phy_marks FROM marks;
+  9      DBMS_OUTPUT.PUT_LINE('Maximum marks in Physics: ' || max_phy_marks);
+ 10  
+ 11      -- Minimum marks in Chemistry
+ 12      SELECT MIN(chem) INTO min_chem_marks FROM marks;
+ 13      DBMS_OUTPUT.PUT_LINE('Minimum marks in Chemistry: ' || min_chem_marks);
+ 14  
+ 15      -- Average marks in Math
+ 16      SELECT AVG(math) INTO avg_math_marks FROM marks;
+ 17      DBMS_OUTPUT.PUT_LINE('Average marks in Math: ' || avg_math_marks);
+ 18  
+ 19  END;
+ 20  /
+Maximum marks in Physics: 87                                                    
+Minimum marks in Chemistry: 75                                                  
+Average marks in Math: 95.2                                                     
+
+PL/SQL procedure successfully completed.
+
+SQL> select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      05-apr-2024 05:04:07                             
+
+SQL> commit;
+
+Commit complete.
+
+SQL> spool off;

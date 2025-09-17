@@ -1,0 +1,989 @@
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:24:15                             
+
+SQL> select * from tab;
+
+TNAME                          TABTYPE  CLUSTERID                               
+------------------------------ ------- ----------                               
+ACCOUNT                        TABLE                                            
+BORROWER                       TABLE                                            
+BRANCH                         TABLE                                            
+COURSECOORDINATOR2206296       TABLE                                            
+COURSES2206296                 TABLE                                            
+CUSTOMER                       TABLE                                            
+DEPARTMENT2206296              TABLE                                            
+DEPOSITOR                      TABLE                                            
+EMP                            TABLE                                            
+EMP296                         TABLE                                            
+EMPIT                          TABLE                                            
+
+TNAME                          TABTYPE  CLUSTERID                               
+------------------------------ ------- ----------                               
+EMPLOYEE                       TABLE                                            
+FACULTY2206296                 TABLE                                            
+LEFT                           TABLE                                            
+LOAN                           TABLE                                            
+REGISTERS2206296               TABLE                                            
+RIGHT                          TABLE                                            
+STUD                           TABLE                                            
+STUD1                          TABLE                                            
+STUDENT2206296                 TABLE                                            
+TEACHES2206296                 TABLE                                            
+XYZ                            TABLE                                            
+
+22 rows selected.
+
+SQL> select * from emp296;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+7 rows selected.
+
+SQL> SELECT EMPID,NAME,BASIC  FROM EMP296 ORDER BY BASIC;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206296  SMRITI             2500                                                
+2206298  ROHIT             25560                                                
+2206302  PRATYUSH         255460                                                
+2206297  ANKIT            255600                                                
+2206299  ASHU             255860                                                
+2206301  ANCHAL          2558460                                                
+2206300  SRAV            2558460                                                
+
+7 rows selected.
+
+SQL> SELECT EMPID,NAME,BASIC  FROM EMP296 ORDER BY desc;
+SELECT EMPID,NAME,BASIC  FROM EMP296 ORDER BY desc
+                                              *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> SELECT EMPID,NAME,BASIC FROM EMP296 ORDER BY basic desc;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206301  ANCHAL          2558460                                                
+2206300  SRAV            2558460                                                
+2206299  ASHU             255860                                                
+2206297  ANKIT            255600                                                
+2206302  PRATYUSH         255460                                                
+2206298  ROHIT             25560                                                
+2206296  SMRITI             2500                                                
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:26:18                             
+
+SQL> SELECT ROWNUM,EMPID,NAME,BASIC  FROM EMP296 ORDER BY BASIC;
+
+    ROWNUM EMPID    NAME              BASIC                                     
+---------- -------- ------------ ----------                                     
+         1 2206296  SMRITI             2500                                     
+         3 2206298  ROHIT             25560                                     
+         7 2206302  PRATYUSH         255460                                     
+         2 2206297  ANKIT            255600                                     
+         4 2206299  ASHU             255860                                     
+         6 2206301  ANCHAL          2558460                                     
+         5 2206300  SRAV            2558460                                     
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:27:12                             
+
+SQL> SELECT EMPID,NAME,BASIC  FROM EMP296 ORDER BY EMPID DESC;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206302  PRATYUSH         255460                                                
+2206301  ANCHAL          2558460                                                
+2206300  SRAV            2558460                                                
+2206299  ASHU             255860                                                
+2206298  ROHIT             25560                                                
+2206297  ANKIT            255600                                                
+2206296  SMRITI             2500                                                
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:29:04                             
+
+SQL> SELECT ROWNUM,EMPID,NAME,BASIC  FROM EMP296 ORDER BY BASIC;
+
+    ROWNUM EMPID    NAME              BASIC                                     
+---------- -------- ------------ ----------                                     
+         1 2206296  SMRITI             2500                                     
+         3 2206298  ROHIT             25560                                     
+         7 2206302  PRATYUSH         255460                                     
+         2 2206297  ANKIT            255600                                     
+         4 2206299  ASHU             255860                                     
+         6 2206301  ANCHAL          2558460                                     
+         5 2206300  SRAV            2558460                                     
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:29:20                             
+
+SQL> SELECT ROWNUM,EMPID,NAME,BASIC  FROM (SELECT EMPID, NAME, BASIC FROM EMP296 ORDER BY EMPID) WHERE ROWNUM <= 3;
+
+    ROWNUM EMPID    NAME              BASIC                                     
+---------- -------- ------------ ----------                                     
+         1 2206296  SMRITI             2500                                     
+         2 2206297  ANKIT            255600                                     
+         3 2206298  ROHIT             25560                                     
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:30:20                             
+
+SQL> SELCT MAC ( ROWID) FROM EMP296;
+SP2-0734: unknown command beginning "SELCT MAC ..." - rest of line ignored.
+SQL> SELCT MAX ( ROWID) FROM EMP296;
+SP2-0734: unknown command beginning "SELCT MAX ..." - rest of line ignored.
+SQL> SELCT MAX( ROWID) FROM EMP296;
+SP2-0734: unknown command beginning "SELCT MAX(..." - rest of line ignored.
+SQL> SELECT MAX( ROWID) FROM EMP296;
+
+MAX(ROWID)                                                                      
+------------------                                                              
+AAAJaKAABAAALOZAAG                                                              
+
+SQL> SELECT * FRO EMP296 WHERE ROWID IN ( SELECT MAX(ROWID) FROM EMP296;
+SELECT * FRO EMP296 WHERE ROWID IN ( SELECT MAX(ROWID) FROM EMP296
+         *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> SELECT * FROM EMP296 WHERE ROWID IN ( SELECT MAX(ROWID) FROM EMP296;
+SELECT * FROM EMP296 WHERE ROWID IN ( SELECT MAX(ROWID) FROM EMP296
+                                                                  *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT * FROM EMP296 WHERE ROWID IN ( SELECT MAX(ROWID) FROM EMP296);
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:33:44                             
+
+SQL> SELECT * FROM EMP296 WHERE ROWID IN ( SELECT MIN(ROWID) FROM EMP296);
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:34:23                             
+
+SQL> SELECT * FROM (SELECT * FROM EMP296 ORDE BY EMPID DESC) WHERE ROWNUM <=5;
+SELECT * FROM (SELECT * FROM EMP296 ORDE BY EMPID DESC) WHERE ROWNUM <=5
+                                         *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT * FROM (SELECT * FROM EMP296 ORDE BY EMPID DESC) WHERE ROWNUM <=5;
+SELECT * FROM (SELECT * FROM EMP296 ORDE BY EMPID DESC) WHERE ROWNUM <=5
+                                         *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT * FROM (SELECT * FROM EMP296 ORDER BY EMPID DESC) WHERE ROWNUM <=5;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+2206299  ASHU         12-DEC-20     255860     126980     237800 GOA   2206298  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:36:13                             
+
+SQL> SELECT * FROM (SELECT * FROM EMP296 ORDE BY EMPID DESC) WHERE ROWNUM <=3;
+SELECT * FROM (SELECT * FROM EMP296 ORDE BY EMPID DESC) WHERE ROWNUM <=3
+                                         *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT * FROM (SELECT * FROM EMP296 ORDER BY EMPID DESC) WHERE ROWNUM <=3;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206302  PRATYUSH     12-OCT-20     255460      12580      23070 GOA   2206299  
+2206301  ANCHAL       12-OCT-20    2558460    1256980    2378070 DELHI 2206299  
+2206300  SRAV         12-NOV-20    2558460    1256980    2378070 PANJI 2206297  
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:37:15                             
+
+SQL> select empid,name, basic from emp296 order by empid desc;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206302  PRATYUSH         255460                                                
+2206301  ANCHAL          2558460                                                
+2206300  SRAV            2558460                                                
+2206299  ASHU             255860                                                
+2206298  ROHIT             25560                                                
+2206297  ANKIT            255600                                                
+2206296  SMRITI             2500                                                
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:38:14                             
+
+SQL> select empid,name, basic from emp296;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206296  SMRITI             2500                                                
+2206297  ANKIT            255600                                                
+2206298  ROHIT             25560                                                
+2206299  ASHU             255860                                                
+2206300  SRAV            2558460                                                
+2206301  ANCHAL          2558460                                                
+2206302  PRATYUSH         255460                                                
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:47:37                             
+
+SQL> select rownum,empid,name, basic from emp296 order by basic desc;
+
+    ROWNUM EMPID    NAME              BASIC                                     
+---------- -------- ------------ ----------                                     
+         6 2206301  ANCHAL          2558460                                     
+         5 2206300  SRAV            2558460                                     
+         4 2206299  ASHU             255860                                     
+         2 2206297  ANKIT            255600                                     
+         7 2206302  PRATYUSH         255460                                     
+         3 2206298  ROHIT             25560                                     
+         1 2206296  SMRITI             2500                                     
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:49:31                             
+
+SQL> select rownum,empid,name, basic from emp296 order by empid desc;
+
+    ROWNUM EMPID    NAME              BASIC                                     
+---------- -------- ------------ ----------                                     
+         1 2206302  PRATYUSH         255460                                     
+         2 2206301  ANCHAL          2558460                                     
+         3 2206300  SRAV            2558460                                     
+         4 2206299  ASHU             255860                                     
+         5 2206298  ROHIT             25560                                     
+         6 2206297  ANKIT            255600                                     
+         7 2206296  SMRITI             2500                                     
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:49:48                             
+
+SQL> select empid,name, basic from emp231 order by empid;
+select empid,name, basic from emp231 order by empid
+                              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select empid,name, basic from emp296 order by empid;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206296  SMRITI             2500                                                
+2206297  ANKIT            255600                                                
+2206298  ROHIT             25560                                                
+2206299  ASHU             255860                                                
+2206300  SRAV            2558460                                                
+2206301  ANCHAL          2558460                                                
+2206302  PRATYUSH         255460                                                
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:51:53                             
+
+SQL> select rownum,empid,name, basic from emp296 order by empid desc;
+
+    ROWNUM EMPID    NAME              BASIC                                     
+---------- -------- ------------ ----------                                     
+         1 2206302  PRATYUSH         255460                                     
+         2 2206301  ANCHAL          2558460                                     
+         3 2206300  SRAV            2558460                                     
+         4 2206299  ASHU             255860                                     
+         5 2206298  ROHIT             25560                                     
+         6 2206297  ANKIT            255600                                     
+         7 2206296  SMRITI             2500                                     
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:52:04                             
+
+SQL> select empid,name, basic from emp296 order by empid;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206296  SMRITI             2500                                                
+2206297  ANKIT            255600                                                
+2206298  ROHIT             25560                                                
+2206299  ASHU             255860                                                
+2206300  SRAV            2558460                                                
+2206301  ANCHAL          2558460                                                
+2206302  PRATYUSH         255460                                                
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:52:20                             
+
+SQL> select empid,name, basic from emp296 order by empid desc;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206302  PRATYUSH         255460                                                
+2206301  ANCHAL          2558460                                                
+2206300  SRAV            2558460                                                
+2206299  ASHU             255860                                                
+2206298  ROHIT             25560                                                
+2206297  ANKIT            255600                                                
+2206296  SMRITI             2500                                                
+
+7 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:52:35                             
+
+SQL> select empid,name, basic from (select empid ,name,basic from emp296 order by empid) where rownum<=3;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206296  SMRITI             2500                                                
+2206297  ANKIT            255600                                                
+2206298  ROHIT             25560                                                
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:53:26                             
+
+SQL> select empid,name, basic from (select empid ,name,basic from emp296 order by empid DESC) where rownum<=3;
+
+EMPID    NAME              BASIC                                                
+-------- ------------ ----------                                                
+2206302  PRATYUSH         255460                                                
+2206301  ANCHAL          2558460                                                
+2206300  SRAV            2558460                                                
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:53:48                             
+
+SQL> select * from emp231 where rownum <= 3;
+select * from emp231 where rownum <= 3
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> select * from emp296 where rownum <= 3;
+
+EMPID    NAME         DOJ            BASIC         DA        HRA CITY  MANAGERI 
+-------- ------------ --------- ---------- ---------- ---------- ----- -------- 
+2206296  SMRITI       12-MAR-22       2500      12000       2300 BBSR           
+2206297  ANKIT        12-MAR-22     255600     120980      23000 PURI  2206296  
+2206298  ROHIT        12-MAY-21      25560      12980     237800 GOA   2206296  
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:54:45                             
+
+SQL> SELECT * FROM ACCOUNT;
+
+ACC_NO        BALANCE BRNAME                                                    
+---------- ---------- ----------                                                
+AOO1            23455 KIIT                                                      
+AOO2           234567 IITB                                                      
+AOO3             1234 IITM                                                      
+AOO4           234567 JNU                                                       
+AOO5             5678 IITB                                                      
+AOO6            56789 IITB                                                      
+AOO7          1234567 JNU                                                       
+AOO8             3452 IITM                                                      
+AOO9            15678 IITM                                                      
+
+9 rows selected.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 02:55:20                             
+
+SQL> DESC ACCOUNT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+ BALANCE                                            NUMBER
+ BRNAME                                             VARCHAR2(10)
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10);
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A1001';
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END;
+ 14  /
+
+PL/SQL procedure successfully completed.
+
+SQL> set serveroutput on;
+SQL>  DECLARE
+  2    2    v_ACC_NO VARCHAR2(10);
+  3    3    v_balance NUMBER;
+  4    4    v_brname VARCHAR2(10);
+  5    5  BEGIN
+  6    6    SELECT acc_no, balance, brname
+  7    7    INTO v_acc_no, v_balance, v_brname
+  8    8    FROM account WHERE acc_No = 'A1001';
+  9    9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance                                 || '   ' || v_brname);
+ 10   10  EXCEPTION
+ 11   11    WHEN NO_DATA_FOUND THEN
+ 12   12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13   13  END;
+ 14   14  /
+ 15  
+ 16  PL/SQL procedure successfully completed.
+ 17  
+ 18  
+ 19   DECLARE
+ 20    2    v_ACC_NO VARCHAR2(10);
+ 21    3    v_balance NUMBER;
+ 22    4    v_brname VARCHAR2(10);
+ 23    5  BEGIN
+ 24    6    SELECT acc_no, balance, brname
+ 25    7    INTO v_acc_no, v_balance, v_brname
+ 26    8    FROM account WHERE acc_No = 'A1001';
+ 27    9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance                                 || '   ' || v_brname);
+ 28   10  EXCEPTION
+ 29   11    WHEN NO_DATA_FOUND THEN
+ 30   12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 31   13  END;
+ 32   14  /
+ 33  
+ 34  
+ 35  
+ 36  DECLARE
+ 37    v_ACC_NO VARCHAR2(10);
+ 38    v_balance NUMBER;
+ 39    v_brname VARCHAR2(10);
+ 40  BEGIN
+ 41    SELECT acc_no, balance, brname
+ 42    INTO v_acc_no, v_balance, v_brname
+ 43    FROM account WHERE acc_No = 'A1001';
+ 44    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 45  EXCEPTION
+ 46    WHEN NO_DATA_FOUND THEN
+ 47        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 48  END ;
+ 49  /
+  2    v_ACC_NO VARCHAR2(10);
+  *
+ERROR at line 2:
+ORA-06550: line 2, column 3: 
+PLS-00103: Encountered the symbol "2" when expecting one of the following: 
+begin function pragma procedure subtype type <an identifier> 
+<a double-quoted delimited-identifier> current cursor delete 
+exists prior 
+The symbol "2" was ignored. 
+ORA-06550: line 3, column 3: 
+PLS-00103: Encountered the symbol "3" when expecting one of the following: 
+begin function pragma procedure subtype type <an identifier> 
+<a double-quoted delimited-identifier> current cursor delete 
+exists prior 
+
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10);
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A1001';
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END ;
+ 14  /
+There is NO RECORDS with acc_No = A10001                                        
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10);
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A1001';
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A1001');
+ 13  END ;
+ 14  /
+There is NO RECORDS with acc_No = A1001                                         
+
+PL/SQL procedure successfully completed.
+
+SQL> select * from account;
+
+ACC_NO        BALANCE BRNAME                                                    
+---------- ---------- ----------                                                
+AOO1            23455 KIIT                                                      
+AOO2           234567 IITB                                                      
+AOO3             1234 IITM                                                      
+AOO4           234567 JNU                                                       
+AOO5             5678 IITB                                                      
+AOO6            56789 IITB                                                      
+AOO7          1234567 JNU                                                       
+AOO8             3452 IITM                                                      
+AOO9            15678 IITM                                                      
+
+9 rows selected.
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10);
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A1001';
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A1001');
+ 13  
+ 14  
+ 15  
+ 16  
+ 17  /
+DECLARE
+*
+ERROR at line 1:
+ORA-06550: line 16, column 0: 
+PLS-00103: Encountered the symbol "end-of-file" when expecting one of the 
+following: 
+( begin case declare end exit for goto if loop mod null 
+pragma raise return select update when while with 
+<an identifier> <a double-quoted delimited-identifier> 
+<a bind variable> << continue close current delete fetch lock 
+insert open rollback savepoint set sql execute commit forall 
+merge pipe purge 
+
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10): =&X;
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = V_ACC_NO;
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END ;
+ 14  /
+Enter value for x: AOO1
+old   2:   v_ACC_NO VARCHAR2(10): =&X;
+new   2:   v_ACC_NO VARCHAR2(10): =AOO1;
+  v_ACC_NO VARCHAR2(10): =AOO1;
+                       *
+ERROR at line 2:
+ORA-06550: line 2, column 24: 
+PLS-00103: Encountered the symbol ":" when expecting one of the following: 
+:= ; not null default character 
+
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10): =&X;
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = V_ACC_NO;
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END ;
+ 14  /
+Enter value for x: 'AOO1'
+old   2:   v_ACC_NO VARCHAR2(10): =&X;
+new   2:   v_ACC_NO VARCHAR2(10): ='AOO1';
+  v_ACC_NO VARCHAR2(10): ='AOO1';
+                       *
+ERROR at line 2:
+ORA-06550: line 2, column 24: 
+PLS-00103: Encountered the symbol ":" when expecting one of the following: 
+:= ; not null default character 
+
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10): = &X;
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = V_ACC_NO;
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END ;
+ 14  /
+Enter value for x: 'AOO1'
+old   2:   v_ACC_NO VARCHAR2(10): = &X;
+new   2:   v_ACC_NO VARCHAR2(10): = 'AOO1';
+  v_ACC_NO VARCHAR2(10): = 'AOO1';
+                       *
+ERROR at line 2:
+ORA-06550: line 2, column 24: 
+PLS-00103: Encountered the symbol ":" when expecting one of the following: 
+:= ; not null default character 
+
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10): = &X;
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = V_ACC_NO;
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance   || '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END ;
+ 14  /
+Enter value for x: 'AOO1'
+old   2:   v_ACC_NO VARCHAR2(10): = &X;
+new   2:   v_ACC_NO VARCHAR2(10): = 'AOO1';
+  v_ACC_NO VARCHAR2(10): = 'AOO1';
+                       *
+ERROR at line 2:
+ORA-06550: line 2, column 24: 
+PLS-00103: Encountered the symbol ":" when expecting one of the following: 
+:= ; not null default character 
+
+
+SQL> 
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10) := &X;
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = V_ACC_NO;
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance   || '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END ;
+ 14  /
+Enter value for x: 'AOO1'
+old   2:   v_ACC_NO VARCHAR2(10) := &X;
+new   2:   v_ACC_NO VARCHAR2(10) := 'AOO1';
+THE account record is:   AOO1   23455   KIIT                                    
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10) :=&ACC_NO;
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = V_ACC_NO;
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END ;
+ 14  /
+Enter value for acc_no: 'AOO1;
+old   2:   v_ACC_NO VARCHAR2(10) :=&ACC_NO;
+new   2:   v_ACC_NO VARCHAR2(10) :='AOO1;;
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> DECLARE
+  2    v_ACC_NO VARCHAR2(10) :=&ACC_NO;
+  3    v_balance NUMBER;
+  4    v_brname VARCHAR2(10);
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = V_ACC_NO;
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance 				|| '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A10001');
+ 13  END ;
+ 14  /
+Enter value for acc_no: 'AOO1'
+old   2:   v_ACC_NO VARCHAR2(10) :=&ACC_NO;
+new   2:   v_ACC_NO VARCHAR2(10) :='AOO1';
+THE account record is:   AOO1   23455   KIIT                                    
+
+PL/SQL procedure successfully completed.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 03:26:43                             
+
+SQL> DECLARE
+  2    v_ACC_NO account.acc_no%TYPE;
+  3    v_balance account.balance%TYPE;
+  4    v_branch_name account.brname%TYPE;
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A001';
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is: '|| v_acc_no || '   ' || v_balance || '   ' || v_brname);
+ 10  EXCEPTION
+ 11    WHEN NO_DATA_FOUND THEN
+ 12        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = 'A001');
+ 13  END ;
+ 14  /
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> DECLARE
+  2    v_ACC_NO account.acc_no%type;
+  3    v_balance account.balance%type;
+  4    v_brname account.brname%type;
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A001';
+  9  DBMS_OUTPUT.PUT_LINE ('roll_no = 2206231, name = ADITI');
+ 10    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance || '   ' || v_brname);
+ 11  EXCEPTION
+ 12    WHEN NO_DATA_FOUND THEN
+ 13        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A001');
+ 14  END ;
+ 15  /
+There is NO RECORDS with acc_No = A001                                          
+
+PL/SQL procedure successfully completed.
+
+SQL> set serveroutput on
+SQL> /
+There is NO RECORDS with acc_No = A001                                          
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2    v_ACC_NO account.acc_no%type;
+  3    v_balance account.balance%type;
+  4    v_brname account.brname%type;
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A001';
+  9  DBMS_OUTPUT.PUT_LINE ('roll_no = 2206296, name = SMRITI');
+ 10    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance || '   ' || v_brname);
+ 11  EXCEPTION
+ 12    WHEN NO_DATA_FOUND THEN
+ 13        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No =' A001');
+ 14  END ;
+ 15  /
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> DECLARE
+  2    v_ACC_NO account.acc_no%type;
+  3    v_balance account.balance%type;
+  4    v_brname account.brname%type;
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A001';
+  9  DBMS_OUTPUT.PUT_LINE ('roll_no = 2206296, name = SMRITI');
+ 10    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance || '   ' || v_brname);
+ 11  EXCEPTION
+ 12    WHEN NO_DATA_FOUND THEN
+ 13        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No =A001');
+ 14  END ;
+ 15  /
+There is NO RECORDS with acc_No =A001                                           
+
+PL/SQL procedure successfully completed.
+
+SQL> SET SERVEROUTPUT ON
+SQL> /
+There is NO RECORDS with acc_No =A001                                           
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2    v_ACC_NO account.acc_no%type;
+  3    v_balance account.balance%type;
+  4    v_brname account.brname%type;
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'AOO1';
+  9  DBMS_OUTPUT.PUT_LINE ('roll_no = 2206296, name = SMRITI');
+ 10    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance || '   ' || v_brname);
+ 11  EXCEPTION
+ 12    WHEN NO_DATA_FOUND THEN
+ 13        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No =AOO1');
+ 14  END ;
+ 15  /
+roll_no = 2206296, name = SMRITI                                                
+THE account record is:   AOO1   23455   KIIT                                    
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE
+  2    v_ACC_NO account.acc_no%type := &ACC_NO;
+  3    v_balance account.balance%type;
+  4    v_brname account.brname%type;
+  5  BEGIN
+  6    SELECT acc_no, balance, brname
+  7    INTO v_acc_no, v_balance, v_brname
+  8    FROM account WHERE acc_No = 'A001';
+  9  DBMS_OUTPUT.PUT_LINE ('roll_no = 2206231, name = ADITI');
+ 10    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_acc_no || '   ' || v_balance || '   ' || v_brname);
+ 11  EXCEPTION
+ 12    WHEN NO_DATA_FOUND THEN
+ 13        DBMS_OUTPUT.PUT_LINE ('There is NO RECORDS with acc_No = A001');
+ 14  END ;
+ 15  /
+Enter value for acc_no: 'AOO1'
+old   2:   v_ACC_NO account.acc_no%type := &ACC_NO;
+new   2:   v_ACC_NO account.acc_no%type := 'AOO1';
+There is NO RECORDS with acc_No = A001                                          
+
+PL/SQL procedure successfully completed.
+
+SQL> SELECT USER, TO_CHAR(SYSDATE, 'DD-MON-YYYY HH:MI:SS') FROM DUAL;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      20-MAR-2024 03:56:13                             
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF;

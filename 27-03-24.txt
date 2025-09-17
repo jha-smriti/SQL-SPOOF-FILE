@@ -1,0 +1,818 @@
+SQL> VARIABLE g_double NUMBER
+SQL> DECLARE
+  2  V_num NUMBER (2);
+  3  BEGIN
+  4      V_NUM := &NUM;
+  5      :g_Double := v_num * 2 ;
+  6  END;
+  7  /
+Enter value for num: 2
+old   4:     V_NUM := &NUM;
+new   4:     V_NUM := 2;
+
+PL/SQL procedure successfully completed.
+
+SQL> PRINT g_DOUBLE;;
+ERROR:
+ORA-00911: invalid character 
+
+
+SQL> PRINT g_DOUBLE;
+
+  G_DOUBLE                                                                      
+----------                                                                      
+         4                                                                      
+
+SQL> SET SERVEROUTPUT ON;
+SQL> DECLARE V_NUM NUMBER (2);
+  2  BEGIN
+  3      V_NUM := &p-NUM;
+  4  /
+Enter value for p: 1
+old   3:     V_NUM := &p-NUM;
+new   3:     V_NUM := 1-NUM;
+    V_NUM := 1-NUM;
+                  *
+ERROR at line 3:
+ORA-06550: line 3, column 19: 
+PLS-00103: Encountered the symbol "end-of-file" when expecting one of the 
+following: 
+( begin case declare end exception exit for goto if loop mod 
+null pragma raise return select update while with 
+<an identifier> <a double-quoted delimited-identifier> 
+<a bind variable> << continue close current delete fetch lock 
+insert open rollback savepoint set sql execute commit forall 
+merge pipe purge 
+
+
+SQL> SET SERVEROUTPUT ON;
+SQL>  DECLARE V_NUM NUMBER (2);
+  2   BEGIN
+  3    3      V_NUM :=
+  4  /
+  3      V_NUM :=
+  *
+ERROR at line 3:
+ORA-06550: line 3, column 3: 
+PLS-00103: Encountered the symbol "3" when expecting one of the following: 
+( begin case declare exit for goto if loop mod null pragma 
+raise return select update while with <an identifier> 
+<a double-quoted delimited-identifier> <a bind variable> << 
+continue close current delete fetch lock insert open rollback 
+savepoint set sql execute commit forall merge pipe purge 
+
+
+SQL> 
+SQL> VARIABLE G_DOUBLE NUMBER;
+SQL> DECLARE
+  2      v_num NUMBWE(2);
+  3      BEGIN
+  4      v_num := &p_num;
+  5      :g_double := v_num * 2;
+  6      :g double := :g_double * 2;
+  7      DBMS_OUTPUT.PUT_LINE('Host NUMBER IS ' || :g_double);
+  8      END;
+  9      /
+Enter value for p_num: 2
+old   4:     v_num := &p_num;
+new   4:     v_num := 2;
+SP2-0552: Bind variable "G" not declared.
+SQL>     :g double := :g_double * 2;
+SP2-0734: unknown command beginning ":g double ..." - rest of line ignored.
+SQL> 
+SQL>  CREATE TABLE STUDMARKS (ROLL_NO CHAR(5) PRIMARY KEY, MARKS NUMBER(2) NOT NULL CHECK(MARKS>=0));
+
+Table created.
+
+SQL> INSERT INTO TABLE VALUES('1001', 50);
+INSERT INTO TABLE VALUES('1001', 50)
+            *
+ERROR at line 1:
+ORA-00903: invalid table name 
+
+
+SQL> INSERT INTO STUDMARKS VALUES('1001', 50);
+
+1 row created.
+
+SQL> INSERT INTO STUDMARKS VALUES('1002', 55);
+
+1 row created.
+
+SQL> INSERT INTO STUDMARKS VALUES('1003', 59);
+
+1 row created.
+
+SQL> INSERT INTO STUDMARKS VALUES('1004', 90);
+
+1 row created.
+
+SQL> INSERT INTO STUDMARKS VALUES('1005', 80);
+
+1 row created.
+
+SQL> SELECT * FROM STUDMARKS;
+
+ROLL_      MARKS                                                                
+----- ----------                                                                
+1001          50                                                                
+1002          55                                                                
+1003          59                                                                
+1004          90                                                                
+1005          80                                                                
+
+SQL> DECLARE counter INTEGER := 1;
+  2  BEGIN
+  3  LOOP
+  4  DBMS_OUTPUT.PUT_LINE('The Numbers are: ' || counter);
+  5  EXIT WHEN counter = 5;
+  6  counter:= counter + 1;
+  7  END LOOP;
+  8  END;
+  9  
+ 10  
+ 11  /
+The Numbers are: 1                                                              
+The Numbers are: 2                                                              
+The Numbers are: 3                                                              
+The Numbers are: 4                                                              
+The Numbers are: 5                                                              
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE counter INTEGER := 1;
+  2  BEGIN
+  3  LOOP
+  4  DBMS_OUTPUT.PUT_LINE('The Numbers are: ' || counter);
+  5  EXIT WHEN counter = 5;
+  6  counter:= counter + 1;
+  7  END LOOP;
+  8  END;
+  9  /
+The Numbers are: 1                                                              
+The Numbers are: 2                                                              
+The Numbers are: 3                                                              
+The Numbers are: 4                                                              
+The Numbers are: 5                                                              
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE counter INTEGER := 5;
+  2  BEGIN
+  3  LOOP
+  4  'I
+  5  DBMS_OUTPUT.PUT_LINE('The Numbers are: ' || counter);
+  6  EXIT WHEN counter = 1;
+  7  counter = counter - 1;
+  8  END LOOP;
+  9  END;
+ 10  /
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> DECLARE counter INTEGER := 5;
+  2  BEGIN
+  3    LOOP
+  4       DBMS_OUTPUT.PUT_LINE('The Numbers are:  ' || counter);
+  5       EXIT WHEN counter = 1;
+  6       counter := counter - 1;
+  7    END LOOP;
+  8  END;
+  9  /
+The Numbers are:  5                                                             
+The Numbers are:  4                                                             
+The Numbers are:  3                                                             
+The Numbers are:  2                                                             
+The Numbers are:  1                                                             
+
+PL/SQL procedure successfully completed.
+
+SQL> VARIABLE g_double NUMBER
+SQL> DECLARE v_num NUMBER (2);
+  2  BEGIN
+  3      v_num := &p_num;
+  4      :g_double := v_num * 2;
+  5      :g_double := :g_double * 2;
+  6       DBMS_OUTPUT.PUT_LINE('Host NUMBER IS  ' || :g_double);
+  7  END;
+  8  /
+Enter value for p_num: 2
+old   3:     v_num := &p_num;
+new   3:     v_num := 2;
+Host NUMBER IS  8                                                               
+
+PL/SQL procedure successfully completed.
+
+SQL> select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:00                             
+
+SQL> variable g_doublebalance NUMBER;
+SQL> DECLARE
+  2    v_accno  ACCOUNT.accno%TYPE:=&AccountNumber;
+  3    v_balance ACCOUNT.balance%TYPE;
+  4    v_brname ACCOUNT.brname%TYPE;
+  5  BEGIN
+  6    SELECT accNo, balance, brname
+  7    INTO v_accno, v_balance, v_brname
+  8    FROM account WHERE accNo = v_accno;
+  9    DBMS_OUTPUT.PUT_LINE ('THE account record is:   '|| v_accno || '   ' || v_balance || '   ' || v_brname);
+ 10    :g_doublebalance := v_balance * 2;
+ 11    DBMS_OUTPUT.PUT_LINE ('THE g_doublebalance is:    ' || :g_doublebalance);
+ 12  
+ 13  EXCEPTION
+ 14    WHEN NO_DATA_FOUND THEN
+ 15        DBMS_OUTPUT.PUT_LINE ('There is NO such RECORDS');
+ 16  END;
+ 17  /
+Enter value for accountnumber: 1001
+old   2:   v_accno  ACCOUNT.accno%TYPE:=&AccountNumber;
+new   2:   v_accno  ACCOUNT.accno%TYPE:=1001;
+  v_accno  ACCOUNT.accno%TYPE:=1001;
+                   *
+ERROR at line 2:
+ORA-06550: line 2, column 20: 
+PLS-00302: component 'ACCNO' must be declared 
+ORA-06550: line 2, column 12: 
+PL/SQL: Item ignored 
+ORA-06550: line 8, column 30: 
+PLS-00320: the declaration of the type of this expression is incomplete or 
+malformed 
+ORA-06550: line 8, column 30: 
+PL/SQL: ORA-00904: "V_ACCNO": invalid identifier 
+ORA-06550: line 6, column 3: 
+PL/SQL: SQL Statement ignored 
+ORA-06550: line 9, column 55: 
+PLS-00320: the declaration of the type of this expression is incomplete or 
+malformed 
+ORA-06550: line 9, column 3: 
+PL/SQL: Statement ignored 
+
+
+SQL> DECLARE
+  2     v_marks NUMBER;
+  3  BEGIN
+  4  	v_marks := &MARK;
+  5     IF v_marks > 40 THEN
+  6        IF v_marks > 90 THEN
+  7   	    DBMS_OUTPUT.PUT_LINE(v_marks || '   Is above 90 percent');
+  8     	 ELSIF v_marks > 80 THEN
+  9              DBMS_OUTPUT.PUT_LINE(v_marks || '   Is above 80 percent');
+ 10     	 ELSIF v_marks > 70 THEN
+ 11              DBMS_OUTPUT.PUT_LINE(v_marks || '   Is above 70 percent');
+ 12     	 ELSE
+ 13              DBMS_OUTPUT.PUT_LINE(v_marks || '   Is less than 70 percent');
+ 14        END IF;
+ 15     ELSE
+ 16    	   DBMS_OUTPUT.PUT_LINE(v_marks || '   Is Fail');
+ 17     END IF;
+ 18  END;
+ 19  /
+Enter value for mark: 23
+old   4: 	v_marks := &MARK;
+new   4: 	v_marks := 23;
+23   Is Fail                                                                    
+
+PL/SQL procedure successfully completed.
+
+SQL>  select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:22                             
+
+SQL> DECLARE
+  2    v_ROLLNO studmarks.RollNo%TYPE;
+  3    v_MARKS  studmarks.Marks%TYPE;
+  4  BEGIN
+  5    SELECT ROLLNO, MARKS
+  6    INTO v_ROLLNO, v_MARKS
+  7    FROM studmarks WHERE ROLLNO = &Roll;
+  8    DBMS_OUTPUT.PUT_LINE ('The Marks scored is: ' || v_marks);
+  9     IF v_marks > 40 THEN
+ 10        IF v_marks > 90 THEN
+ 11   	    DBMS_OUTPUT.PUT_LINE('Above 90 percent');
+ 12     	 ELSIF v_marks > 80 THEN
+ 13              DBMS_OUTPUT.PUT_LINE('Above 80 percent');
+ 14     	 ELSIF v_marks > 70 THEN
+ 15              DBMS_OUTPUT.PUT_LINE('Above 70 percent');
+ 16     	 ELSE
+ 17              DBMS_OUTPUT.PUT_LINE('Less than 70 percent');
+ 18        END IF;
+ 19     ELSE
+ 20    	   DBMS_OUTPUT.PUT_LINE('Fail');
+ 21     END IF;
+ 22   END;
+ 23  /
+Enter value for roll: 1001
+old   7:   FROM studmarks WHERE ROLLNO = &Roll;
+new   7:   FROM studmarks WHERE ROLLNO = 1001;
+  v_ROLLNO studmarks.RollNo%TYPE;
+                     *
+ERROR at line 2:
+ORA-06550: line 2, column 22: 
+PLS-00302: component 'ROLLNO' must be declared 
+ORA-06550: line 2, column 12: 
+PL/SQL: Item ignored 
+ORA-06550: line 7, column 24: 
+PL/SQL: ORA-00904: "ROLLNO": invalid identifier 
+ORA-06550: line 5, column 3: 
+PL/SQL: SQL Statement ignored 
+
+
+SQL> DECLARE
+  2    v_ROLL_NO studmarks.RollNo%TYPE;
+  3    v_MARKS  studmarks.Marks%TYPE;
+  4  BEGIN
+  5    SELECT ROLL_NO, MARKS
+  6    INTO v_ROLL_NO, v_MARKS
+  7    FROM studmarks WHERE ROLL_NO = &Roll;
+  8    DBMS_OUTPUT.PUT_LINE ('The Marks scored is: ' || v_marks);
+  9     IF v_marks > 40 THEN
+ 10        IF v_marks > 90 THEN
+ 11   	    DBMS_OUTPUT.PUT_LINE('Above 90 percent');
+ 12     	 ELSIF v_marks > 80 THEN
+ 13              DBMS_OUTPUT.PUT_LINE('Above 80 percent');
+ 14     	 ELSIF v_marks > 70 THEN
+ 15              DBMS_OUTPUT.PUT_LINE('Above 70 percent');
+ 16     	 ELSE
+ 17              DBMS_OUTPUT.PUT_LINE('Less than 70 percent');
+ 18        END IF;
+ 19     ELSE
+ 20    	   DBMS_OUTPUT.PUT_LINE('Fail');
+ 21     END IF;
+ 22   END;
+ 23  /
+Enter value for roll: 1001
+old   7:   FROM studmarks WHERE ROLL_NO = &Roll;
+new   7:   FROM studmarks WHERE ROLL_NO = 1001;
+  v_ROLL_NO studmarks.RollNo%TYPE;
+                      *
+ERROR at line 2:
+ORA-06550: line 2, column 23: 
+PLS-00302: component 'ROLLNO' must be declared 
+ORA-06550: line 2, column 13: 
+PL/SQL: Item ignored 
+ORA-06550: line 6, column 8: 
+PLS-00320: the declaration of the type of this expression is incomplete or 
+malformed 
+ORA-06550: line 7, column 3: 
+PL/SQL: ORA-00904: : invalid identifier 
+ORA-06550: line 5, column 3: 
+PL/SQL: SQL Statement ignored 
+
+
+SQL> DECLARE
+  2    v_ROLL_NO studmarks.Roll_No%TYPE;
+  3    v_MARKS  studmarks.Marks%TYPE;
+  4  BEGIN
+  5    SELECT ROLL_NO, MARKS
+  6    INTO v_ROLL_NO, v_MARKS
+  7    FROM studmarks WHERE ROLL_NO = &Roll;
+  8    DBMS_OUTPUT.PUT_LINE ('The Marks scored is: ' || v_marks);
+  9     IF v_marks > 40 THEN
+ 10        IF v_marks > 90 THEN
+ 11   	    DBMS_OUTPUT.PUT_LINE('Above 90 percent');
+ 12     	 ELSIF v_marks > 80 THEN
+ 13              DBMS_OUTPUT.PUT_LINE('Above 80 percent');
+ 14     	 ELSIF v_marks > 70 THEN
+ 15              DBMS_OUTPUT.PUT_LINE('Above 70 percent');
+ 16     	 ELSE
+ 17              DBMS_OUTPUT.PUT_LINE('Less than 70 percent');
+ 18        END IF;
+ 19     ELSE
+ 20    	   DBMS_OUTPUT.PUT_LINE('Fail');
+ 21     END IF;
+ 22   END;
+ 23  /
+Enter value for roll: 1001
+old   7:   FROM studmarks WHERE ROLL_NO = &Roll;
+new   7:   FROM studmarks WHERE ROLL_NO = 1001;
+The Marks scored is: 50                                                         
+Less than 70 percent                                                            
+
+PL/SQL procedure successfully completed.
+
+SQL>  select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:14                             
+
+SQL> DECLARE
+  2     marks_rec studmarks%ROWTYPE;
+  3  BEGIN
+  4     SELECT * into marks_rec
+  5     FROM studmarks
+  6     WHERE ROLL_NO = &Roll_Number;
+  7     dbms_output.put_line(' ROLL : 296,  NAME : SMRITI');
+  8     dbms_output.put_line('ROLL_NO IS : ' || marks_rec.rollno);
+  9     dbms_output.put_line('MARKS IS : ' || marks_rec.MARKS);
+ 10  END;
+ 11  /
+Enter value for roll_number: 1001
+old   6:    WHERE ROLL_NO = &Roll_Number;
+new   6:    WHERE ROLL_NO = 1001;
+   dbms_output.put_line('ROLL_NO IS : ' || marks_rec.rollno);
+                                                     *
+ERROR at line 8:
+ORA-06550: line 8, column 54: 
+PLS-00302: component 'ROLLNO' must be declared 
+ORA-06550: line 8, column 4: 
+PL/SQL: Statement ignored 
+
+
+SQL> DECLARE
+  2     marks_rec studmarks%ROWTYPE;
+  3  BEGIN
+  4     SELECT * into marks_rec
+  5     FROM studmarks
+  6     WHERE ROLL_NO = &Roll_Number;
+  7     dbms_output.put_line(' ROLL : 296,  NAME : SMRITI');
+  8     dbms_output.put_line('ROLL_NO IS : ' || marks_rec.roll_no);
+  9     dbms_output.put_line('MARKS IS : ' || marks_rec.MARKS);
+ 10  END;
+ 11  /
+Enter value for roll_number: 1002
+old   6:    WHERE ROLL_NO = &Roll_Number;
+new   6:    WHERE ROLL_NO = 1002;
+ROLL : 296,  NAME : SMRITI                                                      
+ROLL_NO IS : 1002                                                               
+MARKS IS : 55                                                                   
+
+PL/SQL procedure successfully completed.
+
+SQL>  select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:39                             
+
+SQL> DECLARE counter INTEGER := 5;
+  2  BEGIN
+  3    LOOP
+  4       DBMS_OUTPUT.PUT_LINE('The Numbers are:  ' || counter);
+  5       EXIT WHEN counter = 1;
+  6       counter := counter - 1;
+  7    END LOOP;
+  8  END;
+  9  /
+The Numbers are:  5                                                             
+The Numbers are:  4                                                             
+The Numbers are:  3                                                             
+The Numbers are:  2                                                             
+The Numbers are:  1                                                             
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE counter INTEGER := 5;
+  2  BEGIN
+  3    LOOP
+  4       DBMS_OUTPUT.PUT_LINE('The Numbers are:  ' || counter);
+  5       EXIT WHEN counter = 1;
+  6       counter := counter - 1;
+  7    END LOOP;
+  8  END;
+  9  /
+The Numbers are:  5                                                             
+The Numbers are:  4                                                             
+The Numbers are:  3                                                             
+The Numbers are:  2                                                             
+The Numbers are:  1                                                             
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE counter INTEGER := 10;
+  2  BEGIN
+  3    LOOP
+  4       DBMS_OUTPUT.PUT_LINE('The Numbers are:  ' || counter);
+  5       EXIT WHEN counter = 1;
+  6       counter := counter - 1;
+  7    END LOOP;
+  8  END;
+  9  /
+The Numbers are:  10                                                            
+The Numbers are:  9                                                             
+The Numbers are:  8                                                             
+The Numbers are:  7                                                             
+The Numbers are:  6                                                             
+The Numbers are:  5                                                             
+The Numbers are:  4                                                             
+The Numbers are:  3                                                             
+The Numbers are:  2                                                             
+The Numbers are:  1                                                             
+
+PL/SQL procedure successfully completed.
+
+SQL> 
+SQL> DECLARE counter INTEGER := 10;
+  2  BEGIN
+  3    LOOP
+  4       DBMS_OUTPUT.PUT_LINE('The Numbers are:  ' || counter);
+  5       EXIT WHEN counter = 4;
+  6       counter := counter - 1;
+  7    END LOOP;
+  8  END;
+  9  /
+The Numbers are:  10                                                            
+The Numbers are:  9                                                             
+The Numbers are:  8                                                             
+The Numbers are:  7                                                             
+The Numbers are:  6                                                             
+The Numbers are:  5                                                             
+The Numbers are:  4                                                             
+
+PL/SQL procedure successfully completed.
+
+SQL> DECLARE counter INTEGER := 10;
+  2  BEGIN
+  3    LOOP
+  4       DBMS_OUTPUT.PUT_LINE('The Numbers are:  ' || counter);
+  5      dbms_output.put_line(' ROLL : 296,  NAME : SMRITI');
+  6       EXIT WHEN counter = 4;
+  7       counter := counter - 1;
+  8    END LOOP;
+  9  END;
+ 10  
+ 11  /
+The Numbers are:  10                                                            
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  9                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  8                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  7                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  6                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  5                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  4                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+
+PL/SQL procedure successfully completed.
+
+SQL> select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:29                             
+
+SQL> DECLARE counter INTEGER := 1;
+  2  BEGIN
+  3    LOOP
+  4      DBMS_OUTPUT.PUT_LINE('The Numbers are:  ' || counter);
+  5     dbms_output.put_line(' ROLL : 296,  NAME : SMRITI');
+  6      EXIT WHEN counter = 5;
+  7      counter := counter + 1;
+  8    END LOOP;
+  9  END;
+ 10  
+ 11  /
+The Numbers are:  1                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  2                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  3                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  4                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+The Numbers are:  5                                                             
+ROLL : 296,  NAME : SMRITI                                                      
+
+PL/SQL procedure successfully completed.
+
+SQL>  select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:16                             
+
+SQL> DECLARE
+  2    v_count NUMBER;
+  3    v_sum  NUMBER := 0;
+  4    v_average  NUMBER (3, 1);
+  5  BEGIN
+  6      v_count := 2;
+  7        LOOP
+  8       	v_sum := v_sum + v_count;
+  9          v_count := v_count + 1;
+ 10          EXIT WHEN v_count > 10;
+ 11        END LOOP;
+ 12      v_average := v_sum / 20;
+ 13      DBMS_OUTPUT.PUT_LINE ('AVERAGE OF 10 TO 2 IS:    ' ||  v_average);
+ 14   dbms_output.put_line(' ROLL : 296,  NAME : SMRITI');
+ 15  END;
+ 16  /
+AVERAGE OF 10 TO 2 IS:    2.7                                                   
+ROLL : 296,  NAME : SMRITI                                                      
+
+PL/SQL procedure successfully completed.
+
+SQL> select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:05                             
+
+SQL> DECLARE
+  2     v_marks NUMBER;
+  3  BEGIN
+  4  	v_marks := &MARK;
+  5     IF v_marks > 40 THEN
+  6        IF v_marks > 90 THEN
+  7   	    DBMS_OUTPUT.PUT_LINE(v_marks || '   Is above 90 percent');
+  8     	 ELSIF v_marks > 80 THEN
+  9              DBMS_OUTPUT.PUT_LINE(v_marks || '   Is above 80 percent');
+ 10     	 ELSIF v_marks > 70 THEN
+ 11              DBMS_OUTPUT.PUT_LINE(v_marks || '   Is above 70 percent');
+ 12     	 ELSE
+ 13              DBMS_OUTPUT.PUT_LINE(v_marks || '   Is less than 70 percent');
+ 14        END IF;
+ 15     ELSE
+ 16    	   DBMS_OUTPUT.PUT_LINE(v_marks || '   Is Fail');
+ 17     END IF;
+ 18    dbms_output.put_line(' ROLL : 296,  NAME : SMRITI');
+ 19  END;
+ 20  
+ 21  /
+Enter value for mark: 55
+old   4: 	v_marks := &MARK;
+new   4: 	v_marks := 55;
+55   Is less than 70 percent                                                    
+ROLL : 296,  NAME : SMRITI                                                      
+
+PL/SQL procedure successfully completed.
+
+SQL> select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:09                             
+
+SQL> DECLARE
+  2    v_ROLLNO studmarks.RollNo%TYPE;
+  3    v_MARKS  studmarks.Marks%TYPE;
+  4  BEGIN
+  5    SELECT ROLLNO, MARKS
+  6    INTO v_ROLLNO, v_MARKS
+  7    FROM studmarks WHERE ROLLNO = &Roll;
+  8    DBMS_OUTPUT.PUT_LINE ('The Marks scored is: ' || v_marks);
+  9     IF v_marks > 40 THEN
+ 10        IF v_marks > 90 THEN
+ 11   	    DBMS_OUTPUT.PUT_LINE('Above 90 percent');
+ 12     	 ELSIF v_marks > 80 THEN
+ 13              DBMS_OUTPUT.PUT_LINE('Above 80 percent');
+ 14     	 ELSIF v_marks > 70 THEN
+ 15              DBMS_OUTPUT.PUT_LINE('Above 70 percent');
+ 16     	 ELSE
+ 17              DBMS_OUTPUT.PUT_LINE('Less than 70 percent');
+ 18        END IF;
+ 19     ELSE
+ 20    	   DBMS_OUTPUT.PUT_LINE('Fail');
+ 21     END IF;
+ 22   dbms_output.put_line(' ROLL : 296,  NAME : SMRITI');
+ 23   END;
+ 24  /
+Enter value for roll: 1001
+old   7:   FROM studmarks WHERE ROLLNO = &Roll;
+new   7:   FROM studmarks WHERE ROLLNO = 1001;
+  v_ROLLNO studmarks.RollNo%TYPE;
+                     *
+ERROR at line 2:
+ORA-06550: line 2, column 22: 
+PLS-00302: component 'ROLLNO' must be declared 
+ORA-06550: line 2, column 12: 
+PL/SQL: Item ignored 
+ORA-06550: line 7, column 24: 
+PL/SQL: ORA-00904: "ROLLNO": invalid identifier 
+ORA-06550: line 5, column 3: 
+PL/SQL: SQL Statement ignored 
+
+
+SQL> DECLARE
+  2    v_ROLL_NO studmarks.Roll_No%TYPE;
+  3    v_MARKS  studmarks.Marks%TYPE;
+  4  BEGIN
+  5    SELECT ROLL_NO, MARKS
+  6    INTO v_ROLL_NO, v_MARKS
+  7    FROM studmarks WHERE ROLL_NO = &Roll;
+  8    DBMS_OUTPUT.PUT_LINE ('The Marks scored is: ' || v_marks);
+  9     IF v_marks > 40 THEN
+ 10        IF v_marks > 90 THEN
+ 11   	    DBMS_OUTPUT.PUT_LINE('Above 90 percent');
+ 12     	 ELSIF v_marks > 80 THEN
+ 13              DBMS_OUTPUT.PUT_LINE('Above 80 percent');
+ 14     	 ELSIF v_marks > 70 THEN
+ 15              DBMS_OUTPUT.PUT_LINE('Above 70 percent');
+ 16     	 ELSE
+ 17              DBMS_OUTPUT.PUT_LINE('Less than 70 percent');
+ 18        END IF;
+ 19     ELSE
+ 20    	   DBMS_OUTPUT.PUT_LINE('Fail');
+ 21     END IF;
+ 22   dbms_output.put_line(' ROLL : 296,  NAME : SMRITI');
+ 23   END;
+ 24  /
+Enter value for roll: 1001
+old   7:   FROM studmarks WHERE ROLL_NO = &Roll;
+new   7:   FROM studmarks WHERE ROLL_NO = 1001;
+The Marks scored is: 50                                                         
+Less than 70 percent                                                            
+ROLL : 296,  NAME : SMRITI                                                      
+
+PL/SQL procedure successfully completed.
+
+SQL>     select user,to_char(sysdate, 'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      27-mar-2024 03:03:40                             
+
+SQL> CREATE TABLE TEMPORARY (COUNTER_VALUES NUMBER);
+
+Table created.
+
+SQL> DESC TEMPORARY;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ COUNTER_VALUES                                     NUMBER
+
+SQL> DECLARE
+  2  v_count NUMBER (2);
+  3  v_sum NUMBER (2) := 0;
+  4  v_average NUMBER (3, 1);
+  5  BEGIN
+  6  v_count := 1;
+  7             WHILE V_count <= 10
+  8  LOOP
+  9                  v_sum = v_sum + v_count;
+ 10                   v_count = v_count + 1;
+ 11                    END LOOP;
+ 12                      v_average := v_sum / 10;
+ 13                      DBMS_OUTPUT.PUT_LINE ('AVERAGE OF 1 TO 10 IS || v_average);
+ 14   END;
+ 15  /
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> DECLARE
+  2  v_count NUMBER (2);
+  3  v_sum NUMBER (2) := 0;
+  4  v_average NUMBER (3, 1);
+  5  BEGIN
+  6  v_count := 1;
+  7             WHILE V_count <= 10
+  8  LOOP
+  9                  v_sum = v_sum + v_count;
+ 10                   v_count = v_count + 1;
+ 11                    END LOOP;
+ 12                      v_average := v_sum / 10;
+ 13                      DBMS_OUTPUT.PUT_LINE ('AVERAGE OF 1 TO 10 IS || v_average);
+ 14   END;
+ 15  /
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> DECLARE:
+  2  v_count NUMBER (2);
+  3  v_sum NUMBER (2) := 0;
+  4  v_average NUMBER (3, 1);
+  5  BEGIN
+  6  v_count := 1;
+  7             WHILE V_count <= 10
+  8  LOOP
+  9                  v_sum := v_sum + v_count;
+ 10                   v_count := v_count + 1;
+ 11                    END LOOP;
+ 12                      v_average := v_sum / 10;
+ 13                      DBMS_OUTPUT.PUT_LINE ('AVERAGE OF 1 TO 10 IS     : '   || v_average);
+ 14   END;
+ 15  /
+SP2-0552: Bind variable "V_COUNT" not declared.
+SQL> DECLARE:
+  2  v_count NUMBER (2);
+  3  v_sum NUMBER (2) := 0;
+  4  v_average NUMBER (3, 1);
+  5  BEGIN
+  6  v_count := 1;
+  7             WHILE V_count <= 10
+  8  LOOP
+  9                  v_sum := v_sum + v_count;
+ 10                   v_count := v_count + 1;
+ 11                    END LOOP;
+ 12                      v_average := v_sum / 10;
+ 13                      DBMS_OUTPUT.PUT_LINE ('AVERAGE OF 1 TO 10 IS     : '   || v_average);
+ 14   END;
+ 15  /
+SP2-0552: Bind variable "V_COUNT" not declared.
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF;

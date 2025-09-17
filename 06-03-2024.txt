@@ -1,0 +1,1581 @@
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 02:03:33                             
+
+SQL> SELECT * FROM CUSTOMER;
+
+no rows selected
+
+SQL> SELECT * FROM DEPOSITOR;
+
+no rows selected
+
+SQL> SELECT * FROM CUSTOMER NATURAL JOIN DEPOSITOR;
+
+no rows selected
+
+SQL> SELECT c.custno,c.custname,c.custstreet,c.custcity,d.accno FROM CUSTOMER c, depositor d WHERE c.custno= d.custno;
+SELECT c.custno,c.custname,c.custstreet,c.custcity,d.accno FROM CUSTOMER c, depositor d WHERE c.custno= d.custno
+                                                   *
+ERROR at line 1:
+ORA-00904: "D"."ACCNO": invalid identifier 
+
+
+SQL> SELECT c.custno,c.custname,c.custstreet,c.custcityd.accno FROM CUSTOMER c, depositor d WHERE c.custno= d.custno;
+SELECT c.custno,c.custname,c.custstreet,c.custcityd.accno FROM CUSTOMER c, depositor d WHERE c.custno= d.custno
+                                        *
+ERROR at line 1:
+ORA-00904: "C"."CUSTCITYD"."ACCNO": invalid identifier 
+
+
+SQL> SELECT c.custno,c.custname,c.custstreet,c.custcity,d.accno FROM CUSTOMER c, depositor d WHERE c.custno= d.custno;
+SELECT c.custno,c.custname,c.custstreet,c.custcity,d.accno FROM CUSTOMER c, depositor d WHERE c.custno= d.custno
+                                                   *
+ERROR at line 1:
+ORA-00904: "D"."ACCNO": invalid identifier 
+
+
+SQL> select * from customer;
+
+no rows selected
+
+SQL> desc customer;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(12)
+ CUSTCITY                                           VARCHAR2(20)
+ CUSTNAME                                           VARCHAR2(20)
+ CUST_STREET                                        VARCHAR2(20)
+
+SQL> select * from customer natural join depositor;
+
+no rows selected
+
+SQL> select * from depositor NATURAL JOIN ACCOUNT WHERE BRNAME = 'KIIT';
+
+no rows selected
+
+SQL> select * from depositor NATURAL JOIN ACCOUNT NATURAL JOIN CUSTOMER WHERE BRNAME = 'KIIT';
+
+no rows selected
+
+SQL> SELECT CUSTNO,CUSTNO ACCNO,BALANCE FROM DEPOSITOR NATURAL JOIN ACCOUNT NATURAL JOIN CUSTOMER WHERE BRNAME ='KIIT';
+
+no rows selected
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 02:03:51                             
+
+SQL> insert into customer values(&custno,'&custcity','&custname','&cust_street');
+Enter value for custno: 2206296
+Enter value for custcity: SMRITI
+Enter value for custname: 
+Enter value for cust_street: 
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206296,'SMRITI','','')
+insert into customer values(2206296,'SMRITI','','')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009464) violated 
+
+
+SQL> insert into customer values(&custno,'&custcity','&custname','&cust_street');
+Enter value for custno: 2206296
+Enter value for custcity: MUMBAI
+Enter value for custname: SMRITI
+Enter value for cust_street: BANDRA
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206296,'MUMBAI','SMRITI','BANDRA')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206297
+Enter value for custcity: BBSR
+Enter value for custname: ADITI
+Enter value for cust_street: JAYDEV
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206297,'BBSR','ADITI','JAYDEV')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206298
+Enter value for custcity: BBSR
+Enter value for custname: PRATYUSH
+Enter value for cust_street: JAYDEV
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206298,'BBSR','PRATYUSH','JAYDEV')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206299
+Enter value for custcity: DELHI
+Enter value for custname: ASHUTOSH
+Enter value for cust_street: BOISAR
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206299,'DELHI','ASHUTOSH','BOISAR')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206300
+Enter value for custcity: BBSR
+Enter value for custname: ANKIT
+Enter value for cust_street: KELWA
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206300,'BBSR','ANKIT','KELWA')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206301
+Enter value for custcity: MUMBAI
+Enter value for custname: ANCHAL
+Enter value for cust_street: NALASOPARA
+old   1: insert into customer values(&custno,'&custcity','&custname','&cust_street')
+new   1: insert into customer values(2206301,'MUMBAI','ANCHAL','NALASOPARA')
+
+1 row created.
+
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 MUMBAI               SMRITI               BANDRA                     
+   2206297 BBSR                 ADITI                JAYDEV                     
+   2206298 BBSR                 PRATYUSH             JAYDEV                     
+   2206299 DELHI                ASHUTOSH             BOISAR                     
+   2206300 BBSR                 ANKIT                KELWA                      
+   2206301 MUMBAI               ANCHAL               NALASOPARA                 
+
+6 rows selected.
+
+SQL> DESC DEPOSITOR;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(10)
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+
+SQL> INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 5678
+Enter value for brname: IITB
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO1',5678,'IITB')
+INSERT INTO ACCOUNT VALUES ('AOO1',5678,'IITB')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> SELECT * FROM ACCOUNT;
+
+no rows selected
+
+SQL> SELECT *FROM DEPOSITOR;
+
+no rows selected
+
+SQL> SELECT*FROM BRANCH;
+
+no rows selected
+
+SQL> SELECT * FROM LOAN;
+
+no rows selected
+
+SQL> SELECT *FROM BORROWER;
+
+no rows selected
+
+SQL> INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY');
+Enter value for brname: KIIT 
+Enter value for brcity: BBSR
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('KIIT ','BBSR')
+
+1 row created.
+
+SQL> /
+Enter value for brname: /
+Enter value for brcity: IITB
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('/','IITB')
+INSERT INTO BRANCH VALUES('/','IITB')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009466) violated 
+
+
+SQL> BBSR
+SP2-0042: unknown command "BBSR" - rest of line ignored.
+SQL> /
+Enter value for brname: IITB
+Enter value for brcity: BBSR
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('IITB','BBSR')
+
+1 row created.
+
+SQL> /
+Enter value for brname: JNU
+Enter value for brcity: DELHI
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('JNU','DELHI')
+
+1 row created.
+
+SQL> /
+Enter value for brname: IITM 
+Enter value for brcity: MUMBAI
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('IITM ','MUMBAI')
+
+1 row created.
+
+SQL> /
+Enter value for brname: IITM
+Enter value for brcity: MUMBAI
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('IITM','MUMBAI')
+
+1 row created.
+
+SQL> /
+Enter value for brname: IITV
+Enter value for brcity: BBSR
+old   1: INSERT INTO BRANCH VALUES('&BRNAME','&BRCITY')
+new   1: INSERT INTO BRANCH VALUES('IITV','BBSR')
+
+1 row created.
+
+SQL> SELECT * FROM BRANCH;
+
+BRNAME     BRCITY                                                               
+---------- ----------                                                           
+KIIT       BBSR                                                                 
+IITB       BBSR                                                                 
+JNU        DELHI                                                                
+IITM       MUMBAI                                                               
+IITM       MUMBAI                                                               
+IITV       BBSR                                                                 
+
+6 rows selected.
+
+SQL>  INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 23455
+Enter value for brname: KIIT
+old   1:  INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1:  INSERT INTO ACCOUNT VALUES ('AOO1',23455,'KIIT')
+ INSERT INTO ACCOUNT VALUES ('AOO1',23455,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> AOO1
+SP2-0042: unknown command "AOO1" - rest of line ignored.
+SQL> DESC ACCOUNT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+ BALANCE                                            NUMBER
+ BRNAME                                             VARCHAR2(10)
+
+SQL> /
+Enter value for acc_no: AOO1
+Enter value for balance: 2345
+Enter value for brname: KIIT
+old   1:  INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1:  INSERT INTO ACCOUNT VALUES ('AOO1',2345,'KIIT')
+ INSERT INTO ACCOUNT VALUES ('AOO1',2345,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> 
+SQL> INSERT INTO ACCOUNT VALUES ('AOO1', 23455, 'KIIT');
+INSERT INTO ACCOUNT VALUES ('AOO1', 23455, 'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME');
+Enter value for loanno: LOO1
+Enter value for amount: 1234
+Enter value for brname: KIIT
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO1',1234,'KIIT')
+INSERT INTO LOAN VALUES('LOO1',1234,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009473) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO ACCOUNT VALUES ('A001', 235, 'KIIT');
+INSERT INTO ACCOUNT VALUES ('A001', 235, 'KIIT')
+*
+ERROR at line 1:
+ORA-02290: check constraint (IT2206296.SYS_C009468) violated 
+
+
+SQL> INSERT INTO ACCOUNT VALUES ('A001', 2375, 'KIIT');
+INSERT INTO ACCOUNT VALUES ('A001', 2375, 'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 23455
+Enter value for brname: KIIT
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO1',23455,'KIIT')
+INSERT INTO ACCOUNT VALUES ('AOO1',23455,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> DESC ACCOUNT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+ BALANCE                                            NUMBER
+ BRNAME                                             VARCHAR2(10)
+
+SQL>  INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 23455
+Enter value for brname: KIIT
+old   1:  INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1:  INSERT INTO ACCOUNT VALUES ('AOO1',23455,'KIIT')
+ INSERT INTO ACCOUNT VALUES ('AOO1',23455,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO');
+Enter value for custno: 2206296
+Enter value for acc_no: AOO1
+old   1: INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1: INSERT INTO DEPOSITOR VALUES(2206296,'AOO1')
+INSERT INTO DEPOSITOR VALUES(2206296,'AOO1')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009483) violated - parent key 
+not found 
+
+
+SQL> 
+SQL> 
+SQL> DESC DEPOSITOR;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(10)
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+
+SQL> DESC ACCOUNT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+ BALANCE                                            NUMBER
+ BRNAME                                             VARCHAR2(10)
+
+SQL> INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 23456
+Enter value for brname: KIIT
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO1',23456,'KIIT')
+INSERT INTO ACCOUNT VALUES ('AOO1',23456,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME');
+Enter value for acc_no: AOO1
+Enter value for balance: 234556
+Enter value for brname: JNU
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO1',234556,'JNU')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOOO2
+Enter value for balance: 23456
+Enter value for brname: IITM
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOOO2',23456,'IITM')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO3
+Enter value for balance: 4567
+Enter value for brname: IITB
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO3',4567,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO4
+Enter value for balance: JNU
+Enter value for brname: 
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO4',JNU,'')
+INSERT INTO ACCOUNT VALUES ('AOO4',JNU,'')
+                                   *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> /
+Enter value for acc_no: AOO4
+Enter value for balance: 234567
+Enter value for brname: IITM
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO4',234567,'IITM')
+
+1 row created.
+
+SQL> /
+Enter value for acc_no: AOO9
+Enter value for balance: 
+Enter value for brname: 
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO9',,'')
+INSERT INTO ACCOUNT VALUES ('AOO9',,'')
+                                   *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> /
+Enter value for acc_no: AOO5
+Enter value for balance: 1789
+Enter value for brname: KIIT
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO5',1789,'KIIT')
+INSERT INTO ACCOUNT VALUES ('AOO5',1789,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009470) violated - parent key 
+not found 
+
+
+SQL> /
+Enter value for acc_no: AOO5
+Enter value for balance: 8976
+Enter value for brname: IITM
+old   1: INSERT INTO ACCOUNT VALUES ('&ACC_NO',&BALANCE,'&BRNAME')
+new   1: INSERT INTO ACCOUNT VALUES ('AOO5',8976,'IITM')
+
+1 row created.
+
+SQL> INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME');
+Enter value for loanno: LOO1
+Enter value for amount: 123
+Enter value for brname: KIIT
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO1',123,'KIIT')
+INSERT INTO LOAN VALUES('LOO1',123,'KIIT')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009473) violated - parent key 
+not found 
+
+
+SQL> /
+Enter value for loanno: LOO1
+Enter value for amount: 12345
+Enter value for brname: JNU
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO1',12345,'JNU')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO2
+Enter value for amount: 678
+Enter value for brname: IITM
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO2',678,'IITM')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO3
+Enter value for amount: 897
+Enter value for brname: IITB
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO3',897,'IITB')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO4
+Enter value for amount: 1234
+Enter value for brname: IITB
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO4',1234,'IITB')
+
+1 row created.
+
+SQL> .
+SQL> /
+Enter value for loanno: LOO5
+Enter value for amount: 456
+Enter value for brname: JNU
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO5',456,'JNU')
+
+1 row created.
+
+SQL> /
+Enter value for loanno: LOO6
+Enter value for amount: 7865
+Enter value for brname: IITB
+old   1: INSERT INTO LOAN VALUES('&LOANNO',&AMOUNT,'&BRNAME')
+new   1: INSERT INTO LOAN VALUES('LOO6',7865,'IITB')
+
+1 row created.
+
+SQL> SELECT * FROM ACCOUNT;
+
+ACC_NO        BALANCE BRNAME                                                    
+---------- ---------- ----------                                                
+AOO1           234556 JNU                                                       
+AOOO2           23456 IITM                                                      
+AOO3             4567 IITB                                                      
+AOO4           234567 IITM                                                      
+AOO5             8976 IITM                                                      
+
+SQL> SELECT *FROM LOAN;
+
+LOANNO         AMOUNT BRNAME                                                    
+---------- ---------- ----------                                                
+LOO1            12345 JNU                                                       
+LOO2              678 IITM                                                      
+LOO3              897 IITB                                                      
+LOO4             1234 IITB                                                      
+LOO5              456 JNU                                                       
+LOO6             7865 IITB                                                      
+
+6 rows selected.
+
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 MUMBAI               SMRITI               BANDRA                     
+   2206297 BBSR                 ADITI                JAYDEV                     
+   2206298 BBSR                 PRATYUSH             JAYDEV                     
+   2206299 DELHI                ASHUTOSH             BOISAR                     
+   2206300 BBSR                 ANKIT                KELWA                      
+   2206301 MUMBAI               ANCHAL               NALASOPARA                 
+
+6 rows selected.
+
+SQL> SELECT * FROM BRANCH;
+
+BRNAME     BRCITY                                                               
+---------- ----------                                                           
+KIIT       BBSR                                                                 
+IITB       BBSR                                                                 
+JNU        DELHI                                                                
+IITM       MUMBAI                                                               
+IITM       MUMBAI                                                               
+IITV       BBSR                                                                 
+
+6 rows selected.
+
+SQL> DESC DEPOSITOR;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(10)
+ ACC_NO                                    NOT NULL VARCHAR2(10)
+
+SQL>  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO');
+Enter value for custno: 2206296
+Enter value for acc_no: AOO1
+old   1:  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1:  INSERT INTO DEPOSITOR VALUES(2206296,'AOO1')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206297
+Enter value for acc_no: AOO2
+old   1:  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1:  INSERT INTO DEPOSITOR VALUES(2206297,'AOO2')
+ INSERT INTO DEPOSITOR VALUES(2206297,'AOO2')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009483) violated - parent key 
+not found 
+
+
+SQL> /
+Enter value for custno: 2206297
+Enter value for acc_no: AOOO2
+old   1:  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1:  INSERT INTO DEPOSITOR VALUES(2206297,'AOOO2')
+
+1 row created.
+
+SQL> /
+Enter value for custno: AOO3
+Enter value for acc_no: 
+old   1:  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1:  INSERT INTO DEPOSITOR VALUES(AOO3,'')
+ INSERT INTO DEPOSITOR VALUES(AOO3,'')
+                              *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> /
+Enter value for custno: 2206298
+Enter value for acc_no: AOO3
+old   1:  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1:  INSERT INTO DEPOSITOR VALUES(2206298,'AOO3')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206299
+Enter value for acc_no: AOO4
+old   1:  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1:  INSERT INTO DEPOSITOR VALUES(2206299,'AOO4')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206300
+Enter value for acc_no: AOO5
+old   1:  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1:  INSERT INTO DEPOSITOR VALUES(2206300,'AOO5')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206301
+Enter value for acc_no: AOO6
+old   1:  INSERT INTO DEPOSITOR VALUES(&CUSTNO,'&ACC_NO')
+new   1:  INSERT INTO DEPOSITOR VALUES(2206301,'AOO6')
+ INSERT INTO DEPOSITOR VALUES(2206301,'AOO6')
+*
+ERROR at line 1:
+ORA-02291: integrity constraint (IT2206296.SYS_C009483) violated - parent key 
+not found 
+
+
+SQL> SELECT * FROM DEPOSITOR;
+
+    CUSTNO ACC_NO                                                               
+---------- ----------                                                           
+   2206296 AOO1                                                                 
+   2206297 AOOO2                                                                
+   2206298 AOO3                                                                 
+   2206299 AOO4                                                                 
+   2206300 AOO5                                                                 
+
+SQL> DESC BORROWER;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CUSTNO                                    NOT NULL NUMBER(12)
+ LOANNO                                    NOT NULL VARCHAR2(10)
+
+SQL> INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO');
+Enter value for custno: 2206296
+Enter value for loanno: LOO1
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206296,'LOO1')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206297
+Enter value for loanno: LOO2
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206297,'LOO2')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206298
+Enter value for loanno: LOO3
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206298,'LOO3')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 220699
+Enter value for loanno: 
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(220699,'')
+INSERT INTO BORROWER VALUES(220699,'')
+                                   *
+ERROR at line 1:
+ORA-01400: cannot insert NULL into ("IT2206296"."BORROWER"."LOANNO") 
+
+
+SQL> /
+Enter value for custno: 2206299
+Enter value for loanno: LOO4
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206299,'LOO4')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206300
+Enter value for loanno: LOO5
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206300,'LOO5')
+
+1 row created.
+
+SQL> /
+Enter value for custno: 2206301
+Enter value for loanno: LOO6
+old   1: INSERT INTO BORROWER VALUES(&CUSTNO,'&LOANNO')
+new   1: INSERT INTO BORROWER VALUES(2206301,'LOO6')
+
+1 row created.
+
+SQL> SELCT * FROM BORROWER;
+SP2-0734: unknown command beginning "SELCT * FR..." - rest of line ignored.
+SQL> SELCT * FROM BORROWER;
+SP2-0734: unknown command beginning "SELCT * FR..." - rest of line ignored.
+SQL> SELECT * FROM BORROWER;
+
+    CUSTNO LOANNO                                                               
+---------- ----------                                                           
+   2206296 LOO1                                                                 
+   2206297 LOO2                                                                 
+   2206298 LOO3                                                                 
+   2206299 LOO4                                                                 
+   2206300 LOO5                                                                 
+   2206301 LOO6                                                                 
+
+6 rows selected.
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT * FROM CUSTOMER;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+   2206296 MUMBAI               SMRITI               BANDRA                     
+   2206297 BBSR                 ADITI                JAYDEV                     
+   2206298 BBSR                 PRATYUSH             JAYDEV                     
+   2206299 DELHI                ASHUTOSH             BOISAR                     
+   2206300 BBSR                 ANKIT                KELWA                      
+   2206301 MUMBAI               ANCHAL               NALASOPARA                 
+
+6 rows selected.
+
+SQL> SELCT * FROM DEPOSITOR;
+SP2-0734: unknown command beginning "SELCT * FR..." - rest of line ignored.
+SQL> SELECT * FROM DEPOSITOR;
+
+    CUSTNO ACC_NO                                                               
+---------- ----------                                                           
+   2206296 AOO1                                                                 
+   2206297 AOOO2                                                                
+   2206298 AOO3                                                                 
+   2206299 AOO4                                                                 
+   2206300 AOO5                                                                 
+
+SQL> SELECT * FROM CUSTOMER NATURAL JOIN DEPOSITOR;
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+ACC_NO                                                                          
+----------                                                                      
+   2206296 MUMBAI               SMRITI               BANDRA                     
+AOO1                                                                            
+                                                                                
+   2206297 BBSR                 ADITI                JAYDEV                     
+AOOO2                                                                           
+                                                                                
+   2206298 BBSR                 PRATYUSH             JAYDEV                     
+AOO3                                                                            
+                                                                                
+
+    CUSTNO CUSTCITY             CUSTNAME             CUST_STREET                
+---------- -------------------- -------------------- --------------------       
+ACC_NO                                                                          
+----------                                                                      
+   2206299 DELHI                ASHUTOSH             BOISAR                     
+AOO4                                                                            
+                                                                                
+   2206300 BBSR                 ANKIT                KELWA                      
+AOO5                                                                            
+                                                                                
+
+SQL> SELECT c.CUSTNO,c.CUSTNAME,c.CUSTSTREET,c.CUSTCITY FROM CUSTOMER c,depositor d WHERE  c.CUSTNO=d.custno;
+SELECT c.CUSTNO,c.CUSTNAME,c.CUSTSTREET,c.CUSTCITY FROM CUSTOMER c,depositor d WHERE  c.CUSTNO=d.custno
+                           *
+ERROR at line 1:
+ORA-00904: "C"."CUSTSTREET": invalid identifier 
+
+
+SQL> SELECT c.CUSTNO,c.CUSTNAME,c.CUST_STREET,c.CUSTCITY FROM CUSTOMER c,depositor d WHERE  c.CUSTNO=d.custno;
+
+    CUSTNO CUSTNAME             CUST_STREET          CUSTCITY                   
+---------- -------------------- -------------------- --------------------       
+   2206296 SMRITI               BANDRA               MUMBAI                     
+   2206297 ADITI                JAYDEV               BBSR                       
+   2206298 PRATYUSH             JAYDEV               BBSR                       
+   2206299 ASHUTOSH             BOISAR               DELHI                      
+   2206300 ANKIT                KELWA                BBSR                       
+
+SQL> SELECT * FROM DEPOSITOR NATURAL JOIN ACCOUNT;
+
+ACC_NO         CUSTNO    BALANCE BRNAME                                         
+---------- ---------- ---------- ----------                                     
+AOO1          2206296     234556 JNU                                            
+AOOO2         2206297      23456 IITM                                           
+AOO3          2206298       4567 IITB                                           
+AOO4          2206299     234567 IITM                                           
+AOO5          2206300       8976 IITM                                           
+
+SQL> SELECT * FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BN = 'KIIT';
+SELECT * FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BN = 'KIIT'
+                                                   *
+ERROR at line 1:
+ORA-00904: "BN": invalid identifier 
+
+
+SQL> SELECT * FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BRNAME = 'KIIT';
+
+no rows selected
+
+SQL> SELECT * FROM DEPOSITOR NATURAL JOIN ACCOUNT NATURAL JOIN CUSTOMER WHERE BRNAME = 'JNU';
+
+    CUSTNO ACC_NO        BALANCE BRNAME     CUSTCITY                            
+---------- ---------- ---------- ---------- --------------------                
+CUSTNAME             CUST_STREET                                                
+-------------------- --------------------                                       
+   2206296 AOO1           234556 JNU        MUMBAI                              
+SMRITI               BANDRA                                                     
+                                                                                
+
+SQL> SELECT * FROM BORROWER NATURAL JOIN LOAN;
+
+LOANNO         CUSTNO     AMOUNT BRNAME                                         
+---------- ---------- ---------- ----------                                     
+LOO1          2206296      12345 JNU                                            
+LOO2          2206297        678 IITM                                           
+LOO3          2206298        897 IITB                                           
+LOO4          2206299       1234 IITB                                           
+LOO5          2206300        456 JNU                                            
+LOO6          2206301       7865 IITB                                           
+
+6 rows selected.
+
+SQL> SELECT * FROM LOAN;
+
+LOANNO         AMOUNT BRNAME                                                    
+---------- ---------- ----------                                                
+LOO1            12345 JNU                                                       
+LOO2              678 IITM                                                      
+LOO3              897 IITB                                                      
+LOO4             1234 IITB                                                      
+LOO5              456 JNU                                                       
+LOO6             7865 IITB                                                      
+
+6 rows selected.
+
+SQL> SELECT B.CUSTNO,L.LOANNO,L.AMOUNT,L.BRNAME FROM BORROWER B,LOAN L WHERE B.LOANNO=L.LOANNO;
+
+    CUSTNO LOANNO         AMOUNT BRNAME                                         
+---------- ---------- ---------- ----------                                     
+   2206296 LOO1            12345 JNU                                            
+   2206297 LOO2              678 IITM                                           
+   2206298 LOO3              897 IITB                                           
+   2206299 LOO4             1234 IITB                                           
+   2206300 LOO5              456 JNU                                            
+   2206301 LOO6             7865 IITB                                           
+
+6 rows selected.
+
+SQL> SELECT * FROM BORROWER NATURAL JOIN LOAN WHERE BRNAME='IITB';
+
+LOANNO         CUSTNO     AMOUNT BRNAME                                         
+---------- ---------- ---------- ----------                                     
+LOO3          2206298        897 IITB                                           
+LOO4          2206299       1234 IITB                                           
+LOO6          2206301       7865 IITB                                           
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 03:03:31                             
+
+SQL> SELECT CUSTNO FROM DEPOSITOR;
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+   2206297                                                                      
+   2206298                                                                      
+   2206299                                                                      
+   2206300                                                                      
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR;
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+   2206297                                                                      
+   2206298                                                                      
+   2206299                                                                      
+   2206300                                                                      
+
+SQL> CREATE TABLE LEFT ( A CHAR(2), B CHAR(2), C CHAR(2));
+
+Table created.
+
+SQL> CREATE TABLE RIGHT ( B CHAR(2), D CHAR(2));
+
+Table created.
+
+SQL> INSERT INTO LEFT VALUES('a1','b1','c1');
+
+1 row created.
+
+SQL> INSERT INTO LEFT VALUES('a2','b2','c2');
+
+1 row created.
+
+SQL> INSERT INTO LEFT VALUES('a3','b3','c3');
+
+1 row created.
+
+SQL> select * from lefT;
+
+A  B  C                                                                         
+-- -- --                                                                        
+a1 b1 c1                                                                        
+a2 b2 c2                                                                        
+a3 b3 c3                                                                        
+
+SQL> INSERT INTO right VALUES('b1','d1');
+
+1 row created.
+
+SQL> INSERT INTO right VALUES('b2','d2');
+
+1 row created.
+
+SQL> INSERT INTO right VALUES('b4','d4');
+
+1 row created.
+
+SQL> select * from left;
+
+A  B  C                                                                         
+-- -- --                                                                        
+a1 b1 c1                                                                        
+a2 b2 c2                                                                        
+a3 b3 c3                                                                        
+
+SQL> select * from right;
+
+B  D                                                                            
+-- --                                                                           
+b1 d1                                                                           
+b2 d2                                                                           
+b4 d4                                                                           
+
+SQL> select * from left l,right r;
+
+A  B  C  B  D                                                                   
+-- -- -- -- --                                                                  
+a1 b1 c1 b1 d1                                                                  
+a1 b1 c1 b2 d2                                                                  
+a1 b1 c1 b4 d4                                                                  
+a2 b2 c2 b1 d1                                                                  
+a2 b2 c2 b2 d2                                                                  
+a2 b2 c2 b4 d4                                                                  
+a3 b3 c3 b1 d1                                                                  
+a3 b3 c3 b2 d2                                                                  
+a3 b3 c3 b4 d4                                                                  
+
+9 rows selected.
+
+SQL> select L.A,L.B,L.C,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B;
+
+A  B  C  D                                                                      
+-- -- -- --                                                                     
+a1 b1 c1 d1                                                                     
+a2 b2 c2 d2                                                                     
+
+SQL> select L.A,L.B,L.C,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B (+);
+
+A  B  C  D                                                                      
+-- -- -- --                                                                     
+a1 b1 c1 d1                                                                     
+a2 b2 c2 d2                                                                     
+a3 b3 c3                                                                        
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 03:03:20                             
+
+SQL> select L.A,L.B,L.C,R.D FROM  LEFT L, RIGHT R WHERE L.B(+)=R.B;
+
+A  B  C  D                                                                      
+-- -- -- --                                                                     
+a1 b1 c1 d1                                                                     
+a2 b2 c2 d2                                                                     
+         d4                                                                     
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+);
+
+A  B  C  B  D                                                                   
+-- -- -- -- --                                                                  
+a1 b1 c1 b1 d1                                                                  
+a2 b2 c2 b2 d2                                                                  
+a3 b3 c3                                                                        
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 03:03:36                             
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION  select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B;
+select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION  select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B
+                                                                                                                           *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION  select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B;
+select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION  select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B
+                                                                                                                           *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+) 2 UNION 3 select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B;
+select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+) 2 UNION 3 select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B
+                                                                  *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 03:03:52                             
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 03:03:02                             
+
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> 
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION  select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B;
+select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION  select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B
+                                                                                                                           *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION  select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B;
+select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION  select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B
+                                                                                                                           *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)UNION select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B;
+select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)UNION select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B
+                                                                                                                        *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)UNION select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B;
+select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)UNION select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B
+                                                                                                                        *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)                                               UNION                                                                                                                select L.A,L.B,L.C,R.B,R.D                                                                                           FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B;
+select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)                                               UNION                                                                                                                select L.A,L.B,L.C,R.B,R.D                                                                                           FROM  LEFT L, RIGHT R WHEREÿL.B(+)=R.B
+                                                                                                                                                                                                                                                                                                                                                                                *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> DESC EMPLOYEE;
+ERROR:
+ORA-04043: object EMPLOYEE does not exist 
+
+
+SQL> DESC EMP;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPID                                     NOT NULL CHAR(5)
+ NAME                                               VARCHAR2(20)
+ DOJ                                                DATE
+ BASIC                                              NUMBER
+ DA                                                 NUMBER
+ HRA                                                NUMBER
+
+SQL> CREATE TABLE EMPLOYEE (EMPID VARCHAR2(10), EMPNAME VARCHAR2
+  2  
+SQL> 
+SQL> CREATE TABLE EMP (EmpID CHAR(4) PRIMARY KEY, empName VARCHAR2(15), DeptName VARCHAR2(10), HOD CHAR(4) REFERENCES EMP);
+CREATE TABLE EMP (EmpID CHAR(4) PRIMARY KEY, empName VARCHAR2(15), DeptName VARCHAR2(10), HOD CHAR(4) REFERENCES EMP)
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> CREATE TABLE EMPLOYEE (EmpID CHAR(4) PRIMARY KEY, empName VARCHAR2(15), DeptName VARCHAR2(10), HOD CHAR(4) REFERENCES EMPLOYEE);
+
+Table created.
+
+SQL> INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD');
+Enter value for empid: 1001
+Enter value for empname: SMRITI
+Enter value for deptname: IT
+Enter value for hod: 1001
+old   1: INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD')
+new   1: INSERT INTO EMPLOYEE VALUES ('1001','SMRITI','IT','1001')
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1002
+Enter value for empname: KARTIK
+Enter value for deptname: IT
+Enter value for hod: 1002
+old   1: INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD')
+new   1: INSERT INTO EMPLOYEE VALUES ('1002','KARTIK','IT','1002')
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1003
+Enter value for empname: SRAVASTI
+Enter value for deptname: IT
+Enter value for hod: 1003
+old   1: INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD')
+new   1: INSERT INTO EMPLOYEE VALUES ('1003','SRAVASTI','IT','1003')
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1004
+Enter value for empname: PRATYUSH
+Enter value for deptname: IT
+Enter value for hod: 1004
+old   1: INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD')
+new   1: INSERT INTO EMPLOYEE VALUES ('1004','PRATYUSH','IT','1004')
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1005
+Enter value for empname: ADITI
+Enter value for deptname: IT
+Enter value for hod: 1005
+old   1: INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD')
+new   1: INSERT INTO EMPLOYEE VALUES ('1005','ADITI','IT','1005')
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1006
+Enter value for empname: ANKIT
+Enter value for deptname: IT
+Enter value for hod: 1006
+old   1: INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD')
+new   1: INSERT INTO EMPLOYEE VALUES ('1006','ANKIT','IT','1006')
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1007
+Enter value for empname: ASHU
+Enter value for deptname: CSE
+Enter value for hod: 1007
+old   1: INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD')
+new   1: INSERT INTO EMPLOYEE VALUES ('1007','ASHU','CSE','1007')
+
+1 row created.
+
+SQL> /
+Enter value for empid: 1008
+Enter value for empname: ANCHAL
+Enter value for deptname: CSE
+Enter value for hod: 1008
+old   1: INSERT INTO EMPLOYEE VALUES ('&EMPID','&EMPNAME','&DEPTNAME','&HOD')
+new   1: INSERT INTO EMPLOYEE VALUES ('1008','ANCHAL','CSE','1008')
+
+1 row created.
+
+SQL> SELECT * FROM EMPLOYEE;
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1001 SMRITI          IT         1001                                            
+1002 KARTIK          IT         1002                                            
+1003 SRAVASTI        IT         1003                                            
+1004 PRATYUSH        IT         1004                                            
+1005 ADITI           IT         1005                                            
+1006 ANKIT           IT         1006                                            
+1007 ASHU            CSE        1007                                            
+1008 ANCHAL          CSE        1008                                            
+
+8 rows selected.
+
+SQL>  SELECT e.empname || ' Report to ' || m.empname from emp e, emp m WHERE e.hodÿ=ÿm.empI;
+ SELECT e.empname || ' Report to ' || m.empname from emp e, emp m WHERE e.hodÿ=ÿm.empI
+                                                                                *
+ERROR at line 1:
+ORA-00904: "ŸM"."EMPI": invalid identifier 
+
+
+SQL> SELECT E.EMPNAME|| ' REPORT TO ' || M.EMPNAME FROM EMPLOYEE
+  2   E,EMPLOYEE M WHERE E.HOD = M.EMPID;
+
+E.EMPNAME||'REPORTTO'||M.EMPNAME                                                
+-----------------------------------------                                       
+SMRITI REPORT TO SMRITI                                                         
+KARTIK REPORT TO KARTIK                                                         
+SRAVASTI REPORT TO SRAVASTI                                                     
+PRATYUSH REPORT TO PRATYUSH                                                     
+ADITI REPORT TO ADITI                                                           
+ANKIT REPORT TO ANKIT                                                           
+ASHU REPORT TO ASHU                                                             
+ANCHAL REPORT TO ANCHAL                                                         
+
+8 rows selected.
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 03:03:13                             
+
+SQL> SELECT * FROM EMPLOYEE WHERE EMPI ='1002';
+SELECT * FROM EMPLOYEE WHERE EMPI ='1002'
+                             *
+ERROR at line 1:
+ORA-00904: "EMPI": invalid identifier 
+
+
+SQL> SELECT * FROM EMPLOYEE WHERE EMPI = '1002';
+SELECT * FROM EMPLOYEE WHERE EMPI = '1002'
+                             *
+ERROR at line 1:
+ORA-00904: "EMPI": invalid identifier 
+
+
+SQL> SELECT * FROM EMPLOYEE WHERE EMPID = '1002';
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1002 KARTIK          IT         1002                                            
+
+SQL> SELECT * FROM EMPLOYEE WHERE HOD = '1002';
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1002 KARTIK          IT         1002                                            
+
+SQL> SELECT * FROM EMPLOYEE WHERE HOD IN (SELECT EMPID FROM EMPLOYEE WHERE UPPER(EMPNAME) = 'KARTIK');
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1002 KARTIK          IT         1002                                            
+
+SQL> SELECT * FROM EMPLOYEE WHERE HOD IN (SELECT EMPID FROM EMPLOYEE WHERE LOWER(EMPNAME) = 'KARTIK');
+
+no rows selected
+
+SQL> SELECT * FROM EMPLOYEE WHERE HOD IN (SELECT EMPID FROM EMPLOYEE WHERE UPPER(EMPNAME) = 'KARTIK');
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1002 KARTIK          IT         1002                                            
+
+SQL> select * from emp WHERE hod
+  2    2  IN
+  3    3  (SELECT empID from emp where UPPER(empname)ÿ=ÿ'SMRITI');
+  2  IN
+  *
+ERROR at line 2:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from emp WHERE hod                                                                                       2 IN 3 (SELECT EMPID FROM EMPLOYEE WHERE UPPER (EMPNAME) = 'SMRITI');
+select * from emp WHERE hod                                                                                       2 IN 3 (SELECT EMPID FROM EMPLOYEE WHERE UPPER (EMPNAME) = 'SMRITI')
+                                                                                                                  *
+ERROR at line 1:
+ORA-00920: invalid relational operator 
+
+
+SQL> select * from emp WHERE hod
+  2    2  IN
+  3  
+SQL> 
+SQL> select * from employee WHERE hod IN (SELECT EMPID FROM EMPLOYEE WHERE UPPER(EMPNAME) = 'SMRITI');
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1001 SMRITI          IT         1001                                            
+
+SQL>  select user, to_char (sysdate,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 03:03:22                             
+
+SQL> SELECT * FROM CUSTOMER FROM DEPOSITOR WHERE ACCNO IN (SELECT ACCNO FROM ACCOUNT WHERE BRNAME = 'JNU');
+SELECT * FROM CUSTOMER FROM DEPOSITOR WHERE ACCNO IN (SELECT ACCNO FROM ACCOUNT WHERE BRNAME = 'JNU')
+                       *
+ERROR at line 1:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT CUSTNO FROM DEPOSITOR WHERE ACC_NO IN (SELECT ACC_NO FROM ACCOUNT WHERE BRNAME ='JNU');
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+
+SQL> SELECR CUSTNO FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BRNAME = 'JNU';
+SP2-0734: unknown command beginning "SELECR CUS..." - rest of line ignored.
+SQL> SELECT CUSTNO FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BRNAME = 'JNU';
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+
+SQL> SELECT distinct CUSTNO FROM DEPOSITOR WHERE ACC_NO IN ( SELECT ACC_NO FROM ACCOUNT WHERE BRNAMEÿ=ÿ'JNU');
+SELECT distinct CUSTNO FROM DEPOSITOR WHERE ACC_NO IN ( SELECT ACC_NO FROM ACCOUNT WHERE BRNAMEÿ=ÿ'JNU')
+                                                                                                    *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT distinct CUSTNO FROM DEPOSITOR WHERE ACC_NO IN ( SELECT ACC_NO FROM ACCOUNT WHERE BRNAMEÿ=ÿ'JNU');
+SELECT distinct CUSTNO FROM DEPOSITOR WHERE ACC_NO IN ( SELECT ACC_NO FROM ACCOUNT WHERE BRNAMEÿ=ÿ'JNU')
+                                                                                                    *
+ERROR at line 1:
+ORA-00907: missing right parenthesis 
+
+
+SQL> SELECT distinct CUSTNO FROM DEPOSITOR WHERE ACC_NO IN ( SELECT ACC_NO FROM ACCOUNT WHERE BRNAMEÿ='JNU');
+SELECT distinct CUSTNO FROM DEPOSITOR WHERE ACC_NO IN ( SELECT ACC_NO FROM ACCOUNT WHERE BRNAMEÿ='JNU')
+                                                                                         *
+ERROR at line 1:
+ORA-00904: "BRNAMEŸ": invalid identifier 
+
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT DISTINCT CUST_NO FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BRANCH_NAME='JNU';
+SELECT DISTINCT CUST_NO FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BRANCH_NAME='JNU'
+                                                                  *
+ERROR at line 1:
+ORA-00904: "BRANCH_NAME": invalid identifier 
+
+
+SQL> SELECT DISTINCT CUST_NO FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BRNAME='JNU';
+SELECT DISTINCT CUST_NO FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BRNAME='JNU'
+                *
+ERROR at line 1:
+ORA-00904: "CUST_NO": invalid identifier 
+
+
+SQL> SELECT DISTINCT CUSTNO FROM DEPOSITOR NATURAL JOIN ACCOUNT WHERE BRNAME='JNU';
+
+    CUSTNO                                                                      
+----------                                                                      
+   2206296                                                                      
+
+SQL> CREATE TABLE EMPIT AS SELECT EMPID,EMPNAME,DEPTNAME,HOD FROM EMPLOYEE WHERE DEPTNAME = 'IT';
+
+Table created.
+
+SQL> SELECT * FROM EMPIT;
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1001 SMRITI          IT         1001                                            
+1002 KARTIK          IT         1002                                            
+1003 SRAVASTI        IT         1003                                            
+1004 PRATYUSH        IT         1004                                            
+1005 ADITI           IT         1005                                            
+1006 ANKIT           IT         1006                                            
+
+6 rows selected.
+
+SQL> DESC EMPIT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPID                                              CHAR(4)
+ EMPNAME                                            VARCHAR2(15)
+ DEPTNAME                                           VARCHAR2(10)
+ HOD                                                CHAR(4)
+
+SQL> SELECT * FROM EMPIT;
+
+EMPI EMPNAME         DEPTNAME   HOD                                             
+---- --------------- ---------- ----                                            
+1001 SMRITI          IT         1001                                            
+1002 KARTIK          IT         1002                                            
+1003 SRAVASTI        IT         1003                                            
+1004 PRATYUSH        IT         1004                                            
+1005 ADITI           IT         1005                                            
+1006 ANKIT           IT         1006                                            
+
+6 rows selected.
+
+SQL> SELECT user,to_char(sysdate, 'dd-Mon-yyy hh:mi:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYH                     
+------------------------------ ----------------------------                     
+IT2206296                      06-Mar-024 04:02:01                              
+
+SQL> desc left;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ A                                                  CHAR(2)
+ B                                                  CHAR(2)
+ C                                                  CHAR(2)
+
+SQL> desc right;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ B                                                  CHAR(2)
+ D                                                  CHAR(2)
+
+SQL> select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+) UNION select L.A,L.B,L.C,R.B,R.D FROM  LEFT L, RIGHT R WHERE L.B(+)=R.B;
+
+A  B  C  B  D                                                                   
+-- -- -- -- --                                                                  
+a1 b1 c1 b1 d1                                                                  
+a2 b2 c2 b2 d2                                                                  
+a3 b3 c3                                                                        
+         b4 d4                                                                  
+
+SQL> 
+SQL> select L.A,L.B,L.C,R.D FROM  LEFT L, RIGHT R WHERE L.B=R.B(+)  UNION select L.A,L.B,L.C,R.D FROM  LEFT L, RIGHT R WHERE L.B(+)=R.B;
+
+A  B  C  D                                                                      
+-- -- -- --                                                                     
+a1 b1 c1 d1                                                                     
+a2 b2 c2 d2                                                                     
+a3 b3 c3                                                                        
+         d4                                                                     
+
+SQL> DESCRIBE EMPLOYEE;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMPID                                     NOT NULL CHAR(4)
+ EMPNAME                                            VARCHAR2(15)
+ DEPTNAME                                           VARCHAR2(10)
+ HOD                                                CHAR(4)
+
+SQL> SELECT CUSTNO,CUSTNAME,ACC_NO,BALANCE,BRNAME, FROM DEPOSITOR NATURAL JOIN ACCOUNT NATURAL JOIN CUSTOMER WHERE BRNAME='IITB';
+SELECT CUSTNO,CUSTNAME,ACC_NO,BALANCE,BRNAME, FROM DEPOSITOR NATURAL JOIN ACCOUNT NATURAL JOIN CUSTOMER WHERE BRNAME='IITB'
+                                              *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> SELECT CUSTNO,CUSTNAME,ACC_NO,BALANCE,BRNAME FROM DEPOSITOR NATURAL JOIN ACCOUNT NATURAL JOIN CUSTOMER WHERE BRNAME='IITB';
+
+    CUSTNO CUSTNAME             ACC_NO        BALANCE BRNAME                    
+---------- -------------------- ---------- ---------- ----------                
+   2206298 PRATYUSH             AOO3             4567 IITB                      
+
+SQL> 
+SQL> SELECT CUSTNO FROM BORROWER NATURAL JOIN LOAN WHERE BRNAME='JNU' MINUS SELECT DISTINCT CUSTNO FROM DEPOSITOR;
+
+no rows selected
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL>  select user, to_char ('dd-mon-yyyy hh:mm:ss') from dual;o
+  2  
+SQL> 
+SQL>  select user, to_char ('dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR('DD-MON-YYYY                             
+------------------------------ --------------------                             
+IT2206296                      dd-mon-yyyy hh:mm:ss                             
+
+SQL>  select user, to_char (SYSDATE,'dd-mon-yyyy hh:mm:ss') from dual;
+
+USER                           TO_CHAR(SYSDATE,'DD-MON-YYYYH                    
+------------------------------ -----------------------------                    
+IT2206296                      06-mar-2024 08:03:01                             
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SPOOL OFF
